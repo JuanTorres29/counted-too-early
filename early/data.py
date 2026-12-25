@@ -1,6 +1,7 @@
 """Two public records, reduced to dates.
 
     python -m early.data aiid   FOLDER 2026-12-21    an unpacked weekly backup of the AI Incident Database, and its date
+    python -m early.data copies FOLDER               older weekly backups as they come, backup-YYYYMMDDhhmmss.tar.bz2
     python -m early.data courts FOLDER               dated copies of the court list, named YYYYMMDDhhmmss.csv
 
 Nothing else is kept: no names, no titles, no text.
@@ -8,8 +9,10 @@ Nothing else is kept: no names, no titles, no text.
 import ast
 import csv
 import datetime as dt
+import io
 import re
 import sys
+import tarfile
 from collections import Counter
 from pathlib import Path
 
@@ -63,6 +66,23 @@ def build_aiid(folder, read_on):
     print(f"{len(rows)} incidents, {skipped} without a date")
 
 
+def build_copies(folder):
+    """How many incidents of each year the database really showed in some older weekly backups."""
+    csv.field_size_limit(10**9)
+    rows = []
+    for path in sorted(Path(folder).glob("backup-*.tar.bz2")):
+        read_on = "-".join(re.match(r"backup-(\d{4})(\d\d)(\d\d)", path.name).groups())
+        with tarfile.open(path) as tar:
+            name = next(n for n in tar.getnames() if n.endswith("/incidents.csv"))
+            lines = list(csv.DictReader(io.TextIOWrapper(tar.extractfile(name), encoding="utf-8-sig", newline="")))
+        # until April 2022 this file had a line for each report, and the date under another name
+        happened = {r["incident_id"]: day(r.get("date") or r.get("incident_date")) for r in lines}
+        years = Counter(dt.date.fromordinal(d).year for d in happened.values() if d)
+        rows += [(read_on, y, years[y]) for y in sorted(years) if y >= 2012]
+        print(read_on, len(happened), "incidents,", sum(d is None for d in happened.values()), "without a date")
+    write("aiid_copies.csv", ("read_on", "year", "incidents"), rows)
+
+
 def build_courts(folder):
     """How many cases of each decision date were on the list, copy by copy."""
     copies = {}
@@ -92,13 +112,12 @@ def read(name, folder=DATA):
 
 
 class Record:
-    """Events, when each one got on record, and since when the arrivals were watched."""
+    """Events, and when each one got on record."""
 
-    def __init__(self, happened, entered, weight=None, watched_since=None, last=None):
+    def __init__(self, happened, entered, weight=None, last=None):
         self.happened = np.asarray(happened, dtype=int)
         self.entered = np.asarray(entered, dtype=int)
         self.weight = np.ones(len(self.happened)) if weight is None else np.asarray(weight, float)
-        self.watched_since = self.entered.min() - 1 if watched_since is None else watched_since
         self.last = int(self.entered.max()) if last is None else last
 
     def count(self, first, after, today):
@@ -114,27 +133,13 @@ def aiid():
                   last=day(read("aiid_read_on.csv")[0]["read_on"]))
 
 
-def courts():
-    """The court list. A case that is new in a copy came in on some day since the copy before:
-    it is shared out evenly among those days."""
+def court_copies():
+    """The court list, copy by copy: {day of the copy: {day of the decision: cases}}."""
     copies = {}
     for r in read("courts.csv"):
         copies.setdefault(day(r["read_on"]), {})[day(r["decided_on"])] = int(r["cases"])
-    happened, entered, weight, on_list, before = [], [], [], {}, None
-    for read_on in sorted(copies):
-        for decided, cases in copies[read_on].items():
-            new = cases - on_list.get(decided, 0)
-            if new <= 0:
-                continue
-            on_list[decided] = cases
-            days = [read_on] if before is None else range(max(before + 1, decided), read_on + 1)
-            for d in days:
-                happened.append(decided)
-                entered.append(d)
-                weight.append(new / len(days))
-        before = read_on
-    return Record(happened, entered, weight, watched_since=min(copies), last=max(copies))
+    return dict(sorted(copies.items()))
 
 
 if __name__ == "__main__":
-    {"aiid": build_aiid, "courts": build_courts}[sys.argv[1]](*sys.argv[2:])
+    {"aiid": build_aiid, "copies": build_copies, "courts": build_courts}[sys.argv[1]](*sys.argv[2:])

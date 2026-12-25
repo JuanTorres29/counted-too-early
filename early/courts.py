@@ -1,70 +1,67 @@
-"""The same reading of a second record: court decisions that found invented material in a filing.
+"""The same question for a second record: court decisions that found invented material in a filing.
 
     python -m early.courts
 """
-import datetime as dt
-
-from .backtest import RESULTS, miss
-from .curve import expected, month_start
-from .data import courts, day, iso, read, write
+from .backtest import RESULTS
+from .curve import month_start
+from .data import court_copies, day, iso, write
 
 QUARTERS = [(2025, 7), (2025, 10), (2026, 1), (2026, 4), (2026, 7), (2026, 10)]
+YOUNG = 60
 
 
 def name(year, month):
     return f"{year} Q{(month + 2) // 3}"
 
 
-def copies():
-    return sorted({day(r["read_on"]) for r in read("courts.csv")})
+def climb(copies, year, month):
+    """Decisions of a quarter on the list, in every copy made since it began: (days since then, cases)."""
+    first, after = month_start(year, month), month_start(year, month + 3)
+    return [(0, 0)] + [(copy - first, sum(n for d, n in cases.items() if first <= d < after))
+                       for copy, cases in copies.items() if copy > first]
 
 
-def same_age(record, age):
-    """Cases of each quarter in the copy closest to that many days after the quarter began."""
-    out = []
-    for year, month in QUARTERS:
-        first, after = month_start(year, month), month_start(year, month + 3)
-        copy = min(copies(), key=lambda c: abs(c - first - age))
-        out.append((name(year, month), iso(copy), copy - first, round(record.count(first, after, copy)),
-                    round(record.count(first, after, record.last))))
-    return out
+def at_age(points, age):
+    """The count at that age, on a straight line between the copy before and the copy after."""
+    for (a, before), (b, then) in zip(points, points[1:]):
+        if a <= age <= b:
+            return before + (then - before) * (age - a) / (b - a)
+    return None
 
 
-def past_guesses(record):
-    """From each copy, the last three whole months as they would look about ninety days later."""
-    rows = []
-    for today in copies():
-        after_wait = [c for c in copies() if c >= today + 80]
-        d = dt.date.fromordinal(today)
-        if d < dt.date(2025, 10, 1) or not after_wait:
-            continue
-        later, months = after_wait[0], range(d.month - 3, d.month)
-        first, after = month_start(d.year, d.month - 3), month_start(d.year, d.month)
-        rows.append((iso(today), iso(later), round(record.count(first, after, today)),
-                     round(expected(record, d.year, today, later, months)), round(record.count(first, after, later))))
-    return rows
+def intake(copies, first, last):
+    """Cases that came in each week between two copies, and how many had been decided in the last sixty days."""
+    dates = [c for c in copies if first <= c <= last]
+    new = young = 0.0
+    for before, copy in zip(dates, dates[1:]):
+        for decided, cases in copies[copy].items():
+            came = max(0, cases - copies[before].get(decided, 0))
+            new += came
+            # the day it came in is not known, only that it was between the two copies
+            days = range(max(before + 1, decided), copy + 1)
+            young += came * sum(d - decided <= YOUNG for d in days) / len(days)
+    weeks = (dates[-1] - dates[0]) / 7
+    return new / weeks, young / weeks
 
 
 def main():
-    record = courts()
-    today = record.last
-    ages = same_age(record, today - month_start(2026, 10))
-    print("Quarter, copy, days since it began, cases then, cases today")
-    for row in ages:
-        print("  ", *row)
-    write("courts_same_age.csv", ("quarter", "copy", "days_since_start", "then", "today"), ages, RESULTS)
+    copies = court_copies()
+    last = max(copies)
+    age = last - month_start(2026, 10)
+    rows = []
+    for year, month in QUARTERS:
+        points = climb(copies, year, month)
+        then = at_age(points, age)
+        rows.append((name(year, month), age, round(then), points[-1][1]))
+        print(f"  {name(year, month)}: {then:.0f} when it was {age} days old, {points[-1][1]} on {iso(last)}")
+    write("courts_same_age.csv", ("quarter", "days_since_it_began", "then", "today"), rows, RESULTS)
 
-    guesses = past_guesses(record)
-    write("courts_backtest.csv", ("read_on", "checked_on", "as_read", "curve", "later"), guesses, RESULTS)
-    raw, curve = ([g[k] / g[4] for g in guesses] for k in (2, 3))
-    print(f"{len(guesses)} past readings, average miss {miss(raw):.0%} as read, {miss(curve):.0%} with the curve")
-
-    for first, last in (("2026-06-28", "2026-09-27"), ("2026-09-28", "2026-12-25")):
-        came = (record.entered >= day(first)) & (record.entered <= day(last))
-        weeks = (day(last) - day(first) + 1) / 7
-        young = came & (record.entered - record.happened <= 60)
-        print(f"{first} to {last}: {record.weight[came].sum() / weeks:.0f} cases came in a week, "
-              f"{record.weight[young].sum() / weeks:.0f} of them decided in the 60 days before")
+    rows = []
+    for a, b in (("2026-06-27", "2026-09-27"), ("2026-09-27", "2026-12-25")):
+        new, young = intake(copies, day(a), day(b))
+        rows.append((a, b, round(new, 1), round(young, 1), round(new - young, 1)))
+        print(f"  {a} to {b}: {new:.0f} cases a week came in, {young:.0f} of them decided in the last {YOUNG} days")
+    write("courts_intake.csv", ("from", "to", "a_week", f"up_to_{YOUNG}_days_old", "older"), rows, RESULTS)
 
 
 if __name__ == "__main__":

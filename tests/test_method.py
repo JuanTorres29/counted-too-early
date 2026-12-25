@@ -42,16 +42,18 @@ def made_up(rate, wait, seed, years=(2020, 2027)):
 
 
 def test_recovers_what_is_missing_in_a_made_up_world():
-    off = []
+    missing, off = [], []
     for seed in range(20):
         record = made_up(3, 120, seed)
         today, later = day("2025-01-28"), day("2026-01-28")
         first, after = month_start(2024, 1), month_start(2025, 1)
         truth = record.count(first, after, later)
-        assert record.count(first, after, today) < 0.85 * truth
+        missing.append(1 - record.count(first, after, today) / truth)
         off.append(expected(record, 2024, today, later) / truth - 1)
+    print(f"missing {np.mean(missing):.1%}, off by {np.mean(np.abs(off)):.1%}, with its sign {np.mean(off):+.1%}")
+    assert np.mean(missing) > 0.2
+    assert np.mean(np.abs(off)) < 0.025
     assert abs(np.mean(off)) < 0.01
-    assert max(map(abs, off)) < 0.08
 
 
 def test_a_forecast_sees_nothing_that_came_later():

@@ -16,7 +16,7 @@ WINDOW = 365    # learn from the arrivals of the last year only, because the pac
 
 def arrival_curve(record, today, window=WINDOW, longest=LONGEST):
     """share[d]: part of the events on record at `longest` days old that were already there at d days old."""
-    since = max(today - window, record.watched_since)
+    since = today - window
     seen = record.entered <= today
     happened, entered, weight = record.happened[seen], record.entered[seen], record.weight[seen]
     delay = np.maximum(entered - happened, 0)

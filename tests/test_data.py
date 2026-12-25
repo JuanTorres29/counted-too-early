@@ -1,12 +1,15 @@
 """What the data must hold, and what must never be in them."""
 import datetime as dt
 
-from early.data import aiid, courts, day, read
-from early.printed import bars, best_days
+from early.courts import at_age, climb
+from early.curve import month_start
+from early.data import aiid, court_copies, day, read
+from early.printed import backups, bars, best_days, whole_year
 
 
 def test_only_dates_and_numbers():
     assert set(read("aiid.csv")[0]) == {"incident", "happened", "entered", "entered_from"}
+    assert set(read("aiid_copies.csv")[0]) == {"read_on", "year", "incidents"}
     assert set(read("courts.csv")[0]) == {"read_on", "decided_on", "cases"}
     assert all(r["incident"].isdigit() and day(r["happened"]) and day(r["entered"]) for r in read("aiid.csv"))
     assert all(day(r["read_on"]) >= day(r["decided_on"]) and int(r["cases"]) > 0 for r in read("courts.csv"))
@@ -26,9 +29,28 @@ def test_the_printed_charts_come_out():
     assert gaps == {((2017, -1), (2019, 1), (2020, -1))}
 
 
-def test_sharing_out_the_days_between_copies_keeps_every_case():
-    record = courts()
-    last = max(day(r["read_on"]) for r in read("courts.csv"))
-    cases = sum(int(r["cases"]) for r in read("courts.csv") if day(r["read_on"]) == last)
-    assert record.last == last
-    assert abs(record.weight.sum() - cases) / cases < 0.03
+def test_two_real_backups_show_the_printed_charts():
+    """Nothing rebuilt here: the backups of those two weeks hold the 27 bars of the last two editions."""
+    for edition, read_on in ((2025, "2025-02-10"), (2026, "2026-01-26")):
+        shown = backups()[read_on]
+        assert {y: shown[y] for y in bars()[edition]} == bars()[edition]
+
+
+def test_the_rebuilt_counts_follow_the_real_backups():
+    """Coarse before 2023, almost exact after it."""
+    record = aiid()
+    for read_on, shown in backups().items():
+        off = sum(abs(whole_year(record, y, day(read_on)) - n) for y, n in shown.items())
+        assert off / sum(shown.values()) < (0.10 if read_on < "2023" else 0.015), read_on
+
+
+def test_the_age_of_a_quarter_is_read_between_two_copies():
+    points = [(0, 0), (10, 20), (30, 60), (50, 60)]
+    assert at_age(points, 10) == 20
+    assert at_age(points, 25) == 50
+    assert at_age(points, 40) == 60
+    assert at_age(points, 51) is None
+    copies = court_copies()
+    in_the_file = sum(int(r["cases"]) for r in read("courts.csv") if day(r["read_on"]) == max(copies)
+                      and month_start(2026, 7) <= day(r["decided_on"]) < month_start(2026, 10))
+    assert climb(copies, 2026, 7)[-1] == (max(copies) - month_start(2026, 7), in_the_file)

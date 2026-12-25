@@ -10,7 +10,7 @@ when the correction works and when it does not.
 ## What was printed, and what the database says now
 
 The [AI Index](https://hai.stanford.edu/ai-index) of Stanford draws the yearly count of the
-[AI Incident Database](https://incidentdatabase.ai), and the press takes it from there.
+[AI Incident Database](https://incidentdatabase.ai).
 
 | Incidents of | Printed the next spring | In the database on 21 December 2026 |
 | --- | ---: | ---: |
@@ -18,21 +18,25 @@ The [AI Index](https://hai.stanford.edu/ai-index) of Stanford draws the yearly c
 | 2024 | 233 | 320 |
 | 2025 | 362 | 482 |
 
-The report does say, in a footnote, that the totals keep changing. The comparison is what suffers most.
-A year that has just ended is put beside one that has had twelve more months to fill up, and the growth
-comes out too small:
+Since the 2025 edition, a footnote says that the totals keep changing. What suffers most is the
+comparison. A year that has just ended is put beside one that has had twelve more months to fill up, and
+the growth comes out too small:
 
-| Growth | As printed | Both years at the same age, on 28 January |
+| Growth | In the chart | Both years at the same age, on 28 January |
 | --- | ---: | ---: |
 | 2023 over 2022 | +32% | +56% |
 | 2024 over 2023 | +56% | +87% |
-| 2025 over 2024 | +55% in the text, +29% in the chart | +57% |
+| 2025 over 2024 | +29% | +57% |
 
-The 2026 edition gives two answers. Its text says "362 in 2025, up from 233 in 2024", and that 233 was
-printed the year before, when 2024 was as young as 2025 is there. So the text happens to make the fair
-comparison. The chart does not: its bar for 2024 stands at 281.
+The report prints the first two. The third is our division: the 2026 edition gives no percentage. Its
+text does make the fair comparison, "362 in 2025, up from 233 in 2024", because that 233 was printed the
+year before, when 2024 was as young as 2025 is there. Its chart has 281 for 2024.
 
 ![Incidents of each year in the database, by months since the year began](figures/incidents.svg)
+
+Comparing at the same age is fair only while the editors keep their pace. Read on 21 December, 2024 was
+87% above 2023; a year later, still 87%, and two years later, 92%. For 2025 over 2024 it was 55%, and a
+year later it is 73%. For 2022 over 2021 it was useless: 289% at first, and 55% a year later.
 
 ## The next chart will show a fall
 
@@ -40,16 +44,21 @@ On 21 December 2026 the database had 376 incidents for 2026 and 482 for 2025. Re
 January, as for the last edition, it will show about 427 for 2026 beside 490 for 2025: the first fall
 since 2021.
 
-It should not be read as one. On 21 December 2025, the database had 334 incidents for 2025, so at the
+It should not be read as one. On 21 December 2025 the database had 334 incidents for 2025, so at the
 same age 2026 has 13% more. It is not much of a rise either: until the middle of October it was behind.
 
-| What the database will show | On 28 January 2027 | On 21 December 2027 |
+| What the database will show | Expected | Range |
 | --- | ---: | ---: |
-| Incidents of 2025 | 490 (487 to 494) | 551 (548 to 584) |
-| Incidents of 2026 | 427 (402 to 443) | 584 (499 to 687) |
+| Incidents of 2025, on 28 January 2027 | 490 | 482 to 498 |
+| Incidents of 2026, on 28 January 2027 | 427 | 402 to 443 |
+| Incidents of 2026, on 21 December 2027 | 584 | 487 to 690 |
 
-The ranges held 80% of the past answers to the same question, for periods that ended since 2024. These
-forecasts were written on 25 December 2026, and `python -m early.score` will check them.
+Each range takes in two things: at least 80% of the past answers to the same question, and what the
+count would be if it grew as each of the last four years did. For December 2027 the second gives 487 to
+543, so 584 may be high. And the past answers are few: 22 to 34 periods that overlap, all of them since
+2024, when the method was doing well.
+
+These forecasts were written on 25 December 2026, and `python -m early.score` will check them.
 
 ## Does it work?
 
@@ -67,47 +76,55 @@ only what was on record that day, and compared three guesses with what the recor
 ![Twelve-month counts as read, as guessed that day, and a year later](figures/guesses.svg)
 
 In 2022 the editors were filling in old years: half of what came in that year had happened more than
-two years before. The curve took that for the normal pace and expected up to three times too many. If
-they do it again, the forecasts above will be too high. It can be seen coming, because the age of what
-comes in goes up: its median was 787 days in 2022, 70 in 2023, 33 in 2024, 16 in 2025 and 69 in 2026.
+two years before. The curve took that for the normal pace, and then it stopped.
 
-## Another record, the other answer
+It can be seen coming, because what comes in gets older. Its median age was 787 days in 2022, 70 in 2023,
+33 in 2024, 16 in 2025 and 69 in 2026. That last number is a warning. The curve now expects the filling-in
+of 2026 to go on: if it stops, 584 is too high, and if it grows, too low.
+
+## A second record
 
 The [AI Hallucination Cases Database](https://www.damiencharlotin.com/hallucinations/) of Damien
 Charlotin lists the court decisions that found invented material in a filing. On 25 December 2026 it had
-195 decisions from the last quarter and 397 from the one before. It looks as if they had halved.
+194 decisions from the last quarter and 393 from the one before. It looks as if they had halved.
 
-Here a good part of the fall is true. At the same age, the third quarter had 298 decisions and the fourth
-has 195: 35% fewer. And the list has not slowed down. It took in 33 cases a week from July to September,
-and 30 a week since.
+When the third quarter was as young as the fourth is now, 85 days, it had about 277. So the fall is 30%,
+not 51%.
 
 ![Court decisions of each quarter on the list, by days since the quarter began](figures/decisions.svg)
 
-So one fall is an effect of the calendar and most of the other is not, and the raw counts of the two look
-alike.
+Is that 30% real? The author of the list
+[wrote in November](https://artificialauthority.ai/p/hallucinations-case-database-faq) that the numbers
+began to taper off in the third quarter. The list alone cannot tell that from a longer delay. Almost as
+many cases come in as before, 31 a week against 34, but fewer of them are from the last sixty days (21
+against 27) and more are older (11 against 7).
 
-We make no forecast for this list. Its pace has changed too much: in 14 past readings, the curve missed by
-11% and the plain count by 10%.
+We make no forecast for this list: its pace has changed too much.
 
 ## How it works
 
 It is the method that was used to read AIDS diagnoses before all the reports were in
-([Lagakos and others, 1988](https://doi.org/10.1093/biomet/75.3.515)), and the one insurers use for
-accidents that nobody has claimed for yet. Take every incident that was on record when it was 90 days
-old, and ask what part of them arrived that very day. Do the same for every other age, chain the parts
-together, and you know how complete a count is at each age. Divide by that. It learns from the arrivals
-of the last twelve months only, because the pace of the editors changes.
+([Brookmeyer and Liao, 1990](https://doi.org/10.1093/oxfordjournals.aje.a115665)), and the one insurers
+use for accidents that nobody has claimed for yet. Take every incident that was on record when it was 90
+days old, and ask what part of them arrived that very day. Do the same for every other age, chain the
+parts together, and you know how complete a count is at each age. Divide by that. It learns from the
+arrivals of the last twelve months only, because the pace of the editors changes.
 
 The method is in [`early/curve.py`](early/curve.py), and it is checked against things we did not make:
 
-- **The three printed charts.** The dates of entry are rebuilt from the database's own records. If they
-  are right, there must be a day on which the database showed exactly what the report printed. There is
-  one for each edition. Of the 39 bars, 30 come out exact. The other nine are off by one, in the same
-  three years each time.
+- **The printed charts.** The dates of entry are rebuilt from the identifiers of the database's own
+  records. If they are right, there must be a day on which the database showed what the report printed.
+  For each of the three editions there is one, with three bars off by one.
+- **The real backups.** The database publishes its
+  [weekly backups](https://incidentdatabase.ai/research/snapshots/) since 2021. Those of 10 February 2025
+  and 26 January 2026 hold the 27 bars of the last two charts. We counted seven, and the rebuilt counts
+  follow them: almost exactly since 2023, and less so before. In January 2022 the differences, year by
+  year, add up to 14 in 143 incidents.
 - **A classic article.** Given the insurance figures in
   [Mack (1993)](https://www.casact.org/library/astin/vol23no2/213.pdf), it returns the total printed there,
   18,681 thousand.
-- **A made-up world** where the truth is known: it finds what is missing with an average error under 1%.
+- **A made-up world** where the truth is known. The plain count is 24% short, and the corrected one is off
+  by 2% on average.
 
 ## What it does not say
 
@@ -122,7 +139,9 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - Compare years at the same age: this January's count with the one you made last January, not with last
   year's count as it stands now.
 - To estimate where the new year will end up, multiply it by how much the count of the year before has
-  grown since you read it. That one line does most of the work.
+  grown since you read it. Since 2024 that one line has missed by 9%, against 22% for the plain count. In
+  2023 it would have been worse than doing nothing.
+- Look at the age of what comes in. If it jumps, trust neither.
 - Print the day on which you read the database.
 - If you run a database, publish the day on which each record was created. The AI Incident Database has
   [an open proposal](https://github.com/responsible-ai-collaborative/aiid/issues/4049) for that, and
@@ -132,7 +151,7 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 
 ```
 pip install -r requirements.txt
-python -m early.printed     # the three charts against the rebuilt dates
+python -m early.printed     # the rebuilt dates against the printed charts and the real backups
 python -m early.backtest    # would it have worked?
 python -m early.now         # today's counts and the forecasts
 python -m early.courts      # the court decisions

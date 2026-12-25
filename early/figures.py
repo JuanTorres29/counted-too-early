@@ -2,11 +2,10 @@
 
     python -m early.figures
 """
-
 from .backtest import RESULTS
-from .courts import copies, name
+from .courts import at_age, climb, name
 from .curve import expected, month_start
-from .data import DATA, aiid, courts, day, read
+from .data import DATA, aiid, court_copies, day, read
 
 FIGURES = DATA.parent / "figures"
 INK, SOFT, RULE, PALE = "#14181d", "#4b5560", "#dfe4ea", "#b4bfca"
@@ -29,7 +28,8 @@ class Chart:
 
     def text(self, x, y, words, color=INK, size=11, anchor="start", bold=False):
         self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-size="{size}" '
-                          f'text-anchor="{anchor}" font-weight="{600 if bold else 400}">{words}</text>')
+                          f'text-anchor="{anchor}" font-weight="{600 if bold else 400}" '
+                          f'paint-order="stroke" stroke="#fff" stroke-width="4">{words}</text>')
 
     def line(self, points, color, width=2, dash=""):
         path = " ".join(f"{self.px(x):.1f},{self.py(y):.1f}" for x, y in points)
@@ -61,7 +61,7 @@ class Chart:
             f'fill="#fff"/>\n' + "\n".join(self.parts) + "\n</svg>\n", encoding="utf-8", newline="\n")
 
 
-def climb(record, first, after, until, step=7):
+def week_by_week(record, first, after, until, step=7):
     """How many events of a period were on record, week by week, since the period began."""
     days = list(range(first, until, step)) + [until]
     return [((d - first) / MONTH, record.count(first, after, d)) for d in days]
@@ -81,7 +81,7 @@ def incidents():
     ends = {}
     for year, color in shown.items():
         first, after = month_start(year, 1), month_start(year + 1, 1)
-        points = climb(record, first, after, record.last)
+        points = week_by_week(record, first, after, record.last)
         c.line(points, color, 3 if year >= 2025 else 2)
         ends[year] = points[-1]
     first = month_start(2026, 1)
@@ -108,21 +108,27 @@ def incidents():
 
 
 def decisions():
-    record = courts()
+    copies = court_copies()
+    age = max(copies) - month_start(2026, 10)
     c = Chart(700, 330, 40, 86, 34, 40, (0, 455), (0, 520),
-              "Court decisions of each quarter on the list, by days since the quarter began. The last quarter of 2026 "
-              "runs well below the others at the same age")
+              "Court decisions of each quarter on the list, by days since the quarter began. At 85 days the last quarter "
+              "of 2026 has 194 and the one before had about 277. All of them kept climbing for more than a year")
     c.grid(range(0, 501, 100), [(m, f"{m}") for m in range(0, 421, 60)])
     c.text(c.px(227), c.size[1] - 6, "Days since the quarter began", SOFT, 10.5, "middle")
     c.text(4, 14, "Decisions of that quarter on the list", INK, 11.5, bold=True)
+    c.upright(age, 0, 520, SOFT, 1, "2 3")
+    c.text(c.px(age), 28, f"{age} days", SOFT, 10.5, "middle")
     colors = {(2025, 10): PALE, (2026, 1): "#93a1af", (2026, 4): SOFT, (2026, 7): BLUE, (2026, 10): ORANGE}
     for (year, month), color in colors.items():
-        first, after = month_start(year, month), month_start(year, month + 3)
-        points = [(t - first, record.count(first, after, t)) for t in copies() if t > first]
-        c.line([(0, 0)] + points, color, 3 if (year, month) >= (2026, 7) else 2)
+        recent = (year, month) >= (2026, 7)
+        points = climb(copies, year, month)
+        c.line(points, color, 3 if recent else 2)
         x, y = points[-1]
         c.dot(x, y, color)
-        c.text(c.px(x) + 8, c.py(y) + 4, f"{name(year, month)}: {y:.0f}", INK, 11, bold=(year, month) >= (2026, 7))
+        c.text(c.px(x) + 8, c.py(y) + (18 if month == 4 else 4), f"{name(year, month)}: {y}", INK, 11, bold=recent)
+    then = at_age(climb(copies, 2026, 7), age)
+    c.dot(age, then, BLUE)
+    c.text(c.px(age) + 9, c.py(then) + 6, f"about {then:.0f}", INK, 11, bold=True)
     c.save("decisions.svg")
 
 
