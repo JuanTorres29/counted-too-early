@@ -28,6 +28,9 @@ scale in the PDF, and dividing by the last one gives whole numbers for all of th
 **The copies of the court list.** They are not evenly spaced. The count at an age that falls between two
 copies is read on a straight line between them, so it is approximate.
 
+**The weekly page.** `live/history.csv`, with one line for each week, and the files of the page are made from
+the weekly backups of the AI Incident Database and carry its licence.
+
 **The incidents of agents.** Rogue AI Tracker had 260, and here are the 175 with a date for the event itself.
 When only the month is known, the last day of it counts. The page is
 `https://rogueaitracker.com/incidents/` and the last column.

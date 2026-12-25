@@ -23,7 +23,8 @@ def years_on(number, years):
 def past_answers(record, wait, ahead, since=2024):
     """The same guess, made at the same point of every twelve-month period that ended since then:
     how many times the guess the record showed in the end."""
-    rows = [twelve_months(record, y, m, wait, ahead) for y in range(since, 2027) for m in range(1, 13)]
+    last = dt.date.fromordinal(record.last).year
+    rows = [twelve_months(record, y, m, wait, ahead) for y in range(since, last + 1) for m in range(1, 13)]
     return [1 / r for r in ratios([r for r in rows if r], "curve")]
 
 

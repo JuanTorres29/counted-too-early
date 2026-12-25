@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5a91'/%3E%3Cpath d='M8 24V14M14 24V8M20 24v-7' stroke='white' stroke-width='4'/%3E%3Cpath d='M20 14V8M26 24V8' stroke='white' stroke-width='4' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<title>Counted too early: how many AI incidents are not on record yet</title>
+<meta name="description" content="Every week this page reads the AI Incident Database and works out how much of the last year is still missing from it.">
+<meta property="og:title" content="Counted too early">
+<meta property="og:description" content="How many AI incidents of the last year are not on record yet. Read again every week.">
+<style>
+@font-face { font-family: "Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-sans-500.woff2) format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Plex Serif"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-serif-500.woff2) format("woff2"); }
+:root {
+  color-scheme: light;
+  --page: #eef2f5; --surface: #ffffff; --ink: #14202b; --ink-2: #51606c; --line: #dde4ea; --axis: #aebac4;
+  --seen: #1f5a91; --guess: #c4560a; --focus: #0b3f70; --tip: #14202b; --tip-ink: #ffffff; --tip-2: #b9c6d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d1216; --surface: #151b21; --ink: #e9eef2; --ink-2: #9caab5; --line: #28323b; --axis: #4b5965;
+    --seen: #4f93d6; --guess: #dd7730; --focus: #8fc0ef; --tip: #e9eef2; --tip-ink: #14202b; --tip-2: #51606c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 "Plex Sans", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+h1, h2, p, table, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1 { font: 500 44px/1.1 "Plex Serif", Georgia, serif; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font: 500 24px/1.25 "Plex Serif", Georgia, serif; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--axis); } a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.lead { margin-top: 14px; font-size: 18px; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
+.when { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+section { background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); padding: 28px; margin-top: 20px; }
+section > p { max-width: 66ch; text-wrap: pretty; } section h2 + p { margin-top: 8px; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* solid: on record. Hatched: not in yet. The same all over the page. */
+.solid { background: var(--seen); }
+.hatch { background: repeating-linear-gradient(135deg, var(--guess) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--guess); }
+
+.pair { display: grid; grid-template-columns: auto 1fr; gap: 0 48px; margin-top: 16px; }
+.pair dt { font-size: 15px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; } .pair dt i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.pair dd { font: 500 64px/1.05 "Plex Serif", Georgia, serif; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.pair dd.guess { color: var(--guess); } .pair small { display: block; font: 400 14px/1.45 "Plex Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--ink-2); margin-top: 4px; }
+.bar { position: relative; height: 34px; margin: 22px 0 8px; display: flex; gap: 2px; }
+.bar i { display: block; height: 100%; } .bar .solid { border-radius: 4px 0 0 4px; } .bar .hatch { border-radius: 0 4px 4px 0; }
+.range { position: relative; height: 14px; } .range::before { content: ""; position: absolute; left: var(--from); width: calc(var(--to) - var(--from)); top: 3px; height: 8px; border: solid var(--ink-2); border-width: 0 1.5px 1.5px; }
+.note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 70ch; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin-top: 20px; }
+.two > div { border-top: 2px solid var(--axis); padding-top: 12px; } .two > div.fair { border-color: var(--ink); }
+.two b { display: block; font: 500 40px/1.1 "Plex Serif", Georgia, serif; letter-spacing: -0.02em; } .two .plain b { color: var(--ink-2); }
+.two span { display: block; font-weight: 500; margin-bottom: 2px; } .two p { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-2); margin: 18px 0 6px; list-style: none; padding: 0; }
+.legend i { display: inline-block; margin-right: 8px; vertical-align: -1px; } .legend .sq { width: 13px; height: 13px; border-radius: 3px; } .legend .ln { width: 20px; height: 0; border-top: 2.5px solid; vertical-align: 4px; }
+.plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.plot text { font-size: 13px; fill: var(--ink-2); font-variant-numeric: tabular-nums; } .plot .strong { fill: var(--ink); font-weight: 500; }
+
+.scroll { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { text-align: right; vertical-align: bottom; font-weight: 500; color: var(--ink-2); font-size: 13px; line-height: 1.35; padding: 0 0 8px 16px; }
+td { text-align: right; padding: 9px 0 9px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+tr.first td { font-weight: 600; } tr.rule td { border-top: 2px solid var(--axis); } td.faint { color: var(--ink-2); font-weight: 400 !important; } td b { font-weight: 600; } td small { display: block; font-size: 13px; color: var(--ink-2); }
+details { margin-top: 14px; font-size: 14px; } summary { cursor: pointer; color: var(--ink-2); } details table { font-size: 14px; margin-top: 10px; max-width: 460px; }
+
+.read { padding-left: 18px; margin-top: 12px; display: grid; gap: 10px; max-width: 66ch; }
+footer { margin-top: 28px; font-size: 14px; line-height: 1.55; color: var(--ink-2); display: grid; gap: 8px; max-width: 76ch; }
+.tip { position: fixed; z-index: 5; pointer-events: none; background: var(--tip); color: var(--tip-ink); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.45; max-width: 260px; opacity: 0; transition: opacity .1s; }
+.tip.on { opacity: 1; } .tip .t { color: var(--tip-2); margin-bottom: 2px; } .tip .r { display: flex; align-items: baseline; gap: 7px; } .tip .r b { font-weight: 600; font-variant-numeric: tabular-nums; } .tip .r span { color: var(--tip-2); }
+@media (max-width: 620px) {
+  main { padding: 32px 16px 48px; } h1 { font-size: 36px; } .lead { font-size: 17px; } section { padding: 22px 18px; }
+  .pair { gap: 0 24px; } .pair dd { font-size: 48px; } .two { grid-template-columns: 1fr; gap: 18px; }
+  table { font-size: 14px; } th, td { padding-left: 10px; } .wide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Counted too early</h1>
+    <p class="lead">The <a href="https://incidentdatabase.ai">AI Incident Database</a> is still adding incidents that happened last year. Every week this page reads it again and works out how much of the last year is not there yet.</p>
+    <p class="when" id="when"></p>
+  </header>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now"></h2>
+    <dl class="pair">
+      <div><dt><i class="solid"></i>On record</dt><dd id="seen"></dd></div>
+      <div><dt><i class="hatch"></i>Expected in a year</dt><dd class="guess" id="expected"></dd></div>
+    </dl>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="range" id="range" aria-hidden="true"></div>
+    <p class="note" id="range-note"></p>
+    <div class="two">
+      <div class="plain"><span>In a chart made today</span><b id="chart-growth"></b><p id="chart-why"></p></div>
+      <div class="fair"><span>At the same age</span><b id="fair-growth"></b><p id="fair-why"></p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-months">
+    <h2 id="h-months">The last months always look quiet</h2>
+    <p>Each bar is the month in which the incident happened, not the one in which it was written down.</p>
+    <ul class="legend"><li><i class="sq solid"></i>On record</li><li><i class="sq hatch"></i>Expected to come in within a year</li></ul>
+    <div class="plot" id="months"></div>
+    <p class="note" id="months-note"></p>
+    <details><summary>The same in a table</summary><table id="months-table"></table></details>
+  </section>
+
+  <section aria-labelledby="h-right">
+    <h2 id="h-right">Would it have been right?</h2>
+    <p id="right"></p>
+    <ul class="legend"><li><i class="ln" style="border-color:var(--axis)"></i>As read, four weeks after</li><li><i class="ln" style="border-color:var(--guess);border-top-style:dashed"></i>Estimate of that day</li><li><i class="ln" style="border-color:var(--seen)"></i>What there was a year later</li></ul>
+    <div class="plot" id="track"></div>
+    <p class="note">Incidents of the twelve months that end on each date.</p>
+    <p class="note" id="age"></p>
+  </section>
+
+  <section aria-labelledby="h-kinds">
+    <h2 id="h-kinds">What is behind it</h2>
+    <p>The same twelve months, beside the twelve before them when they were as young. In bold, the changes that chance alone does not explain.</p>
+    <div class="scroll"><table id="kinds"></table></div>
+    <p class="note">MIT's <a href="https://airisk.mit.edu/ai-incident-tracker">AI Incident Tracker</a> sorts the incidents with a program, and asks to take its patterns as indicative. The kinds with fewer than 40 incidents in the two years are left out, except for the last one.</p>
+  </section>
+
+  <section aria-labelledby="h-said">
+    <h2 id="h-said">Said in advance</h2>
+    <p>Written on 25 December 2026 for the whole years. They stay as they were, and when the day comes the last column fills itself.</p>
+    <div class="scroll"><table id="said"></table></div>
+  </section>
+
+  <section aria-labelledby="h-read">
+    <h2 id="h-read">Before you quote a number</h2>
+    <ul class="read">
+      <li><b>A recent zero is not a zero.</b> On 30 June 2026 the database did not have a single incident of that year in which an AI went after goals of its own. Twelve had already happened.</li>
+      <li><b>It is not how many incidents happen.</b> Many are never reported anywhere. This is only about what the database will show later.</li>
+      <li><b>More incidents are not more danger.</b> More use, more press or more editors also give more of them.</li>
+      <li><b>Say on which day you read it,</b> and compare a year with the one before at the same age.</li>
+    </ul>
+    <p class="note">As files: <a href="months.csv">the months</a>, <a href="track.csv">the past estimates</a> and <a href="history.csv">what this page has said each week</a>.</p>
+  </section>
+
+  <footer>
+    <span>Built by Juan Torres. <a href="https://github.com/JuanTorres29/counted-too-early">The study behind it</a> has the method, the checks and the code. It is the one insurers use for accidents that nobody has claimed for yet.</span>
+    <span>Data: weekly backups of the <a href="https://incidentdatabase.ai/research/snapshots/">AI Incident Database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and kinds from the <a href="https://airisk.mit.edu">MIT AI Risk Repository</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Neither of them has reviewed this page, and its files carry the first licence.</span>
+  </footer>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const day = (text) => new Date(`${text}T12:00:00`);
+const say = (text, options) => day(text).toLocaleDateString("en-GB", options);
+const full = { day: "numeric", month: "long", year: "numeric" }, monthYear = { month: "long", year: "numeric" };
+const growth = (v) => `${v < 0 ? "−" : "+"}${Math.round(Math.abs(v) * 100)}%`;
+
+// Everything goes in as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k === "style" ? node.style.cssText = v : node.setAttribute(k, v);
+  node.append(...children);
+  return node;
+}
+function svg(tag, attrs = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const tip = $("tip");
+function showTip(x, y, title, lines) {
+  tip.replaceChildren(el("div", { class: "t" }, title), ...lines.map(([value, label]) => el("div", { class: "r" }, el("b", {}, value), el("span", {}, label))));
+  tip.classList.add("on");
+  const box = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, x + 16 + box.width > innerWidth - 8 ? x - box.width - 16 : x + 16)}px`;
+  tip.style.top = `${Math.max(8, y - box.height - 12)}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+addEventListener("scroll", hideTip, { passive: true });
+
+// The top
+const age = Math.floor((Date.now() - day(D.read_on)) / 864e5);
+$("when").textContent = `Last read: the backup of ${say(D.read_on, full)}, with ${D.incidents.toLocaleString("en-US")} incidents.` + (age > 21 ? ` That is ${age} days ago, so something has stopped: take these numbers as old.` : "");
+$("h-now").textContent = `AI incidents from ${say(D.first, monthYear)} to ${say(D.last, monthYear)}`;
+$("seen").textContent = D.on_record;
+$("expected").textContent = D.expected;
+const most = Math.max(D.high, D.expected) * 1.04, part = (v) => `${(v / most * 100).toFixed(2)}%`;
+$("bar").append(el("i", { class: "solid", style: `width:${part(D.on_record)}` }), el("i", { class: "hatch", style: `width:${part(D.expected - D.on_record)}` }));
+$("range").style.setProperty("--from", part(D.low));
+$("range").style.setProperty("--to", part(D.high));
+$("range-note").textContent = `Between ${D.low} and ${D.high}. The range takes in most of the past answers to this same question, and what the count would be if it grew as in each of the last four years.`;
+const raw = D.on_record / D.before_now - 1, fair = D.on_record / D.before_at_this_age - 1;
+$("chart-growth").textContent = growth(raw);
+$("chart-why").textContent = `${D.on_record} against the ${D.before_now} that the twelve months before have now. But those have had a year more to fill up.`;
+$("fair-growth").textContent = growth(fair);
+$("fair-why").textContent = `${D.on_record} against the ${D.before_at_this_age} that the twelve months before had when they were this young.`;
+
+// A frame for the two charts
+function frame(host, height, top, step, label) {
+  const W = Math.max(300, host.clientWidth), H = W < 560 ? height * .85 : height, m = { l: 34, r: 8, t: 14, b: 26 };
+  const y = (v) => m.t + (H - m.t - m.b) * (1 - v / top);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", tabindex: 0, "aria-label": label });
+  for (let v = 0; v <= top; v += step) s.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? "var(--line)" : "var(--axis)" }), svg("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+  return { W, H, m, y, s };
+}
+function listen(s, n, at, show, middle) {
+  let here = n - 1;
+  const leave = () => { hideTip(); show(null); };
+  s.addEventListener("pointermove", (e) => { const b = s.getBoundingClientRect(); here = Math.max(0, Math.min(n - 1, at((e.clientX - b.left) / b.width))); show(here, e.clientX, e.clientY); });
+  s.addEventListener("pointerleave", leave); s.addEventListener("blur", leave);
+  const keys = () => { const b = s.getBoundingClientRect(); show(here, b.left + middle(here) * b.width, b.top + 70); };
+  s.addEventListener("focus", () => { if (s.matches(":focus-visible")) keys(); });
+  s.addEventListener("keydown", (e) => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (step) { e.preventDefault(); here = Math.max(0, Math.min(n - 1, here + step)); keys(); } });
+}
+
+// Month by month
+const TOO_EARLY = 1 / 3, soon = D.months.map(([, n, share]) => share < TOO_EARLY ? null : Math.round(n / share));
+function months() {
+  const host = $("months"), M = D.months, top = Math.ceil(Math.max(...soon, ...M.map((m) => m[1])) / 20) * 20;
+  const { W, H, m, y, s } = frame(host, 280, top, 20, "Incidents of each month: on record, and expected in a year. The table below has the numbers.");
+  const slot = (W - m.l - m.r) / M.length, wide = Math.min(30, slot * .72), x = (i) => m.l + slot * (i + .5) - wide / 2;
+  const defs = svg("defs"), hatch = svg("pattern", { id: "hatch", width: 5.6, height: 5.6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  hatch.append(svg("rect", { width: 2, height: 5.6, fill: "var(--guess)" })); defs.append(hatch); s.append(defs);
+  const glow = svg("rect", { y: m.t, height: H - m.t - m.b, width: slot, fill: "var(--ink)", opacity: 0 }); s.append(glow);
+  M.forEach(([month, n], i) => {
+    if (soon[i] === null) s.append(svg("text", { x: x(i) + wide / 2, y: y(n) - 8, "text-anchor": "middle", class: "strong" }, "?"));
+    else if (soon[i] > n) s.append(svg("rect", { x: x(i) + .5, y: y(soon[i]), width: wide - 1, height: y(n) - y(soon[i]) - 2, fill: "url(#hatch)", stroke: "var(--guess)", rx: 2 }));
+    s.append(svg("rect", { x: x(i), y: y(n), width: wide, height: y(0) - y(n), fill: "var(--seen)" }));
+    const d = day(`${month}-01`), every = W < 560 ? 3 : 2;
+    if ((M.length - 1 - i) % every === 0) s.append(svg("text", { x: x(i) + wide / 2, y: H - 8, "text-anchor": "middle" }, d.toLocaleDateString("en-GB", { month: "short" }) + (d.getMonth() < every ? ` ${String(d.getFullYear()).slice(2)}` : "")));
+  });
+  listen(s, M.length, (f) => Math.floor((f * W - m.l) / slot), (i, px, py) => {
+    glow.setAttribute("opacity", i === null ? 0 : .06); if (i === null) return;
+    glow.setAttribute("x", m.l + slot * i);
+    showTip(px, py, say(`${M[i][0]}-01`, monthYear), [[M[i][1], "on record"], soon[i] === null ? ["?", "too early to say"] : [soon[i], "expected in a year"]]);
+  }, (i) => (m.l + slot * (i + .5)) / W);
+  host.replaceChildren(s);
+}
+const young = D.months.filter((m) => m[2] < TOO_EARLY).length, whole = D.months.at(-1 - young);
+$("months-note").textContent = `Of what there will be of ${say(`${whole[0]}-01`, monthYear)} in a year, ${Math.round(whole[2] * 100)}% is in. ${young ? "A question mark means that less than a third is: too early to say anything." : ""}`;
+$("months-table").append(el("thead", {}, el("tr", {}, ...["Month", "On record", "Expected in a year"].map((t) => el("th", { scope: "col" }, t)))),
+  el("tbody", {}, ...D.months.map(([month, n], i) => el("tr", {}, el("td", {}, say(`${month}-01`, monthYear)), el("td", {}, n), el("td", {}, soon[i] ?? "Too early")))));
+
+// The past estimates
+function track() {
+  const host = $("track"), T = D.track, top = Math.ceil(Math.max(...T.flat().filter(Number.isFinite)) / 100) * 100;
+  const { W, H, m, y, s } = frame(host, 300, top, 100, "Twelve-month counts as read, as estimated that day, and as they were a year later. The file of past estimates has the numbers.");
+  const x = (i) => m.l + 6 + (W - m.l - m.r - 12) * (i / (T.length - 1));
+  const line = (k, attrs) => s.append(svg("path", { d: T.map((t, i) => [i, t[k]]).filter(([, v]) => v !== null).map(([i, v], j) => `${j ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""), fill: "none", "stroke-linejoin": "round", "stroke-width": 2, ...attrs }));
+  T.forEach(([end], i) => { const d = day(end); if (d.getMonth() === 11 || (d.getMonth() === 5 && W > 560)) s.append(svg("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, d.toLocaleDateString("en-GB", { month: "short", year: "2-digit" }))); });
+  line(1, { stroke: "var(--axis)" }); line(3, { stroke: "var(--seen)", "stroke-width": 2.5 }); line(2, { stroke: "var(--guess)", "stroke-dasharray": "5 4" });
+  const last = T.length - 1; s.append(svg("circle", { cx: x(last), cy: y(T[last][2]), r: 4, fill: "var(--guess)", stroke: "var(--surface)", "stroke-width": 2 }));
+  const guide = svg("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", visibility: "hidden" }); s.append(guide);
+  listen(s, T.length, (f) => Math.round((f * W - m.l - 6) / (W - m.l - m.r - 12) * last), (i, px, py) => {
+    guide.setAttribute("visibility", i === null ? "hidden" : "visible"); if (i === null) return;
+    guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i));
+    const [end, seen, guess, later] = T[i];
+    showTip(px, py, `Twelve months to ${say(end, monthYear)}`, [[seen, "as read"], [guess, "estimate of that day"], later === null ? ["–", "a year later: not yet"] : [later, "a year later"]]);
+  }, (i) => x(i) / W);
+  host.replaceChildren(s);
+}
+$("right").textContent = `Since 2024 it has missed by ${Math.round(D.miss.curve * 100)}% on average, over ${D.tested} periods, and the plain count by ${Math.round(D.miss.as_read * 100)}%. Before the middle of 2023 it would have made things worse, because the editors were filling in old years.`;
+const [older, usual] = D.age;
+$("age").textContent = `What warns of that is the age of what comes in. In the last three months half of it was more than ${older} days old, and a year ago more than ${usual}. ` +
+  (older > usual * 1.5 ? "So take today's estimate with care: if the editors are only catching up with old months, it is too high." : older * 1.5 < usual ? "It is coming in sooner than a year ago, so today's estimate may be too high." : "The two are close, and that is when the method works.");
+
+// Kinds
+const words = { "2.1": "Privacy", "3.1": "False or misleading information", "4.1": "Disinformation and surveillance", "4.2": "Cyberattacks, weapons and mass harm", "4.3": "Fraud and scams", "5.1": "Overreliance and unsafe use", "7.1": "An AI after its own goals", "7.3": "Lack of capability or robustness" };
+const causes = new Set(["all", "AI", "Human"]), rest = D.groups.filter((g) => !causes.has(g.group));
+const ordered = [...D.groups.filter((g) => causes.has(g.group)), ...rest.filter((g) => g.group !== "7.1").sort((a, b) => b.now - a.now), ...rest.filter((g) => g.group === "7.1")];
+$("kinds").append(el("thead", {}, el("tr", {}, ...["Incidents", "Now", "The year before, at this age", "Change", "In a chart made today"].map((t, i) => el("th", { scope: "col", class: i === 4 ? "wide" : "" }, t)))),
+  el("tbody", {}, ...ordered.map((g, i) => {
+    const change = g.same_age ? growth(g.same_age[0]) : "–", sure = g.same_age && (g.same_age[1] > 0 || g.same_age[2] < 0);
+    return el("tr", { class: i ? (i === 3 ? "rule" : "") : "first" }, el("td", {}, words[g.group] ?? g.name), el("td", {}, g.now), el("td", {}, g.before_at_this_age),
+      el("td", {}, sure ? el("b", {}, change) : change), el("td", { class: "faint wide" }, g.in_a_chart === null ? "–" : growth(g.in_a_chart)));
+  })));
+
+// Forecasts
+$("said").append(el("thead", {}, el("tr", {}, ...["", "On this day", "Expected", "It showed"].map((t) => el("th", { scope: "col" }, t)))),
+  el("tbody", {}, ...D.forecasts.map((f) => el("tr", {}, el("td", {}, f.what), el("td", {}, say(f.on, { day: "numeric", month: "short", year: "numeric" })), el("td", {}, el("b", {}, f.expected), el("small", {}, `${f.low} to ${f.high}`)),
+    el("td", {}, f.shown === null ? "Not yet" : `${f.shown}, ${f.shown >= f.low && f.shown <= f.high ? "inside" : "outside"}`)))));
+
+const draw = () => { months(); track(); };
+draw();
+let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(draw, 120); });
+</script>
+</body>
+</html>
