@@ -60,16 +60,55 @@ count would be if it grew as each of the last four years did. For December 2027 
 
 These forecasts were written on 25 December 2026, and `python -m early.score` will check them.
 
+## What is behind the total
+
+MIT's [AI Incident Tracker](https://airisk.mit.edu/ai-incident-tracker) sorts every incident of the
+database by kind of risk and by who caused it, and draws the count of each year. Read too early, those
+charts hide more than the total does:
+
+| Incidents | 2025, on 21 December 2025 | 2025, now | 2026, now | In a chart made today | At the same age |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All of them | 334 | 482 | 376 | -22% | +13% |
+| Caused by the AI system | 97 | 156 | 154 | -1% | +59% |
+| Caused by a person | 235 | 323 | 220 | -32% | -6% |
+| Fraud and scams (kind 4.3) | 147 | 195 | 106 | -46% | -28% |
+| Lack of capability or robustness (7.3) | 31 | 50 | 65 | +30% | +110% |
+| Cyberattacks, weapons and mass harm (4.2) | 8 | 12 | 31 | +158% | +288% |
+| An AI after its own goals (7.1) | 0 | 0 | 19 | | |
+
+![Incidents caused by the AI system and by a person, by months since the year began](figures/causes.svg)
+
+Scams fell, and what was caused by the AI system itself rose, by more than chance explains: between 23%
+and 105%. The other kinds are in [`results/kinds.csv`](results/kinds.csv).
+
+**The last row is the slowest to come out.** On 31 August 2026 the database had 4 of those incidents. Today it
+has 16 that had already happened by then, so it was showing one in four. Of all the other incidents it was
+showing 199 of 256, and no other kind with more than one incident was so far behind. Six of the sixteen are
+known only because OpenAI published them ([1784](https://incidentdatabase.ai/cite/1784),
+[1802](https://incidentdatabase.ai/cite/1802), [1803](https://incidentdatabase.ai/cite/1803),
+[1804](https://incidentdatabase.ai/cite/1804), [1806](https://incidentdatabase.ai/cite/1806) and
+[1807](https://incidentdatabase.ai/cite/1807)), but without those six it is still 4 of 10.
+
+Three cautions:
+
+- A program does the sorting, and MIT asks to take its patterns as indicative. It changed version twice in
+  the autumn of 2026. Among the incidents that got in before September, all sorted by one version, the
+  changes go the same way but are smaller: from 59 to 73 for the AI, and from 169 to 130 for people.
+- The part caused by the AI did not jump with the new version: 41% of what got in from June to August, 40%
+  in October. The cyberattacks did jump after August, but their titles leave little doubt about what they are.
+- More attention also gives more incidents, and this record cannot tell the two apart.
+
 ## Does it work?
 
 Since the middle of 2023, yes. Before that it would have made things worse.
 
 For every month since January 2022 we took the last twelve months, read them four weeks later with
-only what was on record that day, and compared three guesses with what the record showed one year on.
+only what was on record that day, and compared four guesses with what the record showed one year on.
 
 | Average miss, for periods that ended | in 2022 | in 2023 | since 2024 |
 | --- | ---: | ---: | ---: |
 | The count as it was read | 40% | 17% | 22% |
+| The count corrected with the delay of the news | 32% | 8% | 17% |
 | The count times last year's growth | 75% | 61% | 9% |
 | The count divided by the curve | 81% | 41% | 6% |
 
@@ -81,6 +120,15 @@ two years before. The curve took that for the normal pace, and then it stopped.
 It can be seen coming, because what comes in gets older. Its median age was 778 days in 2022, 70 in 2023,
 33 in 2024, 16 in 2025 and 69 in 2026. That last number is a warning. The curve now expects the filling-in
 of 2026 to go on: if it stops, 584 is too high, and if it grows, too low.
+
+**The second row is how it had been done.** [Abraham and others (2026)](https://arxiv.org/abs/2604.19914),
+among them people from the tracker and from the database, correct the counts of deepfakes and of
+self-driving cars. They use the delay between an incident and the report about it, and that one is short:
+half of the incidents since 2021 were in the news within a day. But the database opens its record later: for
+half of them it took 60 days or more, and for more than a third, over four months. So the correction falls
+short, as its authors warn it would if the true delays were longer. It has a virtue: in none of the 46
+periods did it make things worse. Their article comes without code, so this is our version of it, for all
+the incidents.
 
 ## A second record
 
@@ -142,7 +190,9 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - To estimate where the new year will end up, multiply it by how much the count of the year before has
   grown since you read it. Since 2024 that one line has missed by 9%, against 22% for the plain count. In
   2023 it would have been worse than doing nothing.
-- Look at the age of what comes in. If it jumps, trust neither.
+- Look at the age of what comes in. If it jumps, trust neither. The correction with the delay of the news
+  falls short, but it is the safe one.
+- Compare the kinds at the same age too. They do not come in at the same speed.
 - Print the day on which you read the database.
 - If you run a database, publish the day on which each record was created. The AI Incident Database has
   [an open proposal](https://github.com/responsible-ai-collaborative/aiid/issues/4049) for that, and
@@ -154,11 +204,13 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 pip install -r requirements.txt
 python -m early.printed     # the rebuilt dates against the printed charts and the real backups
 python -m early.backtest    # would it have worked?
+python -m early.news        # the delay until the news, and the delay until the record
 python -m early.now         # today's counts and the forecasts
+python -m early.kinds       # what is behind the total
 python -m early.courts      # the court decisions
 python -m early.figures
 python -m pytest tests
 ```
 
-The two records come reduced to dates: no names, no titles, no text.
+The two records come reduced to dates and classes: no names, no titles, no text.
 [Where they come from, and their licences](data/README.md). The code is under the [MIT licence](LICENSE).

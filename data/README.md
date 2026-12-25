@@ -2,7 +2,8 @@
 
 | File | What it holds | Source | Licence |
 | --- | --- | --- | --- |
-| `aiid.csv` | One line per incident: its number, the day it happened and the day it got into the database | [AI Incident Database](https://incidentdatabase.ai), weekly backup of 21 December 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `aiid.csv` | One line per incident: its number, the day it happened, the day of the first news about it, the day it got into the database, who caused it and its kind | [AI Incident Database](https://incidentdatabase.ai), weekly backup of 21 December 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `kinds.csv` | The name of each kind of risk | The domains of the [MIT AI Risk Repository](https://airisk.mit.edu) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aiid_backups.csv` | How many incidents of each year since 2012 the database showed in 66 older weekly backups: every one from March 2021 to July 2022, and four until January 2026 | Its [weekly backups](https://incidentdatabase.ai/research/snapshots/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `aiid_first_seen.csv` | For each incident in them, the last backup without it and the first one with it | The same | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `courts.csv` | How many decisions of each day were on the list, in 30 dated copies from June 2025 to December 2026 | AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/. The older copies are from the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -13,6 +14,12 @@
 again. But the backup of 11 April 2022 still has the identifiers from before, one for each report, and the
 oldest one of an incident is the day it was opened (`record before the move`). The first 73 were loaded
 together on 21 July 2019.
+
+**The day of the first news.** The oldest date among the reports that the database keeps about an incident.
+
+**Who caused it, and its kind.** They come in the same backup, from MIT's
+[AI Incident Tracker](https://airisk.mit.edu/ai-incident-tracker). A program of Arcola AI sorts the incidents,
+and `classified_by` says which version of it. A person has corrected one of the 1,899.
 
 **The height of the bars.** The report only prints the number of the last bar. The others are drawn to
 scale in the PDF, and dividing by the last one gives whole numbers for all of them.

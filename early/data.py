@@ -1,4 +1,4 @@
-"""Two public records, reduced to dates.
+"""Two public records, reduced to dates and classes.
 
     python -m early.data aiid   FOLDER 2026-12-21 BACKUPS    an unpacked weekly backup of the AI Incident Database,
                                                              its date, and a folder with older ones as they come
@@ -41,10 +41,19 @@ def created(record_id):
 
 
 def build_aiid(folder, read_on, backups):
-    """When each incident happened and when it got into the database."""
+    """When each incident happened, when the first news about it came out, when it got into the database,
+    and the class that MIT's AI Risk Repository gives it."""
     copies = older_backups(backups)
     before = [records for day_of_it, records in copies.items() if day_of_it < MOVED.toordinal()][-1]
     csv.field_size_limit(10**9)
+    with open(Path(folder) / "reports.csv", encoding="utf-8-sig", newline="") as f:
+        published = {int(r["report_number"]): day(r["date_published"]) for r in csv.DictReader(f)}
+    classes, kinds = {}, {}
+    with open(Path(folder) / "classifications_MIT.csv", encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            kind, name = r["Risk Subdomain"].split(". ", 1)
+            kinds[kind] = name
+            classes[int(r["Incident ID"])] = r["Entity"], kind, r["Prompt Version"]
     rows, skipped = [], 0
     with open(Path(folder) / "incidents.csv", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -55,10 +64,14 @@ def build_aiid(folder, read_on, backups):
             if happened is None:
                 skipped += 1
                 continue
-            rows.append((int(r["incident_id"]), iso(happened), entered.isoformat(), how))
+            news = [published[int(n)] for n in re.findall(r"\d+", r["reports"]) if published.get(int(n))]
+            rows.append((int(r["incident_id"]), iso(happened), iso(min(news)) if news else "", entered.isoformat(), how,
+                         *classes.get(int(r["incident_id"]), ("", "", ""))))
     rows.sort()
-    write("aiid.csv", ("incident", "happened", "entered", "entered_from"), rows)
+    write("aiid.csv", ("incident", "happened", "first_news", "entered", "entered_from", "caused_by", "kind",
+                       "classified_by"), rows)
     write("aiid_read_on.csv", ("read_on",), [(read_on,)])
+    write("kinds.csv", ("kind", "name"), sorted(kinds.items()))
     print(f"{len(rows)} incidents, {skipped} without a date")
 
     shown, seen, last = [], {}, ""
@@ -121,11 +134,12 @@ def read(name, folder=DATA):
 
 
 class Record:
-    """Events, and when each one got on record."""
+    """Events, when each one got on record and, if it is known, when the first news about it came out."""
 
-    def __init__(self, happened, entered, weight=None, last=None):
+    def __init__(self, happened, entered, weight=None, last=None, news=None):
         self.happened = np.asarray(happened, dtype=int)
         self.entered = np.asarray(entered, dtype=int)
+        self.news = None if news is None else np.asarray(news, float)
         self.weight = np.ones(len(self.happened)) if weight is None else np.asarray(weight, float)
         self.last = int(self.entered.max()) if last is None else last
 
@@ -135,11 +149,12 @@ class Record:
         return float(self.weight[keep].sum())
 
 
-def aiid():
-    """The AI Incident Database, as of the day of the weekly backup."""
-    rows = read("aiid.csv")
+def aiid(keep=lambda r: True):
+    """The AI Incident Database, as of the day of the weekly backup: all of it, or the incidents that `keep` wants."""
+    rows = [r for r in read("aiid.csv") if keep(r)]
     return Record([day(r["happened"]) for r in rows], [day(r["entered"]) for r in rows],
-                  last=day(read("aiid_read_on.csv")[0]["read_on"]))
+                  last=day(read("aiid_read_on.csv")[0]["read_on"]),
+                  news=[day(r["first_news"]) or np.nan for r in rows])
 
 
 def court_copies():

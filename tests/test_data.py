@@ -7,12 +7,15 @@ from early.data import aiid, court_copies, day, read
 from early.printed import backups, bars, best_days, got_in_on_time, whole_year
 
 
-def test_only_dates_and_numbers():
-    assert set(read("aiid.csv")[0]) == {"incident", "happened", "entered", "entered_from"}
+def test_only_dates_numbers_and_classes():
+    assert set(read("aiid.csv")[0]) == {"incident", "happened", "first_news", "entered", "entered_from", "caused_by",
+                                        "kind", "classified_by"}
     assert set(read("aiid_backups.csv")[0]) == {"read_on", "year", "incidents"}
     assert set(read("aiid_first_seen.csv")[0]) == {"incident", "not_yet_on", "there_on"}
     assert set(read("courts.csv")[0]) == {"read_on", "decided_on", "cases"}
     assert all(r["incident"].isdigit() and day(r["happened"]) and day(r["entered"]) for r in read("aiid.csv"))
+    kinds = {r["kind"] for r in read("kinds.csv")}
+    assert all(r["caused_by"] in ("AI", "Human", "Other") and r["kind"] in kinds for r in read("aiid.csv"))
     assert all(day(r["read_on"]) >= day(r["decided_on"]) and int(r["cases"]) > 0 for r in read("courts.csv"))
 
 

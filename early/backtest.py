@@ -3,13 +3,13 @@
     python -m early.backtest
 
 Four weeks after a twelve-month period closes, which is when the AI Index reads the database,
-three numbers are written down as a guess of what the record will show one year later:
-the count as it is; the count times last year's growth; and the count divided by the curve.
+four numbers are written down as a guess of what the record will show one year later:
+the count as it is; the count corrected with the delay of the news, as others have done; the count
+times last year's growth; and the count divided by the curve.
 """
 from .curve import expected, month_start
-from .data import DATA, aiid, iso, write
-
-RESULTS = DATA.parent / "results"
+from .data import aiid, iso, write
+from .news import RESULTS, with_the_news_delay
 WAIT, YEAR = 28, 365
 
 
@@ -24,11 +24,12 @@ def twelve_months(record, year, month, wait=WAIT, ahead=YEAR):
     earlier = month_start(year - 1, month - 11), month_start(year - 1, month + 1)
     grew = record.count(*earlier, later - YEAR) / max(1.0, record.count(*earlier, today - YEAR))
     curve = expected(record, year, today, later, months=range(month - 11, month + 1))
-    return dict(period_end=iso(after - 1), read_on=iso(today), as_read=seen, last_years_growth=seen * grew,
+    return dict(period_end=iso(after - 1), read_on=iso(today), as_read=seen,
+                news_delay=with_the_news_delay(record, first, after, today), last_years_growth=seen * grew,
                 curve=curve, a_year_later=record.count(first, after, later))
 
 
-METHODS = ("as_read", "last_years_growth", "curve")
+METHODS = ("as_read", "news_delay", "last_years_growth", "curve")
 
 
 def ratios(rows, method):
