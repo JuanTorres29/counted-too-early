@@ -70,15 +70,15 @@ only what was on record that day, and compared three guesses with what the recor
 | Average miss, for periods that ended | in 2022 | in 2023 | since 2024 |
 | --- | ---: | ---: | ---: |
 | The count as it was read | 40% | 17% | 22% |
-| The count times last year's growth | 70% | 61% | 9% |
-| The count divided by the curve | 78% | 41% | 6% |
+| The count times last year's growth | 75% | 61% | 9% |
+| The count divided by the curve | 81% | 41% | 6% |
 
 ![Twelve-month counts as read, as guessed that day, and a year later](figures/guesses.svg)
 
 In 2022 the editors were filling in old years: half of what came in that year had happened more than
 two years before. The curve took that for the normal pace, and then it stopped.
 
-It can be seen coming, because what comes in gets older. Its median age was 787 days in 2022, 70 in 2023,
+It can be seen coming, because what comes in gets older. Its median age was 778 days in 2022, 70 in 2023,
 33 in 2024, 16 in 2025 and 69 in 2026. That last number is a warning. The curve now expects the filling-in
 of 2026 to go on: if it stops, 584 is too high, and if it grows, too low.
 
@@ -112,14 +112,15 @@ arrivals of the last twelve months only, because the pace of the editors changes
 
 The method is in [`early/curve.py`](early/curve.py), and it is checked against things we did not make:
 
-- **The printed charts.** The dates of entry are rebuilt from the identifiers of the database's own
-  records. If they are right, there must be a day on which the database showed what the report printed.
-  For each of the three editions there is one, with three bars off by one.
+- **The printed charts.** The day of entry comes from the identifier of each record, which holds the
+  second in which it was created. If those days are right, there must be one on which the database showed
+  what the report printed. There is, for each of the three editions. Two bars are off by one every time,
+  because the editors have since moved incident 76 from 2020 to 2019.
 - **The real backups.** The database publishes its
-  [weekly backups](https://incidentdatabase.ai/research/snapshots/) since 2021. Those of 10 February 2025
-  and 26 January 2026 hold the 27 bars of the last two charts. We counted seven, and the rebuilt counts
-  follow them: almost exactly since 2023, and less so before. In January 2022 the differences, year by
-  year, add up to 14 in 143 incidents.
+  [weekly backups](https://incidentdatabase.ai/research/snapshots/). We opened 66, every one until July 2022
+  and four after it. They hold 1,341 of the incidents, and each of them got in between the last backup
+  without it and the first one with it. Those of 10 February 2025 and 26 January 2026 show the 27 bars of
+  the last two charts.
 - **A classic article.** Given the insurance figures in
   [Mack (1993)](https://www.casact.org/library/astin/vol23no2/213.pdf), it returns the total printed there,
   18,681 thousand.
@@ -131,8 +132,8 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - **How many AI incidents happened.** Many are never reported anywhere. This is only about what the
   database will show later.
 - **How dangerous AI is.** More use, more press or more editors also give more incidents.
-- **The exact day of entry for all of them.** For the 172 incidents that were there before the database
-  moved in April 2022, it is the day on which the first report was sent in.
+- **When the first 73 got in.** They were loaded together on 21 July 2019, and there is no trace of
+  before.
 
 ## If you use these counts
 
@@ -145,7 +146,7 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - Print the day on which you read the database.
 - If you run a database, publish the day on which each record was created. The AI Incident Database has
   [an open proposal](https://github.com/responsible-ai-collaborative/aiid/issues/4049) for that, and
-  [`data/aiid.csv`](data/aiid.csv) has it rebuilt for 1,898 incidents.
+  [`data/aiid.csv`](data/aiid.csv) has it for all 1,899 incidents.
 
 ## Run it
 

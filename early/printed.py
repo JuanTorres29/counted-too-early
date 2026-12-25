@@ -4,7 +4,8 @@
 
 The AI Index has drawn the yearly count of the AI Incident Database in 2024, 2025 and 2026: there
 must be a day on which the rebuilt counts are those bars. And the database keeps its weekly
-backups since 2021: seven of them are counted here as they were.
+backups since 2021: every incident must have got in between the last backup without it and the
+first one with it.
 """
 import datetime as dt
 
@@ -22,8 +23,9 @@ def bars():
 
 
 def backups():
+    """What each backup showed: {day: {year: incidents}}."""
     copies = {}
-    for r in read("aiid_copies.csv"):
+    for r in read("aiid_backups.csv"):
         copies.setdefault(r["read_on"], {})[int(r["year"])] = int(r["incidents"])
     return copies
 
@@ -42,6 +44,14 @@ def best_days(record, chart, first, last):
     return least, found[least]
 
 
+def got_in_on_time():
+    """Of the incidents that are in some backup, how many have a day of entry that agrees with them."""
+    entered = {r["incident"]: r["entered"] for r in read("aiid.csv")}
+    agrees = [r["not_yet_on"] <= entered[r["incident"]] <= r["there_on"]
+              for r in read("aiid_first_seen.csv") if r["incident"] in entered]
+    return sum(agrees), len(agrees)
+
+
 def main():
     record, rows = aiid(), []
     for edition, chart in bars().items():
@@ -55,17 +65,17 @@ def main():
             rows.append((edition, y, n, n + gap[y], iso(days[0][0]), iso(days[-1][0])))
     write("printed.csv", ("edition", "year", "printed", "rebuilt", "read_from", "read_to"), rows, RESULTS)
 
+    print("{} of {} incidents got in between the last backup without them and the first one with them".format(
+        *got_in_on_time()))
     rows = []
     for read_on, shown in backups().items():
-        gap = [whole_year(record, y, day(read_on)) - n for y, n in shown.items()]
-        rows.append((read_on, sum(shown.values()), sum(shown.values()) + sum(gap), sum(abs(g) for g in gap)))
-        print(f"Backup of {read_on}: {rows[-1][1]} incidents since 2012, rebuilt {rows[-1][2]}, "
-              f"{rows[-1][3]} missing or extra when counted year by year")
+        rebuilt = sum(whole_year(record, y, day(read_on)) for y in shown)
+        rows.append((read_on, sum(shown.values()), rebuilt))
         for edition, chart in bars().items():
-            same = sum(shown.get(y) == n for y, n in chart.items())
-            if same == len(chart):
-                print(f"  It shows the {same} bars of the {edition} edition")
-    write("backups.csv", ("read_on", "shown", "rebuilt", "off_year_by_year"), rows, RESULTS)
+            if all(shown.get(y) == n for y, n in chart.items()):
+                print(f"The backup of {read_on} shows the {len(chart)} bars of the {edition} edition")
+    write("backups.csv", ("read_on", "shown_since_2012", "rebuilt_since_2012"), rows, RESULTS)
+    print(f"{len(rows)} backups: the rebuilt count is never off by more than {max(abs(a - b) for _, a, b in rows)}")
 
 
 if __name__ == "__main__":

@@ -1,15 +1,13 @@
 """Two public records, reduced to dates.
 
-    python -m early.data aiid   FOLDER 2026-12-21    an unpacked weekly backup of the AI Incident Database, and its date
-    python -m early.data copies FOLDER               older weekly backups as they come, backup-YYYYMMDDhhmmss.tar.bz2
-    python -m early.data courts FOLDER               dated copies of the court list, named YYYYMMDDhhmmss.csv
+    python -m early.data aiid   FOLDER 2026-12-21 BACKUPS    an unpacked weekly backup of the AI Incident Database,
+                                                             its date, and a folder with older ones as they come
+    python -m early.data courts FOLDER                       dated copies of the court list, YYYYMMDDhhmmss.csv
 
-Nothing else is kept: no names, no titles, no text.
+Nothing else is kept: no names, no titles, no text. The first one needs `pip install pymongo`.
 """
-import ast
 import csv
 import datetime as dt
-import io
 import re
 import sys
 import tarfile
@@ -20,7 +18,7 @@ import numpy as np
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
-# On this day the database moved, and the 172 records it already had were stamped again.
+# On this day the database moved, and the records it already had were stamped again.
 MOVED = dt.date(2022, 4, 13)
 
 
@@ -36,51 +34,62 @@ def iso(number):
     return dt.date.fromordinal(int(number)).isoformat()
 
 
-def build_aiid(folder, read_on):
-    """When each incident happened and when it got into the database.
+def created(record_id):
+    """The day a record was created: its identifier holds the second."""
+    stamp = int(re.search(r"[0-9a-f]{24}", str(record_id)).group()[:8], 16)
+    return dt.datetime.fromtimestamp(stamp, dt.timezone.utc).date()
 
-    A record's identifier holds the second it was created. For the records stamped again in the
-    move, the date is that of the first report anyone sent in.
-    """
+
+def build_aiid(folder, read_on, backups):
+    """When each incident happened and when it got into the database."""
+    copies = older_backups(backups)
+    before = [records for day_of_it, records in copies.items() if day_of_it < MOVED.toordinal()][-1]
     csv.field_size_limit(10**9)
-    folder = Path(folder)
-    with open(folder / "reports.csv", encoding="utf-8-sig", newline="") as f:
-        sent = {r["report_number"]: day(r["date_submitted"]) for r in csv.DictReader(f)}
     rows, skipped = [], 0
-    with open(folder / "incidents.csv", encoding="utf-8-sig", newline="") as f:
+    with open(Path(folder) / "incidents.csv", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            happened = day(r["date"])
-            stamp = int(re.search(r"[0-9a-f]{24}", r["_id"]).group()[:8], 16)
-            created = dt.datetime.fromtimestamp(stamp, dt.timezone.utc).date()
-            entered, how = created.toordinal(), "record"
-            if created <= MOVED:
-                first = [sent[str(n)] for n in ast.literal_eval(r["reports"]) if sent.get(str(n))]
-                entered, how = (min(first), "first report") if first else (None, "")
-            if happened is None or entered is None:
+            happened, entered, how = day(r["date"]), created(r["_id"]), "record"
+            if entered <= MOVED:
+                # the last backup before the move still has the identifiers it had then
+                entered, how = before[int(r["incident_id"])][1], "record before the move"
+            if happened is None:
                 skipped += 1
                 continue
-            rows.append((int(r["incident_id"]), iso(happened), iso(entered), how))
+            rows.append((int(r["incident_id"]), iso(happened), entered.isoformat(), how))
     rows.sort()
     write("aiid.csv", ("incident", "happened", "entered", "entered_from"), rows)
-    write("aiid_read_on.csv", ("read_on",), [(iso(day(read_on)),)])
+    write("aiid_read_on.csv", ("read_on",), [(read_on,)])
     print(f"{len(rows)} incidents, {skipped} without a date")
 
+    shown, seen, last = [], {}, ""
+    for read_day, records in copies.items():
+        years = Counter(dt.date.fromordinal(d).year for d, _ in records.values() if d)
+        shown += [(iso(read_day), y, years[y]) for y in sorted(years) if y >= 2012]
+        for number in records.keys() - seen.keys():
+            seen[number] = (last, iso(read_day))
+        last = iso(read_day)
+    write("aiid_backups.csv", ("read_on", "year", "incidents"), shown)
+    write("aiid_first_seen.csv", ("incident", "not_yet_on", "there_on"), [(n, *seen[n]) for n in sorted(seen)])
+    print(f"{len(copies)} older backups, from {iso(min(copies))} to {iso(max(copies))}")
 
-def build_copies(folder):
-    """How many incidents of each year the database really showed in some older weekly backups."""
-    csv.field_size_limit(10**9)
-    rows = []
+
+def older_backups(folder):
+    """{day of the backup: {incident: (day it happened, date its record was created)}}"""
+    import bson
+    copies = {}
     for path in sorted(Path(folder).glob("backup-*.tar.bz2")):
-        read_on = "-".join(re.match(r"backup-(\d{4})(\d\d)(\d\d)", path.name).groups())
+        read_on = dt.date(*map(int, re.match(r"backup-(\d{4})(\d\d)(\d\d)", path.name).groups())).toordinal()
         with tarfile.open(path) as tar:
-            name = next(n for n in tar.getnames() if n.endswith("/incidents.csv"))
-            lines = list(csv.DictReader(io.TextIOWrapper(tar.extractfile(name), encoding="utf-8-sig", newline="")))
-        # until April 2022 this file had a line for each report, and the date under another name
-        happened = {r["incident_id"]: day(r.get("date") or r.get("incident_date")) for r in lines}
-        years = Counter(dt.date.fromordinal(d).year for d in happened.values() if d)
-        rows += [(read_on, y, years[y]) for y in sorted(years) if y >= 2012]
-        print(read_on, len(happened), "incidents,", sum(d is None for d in happened.values()), "without a date")
-    write("aiid_copies.csv", ("read_on", "year", "incidents"), rows)
+            name = next(n for n in tar.getnames() if n.endswith("/incidents.bson"))
+            lines = bson.decode_all(tar.extractfile(name).read())
+        records = {}
+        for r in lines:
+            # before the move there was a line for each report: the first one opened the incident
+            here = (day(str(r.get("date") or r.get("incident_date"))), created(r["_id"]))
+            there = records.get(r["incident_id"], here)
+            records[r["incident_id"]] = min(here, there, key=lambda x: x[1])
+        copies[read_on] = records
+    return copies
 
 
 def build_courts(folder):
@@ -142,4 +151,4 @@ def court_copies():
 
 
 if __name__ == "__main__":
-    {"aiid": build_aiid, "copies": build_copies, "courts": build_courts}[sys.argv[1]](*sys.argv[2:])
+    {"aiid": build_aiid, "courts": build_courts}[sys.argv[1]](*sys.argv[2:])
