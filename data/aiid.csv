@@ -1,176 +1,177 @@
 incident,happened,entered,entered_from
-1,2015-05-19,2019-06-01,first report
-2,2018-12-05,2019-06-01,first report
-3,2018-10-27,2019-06-01,first report
-4,2018-03-18,2019-06-01,first report
-5,2015-07-13,2019-06-01,first report
-6,2016-03-24,2019-06-01,first report
-7,2017-02-24,2019-06-01,first report
-8,2014-08-15,2019-06-01,first report
-9,2012-02-25,2019-06-01,first report
-10,2014-08-14,2019-06-01,first report
-11,2016-05-23,2019-06-01,first report
-12,2016-07-21,2019-06-01,first report
-13,2017-02-27,2019-06-01,first report
-14,2017-10-26,2019-06-01,first report
-15,2008-05-23,2019-06-01,first report
-16,2015-06-03,2019-06-01,first report
-17,2015-11-03,2019-06-01,first report
-18,2015-04-04,2019-06-01,first report
-19,2013-01-23,2019-06-01,first report
-20,2016-06-30,2019-06-01,first report
-21,2016-07-14,2022-11-01,first report
-22,2017-12-06,2019-06-01,first report
-23,2017-11-08,2019-06-01,first report
-24,2014-07-15,2019-06-01,first report
-25,2015-06-23,2019-06-01,first report
-26,2017-09-13,2019-06-01,first report
-27,1983-09-26,2019-06-01,first report
-28,2010-05-08,2019-06-01,first report
-29,2011-09-20,2019-06-01,first report
-30,2016-10-08,2019-06-01,first report
-31,2017-12-03,2019-06-01,first report
-32,2017-09-13,2019-06-01,first report
-33,2017-11-09,2019-06-01,first report
-34,2015-12-05,2019-06-01,first report
-35,2014-10-18,2019-06-01,first report
-36,2018-11-06,2019-06-01,first report
-37,2016-08-10,2019-06-01,first report
-38,2016-06-02,2019-06-01,first report
-39,2017-07-01,2019-06-01,first report
-40,2016-05-23,2019-06-01,first report
-41,2018-04-02,2019-06-01,first report
-42,1996-04-03,2019-06-01,first report
-43,1998-03-05,2019-06-01,first report
-44,2008-07-01,2019-06-01,first report
-45,2011-04-05,2019-06-01,first report
-46,2014-01-21,2019-06-01,first report
-47,2016-09-06,2019-06-01,first report
-48,2016-12-07,2019-06-01,first report
-49,2016-09-05,2019-06-01,first report
-50,2016-06-17,2019-06-01,first report
-51,2016-07-12,2019-06-01,first report
-52,2016-07-01,2019-06-01,first report
-53,2016-03-31,2019-06-01,first report
-54,2015-11-18,2019-06-01,first report
-55,2016-12-30,2019-06-01,first report
-56,2017-07-10,2019-06-01,first report
-57,2015-07-01,2019-06-01,first report
-58,2017-10-12,2019-06-01,first report
-59,2017-04-13,2019-06-01,first report
-60,2017-04-25,2019-06-01,first report
-61,2017-05-01,2019-06-01,first report
-62,2017-12-23,2022-11-01,first report
-63,2018-01-25,2019-06-01,first report
-64,2018-01-22,2019-06-01,first report
-65,2016-12-22,2019-06-01,first report
-66,2017-08-02,2019-06-01,first report
-67,2018-12-01,2019-06-01,first report
-68,2017-07-17,2019-06-01,first report
-69,2015-07-02,2019-06-01,first report
-70,2016-02-10,2019-06-01,first report
-71,2016-02-14,2019-06-01,first report
-72,2017-10-17,2019-06-01,first report
-73,2016-03-01,2019-06-01,first report
-74,2020-01-30,2020-10-08,first report
-75,2012-01-05,2020-10-17,first report
-76,2019-04-24,2020-11-17,first report
-77,2019-10-04,2020-10-18,first report
-78,2020-07-06,2020-11-23,first report
-79,1999-03-16,2020-12-11,first report
-80,2020-10-24,2020-12-11,first report
-81,2020-10-21,2020-12-11,first report
-82,2020-10-21,2020-12-11,first report
-83,2020-10-22,2020-12-11,first report
-84,2020-10-09,2020-12-11,first report
-85,2020-10-09,2022-11-01,first report
-86,2020-10-08,2020-12-11,first report
-87,2020-10-07,2020-12-11,first report
-89,2019-03-15,2020-12-14,first report
-91,2020-12-18,2020-12-19,first report
-92,2019-11-11,2020-12-21,first report
-93,2018-08-13,2021-01-18,first report
-94,2020-11-27,2021-02-07,first report
-95,2019-11-06,2021-03-04,first report
-96,2017-05-08,2021-03-04,first report
-97,2020-10-22,2021-03-17,first report
-98,2021-04-28,2021-05-04,first report
-99,2012-01-01,2021-05-04,first report
-100,2021-03-17,2021-04-29,first report
-101,2018-09-01,2021-06-25,first report
-102,2020-03-23,2021-06-28,first report
-103,2020-09-18,2021-06-18,first report
-104,2021-02-12,2021-05-12,first report
-105,2019-08-24,2021-07-07,first report
-106,2020-12-23,2021-06-30,first report
-107,2018-07-20,2021-06-30,first report
-108,2021-07-10,2021-07-18,first report
-109,2017-01-01,2021-07-13,first report
-110,2016-01-01,2021-07-13,first report
-111,2015-09-25,2021-06-30,first report
-112,2012-10-09,2021-08-16,first report
-113,2020-06-27,2021-09-05,first report
-114,2018-07-26,2021-09-23,first report
-115,2020-07-28,2021-09-23,first report
-116,2021-09-20,2021-09-23,first report
-117,2020-02-24,2021-09-16,first report
-118,2020-08-06,2021-09-23,first report
-119,2021-08-03,2021-10-02,first report
-120,2020-09-01,2020-10-30,first report
-121,2020-03-27,2021-10-02,first report
-122,2015-06-14,2020-10-17,first report
-123,2021-08-01,2021-09-23,first report
-124,2019-10-24,2021-09-28,first report
-125,2020-09-29,2021-09-09,first report
-126,2021-07-16,2021-10-02,first report
-127,2020-06-06,2021-10-04,first report
-128,2017-08-01,2021-10-20,first report
-129,2021-03-01,2021-10-18,first report
-131,2020-12-04,2021-10-25,first report
-132,2020-12-27,2021-10-25,first report
-133,2020-12-15,2021-10-25,first report
-134,2020-12-25,2021-10-25,first report
-135,2012-12-01,2021-10-25,first report
-136,2020-12-06,2021-10-25,first report
-137,2021-01-11,2021-10-25,first report
-138,2020-03-23,2021-09-16,first report
-139,2021-01-21,2021-10-25,first report
-140,2020-06-01,2021-10-25,first report
-141,2021-02-05,2021-10-25,first report
-142,2021-02-11,2021-10-25,first report
-143,2021-02-16,2021-10-25,first report
-144,2020-06-28,2021-10-25,first report
-145,2021-07-23,2021-10-24,first report
-146,2021-10-22,2021-10-25,first report
-147,2020-01-15,2021-11-21,first report
-148,2021-11-21,2021-12-09,first report
-149,2021-11-02,2021-12-12,first report
-150,2018-07-21,2021-12-07,first report
-151,2021-10-28,2021-12-28,first report
-152,2021-07-13,2022-01-09,first report
-153,2019-12-29,2022-01-24,first report
-154,2022-01-26,2022-02-04,first report
-155,2021-12-27,2022-02-04,first report
-156,2022-02-04,2022-02-05,first report
-157,2021-03-15,2022-02-06,first report
-158,2021-02-01,2022-02-14,first report
-159,2019-03-29,2022-11-01,first report
-160,2021-12-26,2022-02-16,first report
-161,2019-04-03,2022-02-16,first report
-162,2014-01-01,2022-02-18,first report
-163,2021-11-21,2022-02-12,first report
-164,2018-10-01,2022-02-20,first report
-165,2020-06-20,2022-02-21,first report
-166,2020-02-07,2022-02-25,first report
-167,2017-09-07,2022-02-27,first report
-168,2022-03-01,2022-03-11,first report
-169,2018-08-15,2022-02-12,first report
-170,2003-06-01,2022-03-19,first report
-171,2021-10-18,2022-03-16,first report
-172,2020-07-01,2022-03-27,first report
-173,2021-07-30,2022-03-30,first report
-174,2022-02-28,2022-03-31,first report
-175,2022-04-01,2022-04-10,first report
+1,2015-05-19,2019-07-21,record before the move
+2,2018-12-05,2019-07-21,record before the move
+3,2018-10-27,2019-07-21,record before the move
+4,2018-03-18,2019-07-21,record before the move
+5,2015-07-13,2019-07-21,record before the move
+6,2016-03-24,2019-07-21,record before the move
+7,2017-02-24,2019-07-21,record before the move
+8,2014-08-15,2019-07-21,record before the move
+9,2012-02-25,2019-07-21,record before the move
+10,2014-08-14,2019-07-21,record before the move
+11,2016-05-23,2019-07-21,record before the move
+12,2016-07-21,2019-07-21,record before the move
+13,2017-02-27,2019-07-21,record before the move
+14,2017-10-26,2019-07-21,record before the move
+15,2008-05-23,2019-07-21,record before the move
+16,2015-06-03,2019-07-21,record before the move
+17,2015-11-03,2019-07-21,record before the move
+18,2015-04-04,2019-07-21,record before the move
+19,2013-01-23,2019-07-21,record before the move
+20,2016-06-30,2019-07-21,record before the move
+21,2016-07-14,2019-07-21,record before the move
+22,2017-12-06,2019-07-21,record before the move
+23,2017-11-08,2019-07-21,record before the move
+24,2014-07-15,2019-07-21,record before the move
+25,2015-06-23,2019-07-21,record before the move
+26,2017-09-13,2019-07-21,record before the move
+27,1983-09-26,2019-07-21,record before the move
+28,2010-05-08,2019-07-21,record before the move
+29,2011-09-20,2019-07-21,record before the move
+30,2016-10-08,2019-07-21,record before the move
+31,2017-12-03,2019-07-21,record before the move
+32,2017-09-13,2019-07-21,record before the move
+33,2017-11-09,2019-07-21,record before the move
+34,2015-12-05,2019-07-21,record before the move
+35,2014-10-18,2019-07-21,record before the move
+36,2018-11-06,2019-07-21,record before the move
+37,2016-08-10,2019-07-21,record before the move
+38,2016-06-02,2019-07-21,record before the move
+39,2017-07-01,2019-07-21,record before the move
+40,2016-05-23,2019-07-21,record before the move
+41,2018-04-02,2019-07-21,record before the move
+42,1996-04-03,2019-07-21,record before the move
+43,1998-03-05,2019-07-21,record before the move
+44,2008-07-01,2019-07-21,record before the move
+45,2011-04-05,2019-07-21,record before the move
+46,2014-01-21,2019-07-21,record before the move
+47,2016-09-06,2019-07-21,record before the move
+48,2016-12-07,2019-07-21,record before the move
+49,2016-09-05,2019-07-21,record before the move
+50,2016-06-17,2019-07-21,record before the move
+51,2016-07-12,2019-07-21,record before the move
+52,2016-07-01,2019-07-21,record before the move
+53,2016-03-31,2019-07-21,record before the move
+54,2015-11-18,2019-07-21,record before the move
+55,2016-12-30,2019-07-21,record before the move
+56,2017-07-10,2019-07-21,record before the move
+57,2015-07-01,2019-07-21,record before the move
+58,2017-10-12,2019-07-21,record before the move
+59,2017-04-13,2019-07-21,record before the move
+60,2017-04-25,2019-07-21,record before the move
+61,2017-05-01,2019-07-21,record before the move
+62,2017-12-23,2019-07-21,record before the move
+63,2018-01-25,2019-07-21,record before the move
+64,2018-01-22,2019-07-21,record before the move
+65,2016-12-22,2019-07-21,record before the move
+66,2017-08-02,2019-07-21,record before the move
+67,2018-12-01,2019-07-21,record before the move
+68,2017-07-17,2019-07-21,record before the move
+69,2015-07-02,2019-07-21,record before the move
+70,2016-02-10,2019-07-21,record before the move
+71,2016-02-14,2019-07-21,record before the move
+72,2017-10-17,2019-07-21,record before the move
+73,2016-03-01,2019-07-21,record before the move
+74,2020-01-30,2020-11-08,record before the move
+75,2012-01-05,2020-11-09,record before the move
+76,2019-04-24,2020-11-17,record before the move
+77,2019-10-04,2020-11-20,record before the move
+78,2020-07-06,2020-11-24,record before the move
+79,1999-03-16,2020-12-11,record before the move
+80,2020-10-24,2020-12-11,record before the move
+81,2020-10-21,2020-12-11,record before the move
+82,2020-10-21,2020-12-11,record before the move
+83,2020-10-22,2020-12-11,record before the move
+84,2020-10-09,2020-12-11,record before the move
+85,2020-10-09,2020-12-11,record before the move
+86,2020-10-08,2020-12-11,record before the move
+87,2020-10-07,2020-12-11,record before the move
+88,2017-08-15,2020-12-11,record before the move
+89,2019-03-15,2020-12-17,record before the move
+91,2020-12-18,2020-12-21,record before the move
+92,2019-11-11,2020-12-21,record before the move
+93,2018-08-13,2021-01-18,record before the move
+94,2020-11-27,2021-02-12,record before the move
+95,2019-11-06,2021-03-10,record before the move
+96,2017-05-08,2021-03-10,record before the move
+97,2020-10-22,2021-03-27,record before the move
+98,2021-04-28,2021-05-09,record before the move
+99,2012-01-01,2021-05-09,record before the move
+100,2021-03-17,2021-05-09,record before the move
+101,2018-09-01,2021-06-28,record before the move
+102,2020-03-23,2021-06-28,record before the move
+103,2020-09-18,2021-06-28,record before the move
+104,2021-02-12,2021-06-28,record before the move
+105,2019-08-24,2021-07-07,record before the move
+106,2020-12-23,2021-07-25,record before the move
+107,2018-07-20,2021-07-25,record before the move
+108,2021-07-10,2021-07-25,record before the move
+109,2017-01-01,2021-07-25,record before the move
+110,2016-01-01,2021-07-25,record before the move
+111,2015-09-25,2021-07-25,record before the move
+112,2012-10-09,2021-08-17,record before the move
+113,2020-06-27,2021-09-05,record before the move
+114,2018-07-26,2021-09-27,record before the move
+115,2020-07-28,2021-09-27,record before the move
+116,2021-09-20,2021-09-27,record before the move
+117,2020-02-24,2021-09-27,record before the move
+118,2020-08-06,2021-09-27,record before the move
+119,2021-08-03,2021-10-04,record before the move
+120,2020-09-01,2021-10-04,record before the move
+121,2020-03-27,2021-10-04,record before the move
+122,2015-06-14,2021-10-04,record before the move
+123,2021-08-01,2021-10-04,record before the move
+124,2019-10-24,2021-10-04,record before the move
+125,2020-09-29,2021-10-08,record before the move
+126,2021-07-16,2021-10-08,record before the move
+127,2020-06-06,2021-10-10,record before the move
+128,2017-08-01,2021-10-20,record before the move
+129,2021-03-01,2021-10-23,record before the move
+131,2020-12-04,2021-10-25,record before the move
+132,2020-12-27,2021-10-25,record before the move
+133,2020-12-15,2021-10-25,record before the move
+134,2020-12-25,2021-10-25,record before the move
+135,2012-12-01,2021-10-25,record before the move
+136,2020-12-06,2021-10-25,record before the move
+137,2021-01-11,2021-10-25,record before the move
+138,2020-03-23,2021-10-25,record before the move
+139,2021-01-21,2021-10-25,record before the move
+140,2020-06-01,2021-10-25,record before the move
+141,2021-02-05,2021-10-25,record before the move
+142,2021-02-11,2021-10-25,record before the move
+143,2021-02-16,2021-10-25,record before the move
+144,2020-06-28,2021-10-25,record before the move
+145,2021-07-23,2021-10-25,record before the move
+146,2021-10-22,2021-10-31,record before the move
+147,2020-01-15,2021-11-22,record before the move
+148,2021-11-21,2021-12-10,record before the move
+149,2021-11-02,2021-12-12,record before the move
+150,2018-07-21,2021-12-28,record before the move
+151,2021-10-28,2021-12-28,record before the move
+152,2021-07-13,2022-01-09,record before the move
+153,2019-12-29,2022-01-24,record before the move
+154,2022-01-26,2022-02-04,record before the move
+155,2021-12-27,2022-02-04,record before the move
+156,2022-02-04,2022-02-06,record before the move
+157,2021-03-15,2022-02-06,record before the move
+158,2021-02-01,2022-02-14,record before the move
+159,2019-03-29,2022-02-15,record before the move
+160,2021-12-26,2022-02-16,record before the move
+161,2019-04-03,2022-02-16,record before the move
+162,2014-01-01,2022-02-18,record before the move
+163,2021-11-21,2022-02-20,record before the move
+164,2018-10-01,2022-02-20,record before the move
+165,2020-06-20,2022-02-21,record before the move
+166,2020-02-07,2022-02-25,record before the move
+167,2017-09-07,2022-02-27,record before the move
+168,2022-03-01,2022-03-11,record before the move
+169,2018-08-15,2022-03-14,record before the move
+170,2003-06-01,2022-03-19,record before the move
+171,2021-10-18,2022-03-19,record before the move
+172,2020-07-01,2022-03-27,record before the move
+173,2021-07-30,2022-03-30,record before the move
+174,2022-02-28,2022-04-07,record before the move
+175,2022-04-01,2022-04-10,record before the move
 176,2022-03-02,2022-04-15,record
 177,2022-04-19,2022-04-22,record
 178,2022-04-21,2022-04-27,record

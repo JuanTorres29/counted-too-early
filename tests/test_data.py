@@ -4,29 +4,31 @@ import datetime as dt
 from early.courts import at_age, climb
 from early.curve import month_start
 from early.data import aiid, court_copies, day, read
-from early.printed import backups, bars, best_days, whole_year
+from early.printed import backups, bars, best_days, got_in_on_time, whole_year
 
 
 def test_only_dates_and_numbers():
     assert set(read("aiid.csv")[0]) == {"incident", "happened", "entered", "entered_from"}
-    assert set(read("aiid_copies.csv")[0]) == {"read_on", "year", "incidents"}
+    assert set(read("aiid_backups.csv")[0]) == {"read_on", "year", "incidents"}
+    assert set(read("aiid_first_seen.csv")[0]) == {"incident", "not_yet_on", "there_on"}
     assert set(read("courts.csv")[0]) == {"read_on", "decided_on", "cases"}
     assert all(r["incident"].isdigit() and day(r["happened"]) and day(r["entered"]) for r in read("aiid.csv"))
     assert all(day(r["read_on"]) >= day(r["decided_on"]) and int(r["cases"]) > 0 for r in read("courts.csv"))
 
 
 def test_the_printed_charts_come_out():
-    """39 bars in three editions: 30 exact and nine off by one, in the same three years each time."""
+    """39 bars in three editions, and the same two are off by one each time: the editors have since
+    moved incident 76 from 2020 to 2019."""
     record, exact, gaps = aiid(), 0, set()
     for edition, chart in bars().items():
         first, last = dt.date(edition - 1, 12, 1).toordinal(), dt.date(edition, 4, 1).toordinal()
         off, days = best_days(record, chart, first, last)
-        assert off == 3
+        assert off == 2
         gap = days[0][1]
         exact += sum(g == 0 for g in gap.values())
         gaps.add(tuple(sorted((y, g) for y, g in gap.items() if g)))
-    assert exact == 30
-    assert gaps == {((2017, -1), (2019, 1), (2020, -1))}
+    assert exact == 33
+    assert gaps == {((2019, 1), (2020, -1))}
 
 
 def test_two_real_backups_show_the_printed_charts():
@@ -36,12 +38,18 @@ def test_two_real_backups_show_the_printed_charts():
         assert {y: shown[y] for y in bars()[edition]} == bars()[edition]
 
 
+def test_every_day_of_entry_agrees_with_the_real_backups():
+    """Each incident got in between the last backup without it and the first one with it."""
+    agree, incidents = got_in_on_time()
+    assert agree == incidents == 1341
+
+
 def test_the_rebuilt_counts_follow_the_real_backups():
-    """Coarse before 2023, almost exact after it."""
     record = aiid()
+    assert len(backups()) == 66
     for read_on, shown in backups().items():
-        off = sum(abs(whole_year(record, y, day(read_on)) - n) for y, n in shown.items())
-        assert off / sum(shown.values()) < (0.10 if read_on < "2023" else 0.015), read_on
+        rebuilt = sum(whole_year(record, y, day(read_on)) for y in shown)
+        assert abs(rebuilt - sum(shown.values())) <= 3, read_on
 
 
 def test_the_age_of_a_quarter_is_read_between_two_copies():
