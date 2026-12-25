@@ -1,0 +1,68 @@
+"""Would the correction have worked? Every past month, using only what was on record that day.
+
+    python -m early.backtest
+
+Four weeks after a twelve-month period closes, which is when the AI Index reads the database,
+three numbers are written down as a guess of what the record will show one year later:
+the count as it is; the count times last year's growth; and the count divided by the curve.
+"""
+from .curve import expected, month_start
+from .data import DATA, aiid, iso, write
+
+RESULTS = DATA.parent / "results"
+WAIT, YEAR = 28, 365
+
+
+def twelve_months(record, year, month, wait=WAIT, ahead=YEAR):
+    """The period that ends with that month: read `wait` days later, guess, and look `ahead` days on."""
+    first, after = month_start(year, month - 11), month_start(year, month + 1)
+    today = after - 1 + wait
+    later = today + ahead
+    if later > record.last:
+        return None
+    seen = record.count(first, after, today)
+    earlier = month_start(year - 1, month - 11), month_start(year - 1, month + 1)
+    grew = record.count(*earlier, later - YEAR) / max(1.0, record.count(*earlier, today - YEAR))
+    curve = expected(record, year, today, later, months=range(month - 11, month + 1))
+    return dict(period_end=iso(after - 1), read_on=iso(today), as_read=seen, last_years_growth=seen * grew,
+                curve=curve, a_year_later=record.count(first, after, later))
+
+
+METHODS = ("as_read", "last_years_growth", "curve")
+
+
+def ratios(rows, method):
+    """Each guess, divided by what the record showed later."""
+    return [r[method] / r["a_year_later"] for r in rows]
+
+
+def miss(ratio):
+    """Average distance to the later count, whatever its sign, as a part of that count."""
+    return sum(abs(r - 1) for r in ratio) / len(ratio)
+
+
+def main():
+    record = aiid()
+    rows = [r for y in range(2022, 2027) for m in range(1, 13) if (r := twelve_months(record, y, m))]
+    write("backtest.csv", rows[0], [[round(v, 1) if isinstance(v, float) else v for v in r.values()] for r in rows], RESULTS)
+    spans = {"periods ending in 2022": lambda y: y == "2022", "in 2023": lambda y: y == "2023",
+             "since 2024": lambda y: y >= "2024"}
+    out = []
+    for name, keep in spans.items():
+        part = [r for r in rows if keep(r["period_end"][:4])]
+        for method in METHODS:
+            e = ratios(part, method)
+            mean, worst = sum(e) / len(e) - 1, max(e, key=lambda r: abs(r - 1)) - 1
+            out.append((name, len(part), method, f"{miss(e):.3f}", f"{mean:.3f}", f"{worst:.3f}"))
+            print(f"{name:24s} n={len(part):2d} {method:18s} average miss {miss(e):5.0%}  "
+                  f"with its sign {mean:+5.0%}  worst {worst:+5.0%}")
+    write("backtest_summary.csv", ("periods", "n", "method", "average_miss", "with_its_sign", "worst"), out, RESULTS)
+    print("\nWhole years, read on 28 January")
+    for y in range(2022, 2025):
+        r = twelve_months(record, y, 12)
+        print(f"{y}: as read {r['as_read']:.0f}, last year's growth {r['last_years_growth']:.0f}, "
+              f"curve {r['curve']:.0f}, a year later {r['a_year_later']:.0f}")
+
+
+if __name__ == "__main__":
+    main()

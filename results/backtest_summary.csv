@@ -1,0 +1,10 @@
+periods,n,method,average_miss,with_its_sign,worst
+periods ending in 2022,12,as_read,0.397,-0.397,-0.686
+periods ending in 2022,12,last_years_growth,0.703,0.702,1.605
+periods ending in 2022,12,curve,0.780,0.754,1.931
+in 2023,12,as_read,0.166,-0.166,-0.279
+in 2023,12,last_years_growth,0.606,0.601,1.897
+in 2023,12,curve,0.415,0.403,1.025
+since 2024,22,as_read,0.223,-0.223,-0.313
+since 2024,22,last_years_growth,0.091,-0.013,-0.223
+since 2024,22,curve,0.060,-0.001,-0.141

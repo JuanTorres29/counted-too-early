@@ -1,0 +1,34 @@
+name: Check the numbers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: The method against a textbook, a made-up world and the printed charts
+        run: python -m pytest -q tests
+
+      - name: Every number and figure of the README, built again
+        run: |
+          python -m early.printed
+          python -m early.backtest
+          python -m early.now
+          python -m early.courts
+          python -m early.figures
+          git diff --exit-code results figures
