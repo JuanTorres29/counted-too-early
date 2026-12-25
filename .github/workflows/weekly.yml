@@ -1,0 +1,84 @@
+name: Weekly page
+
+on:
+  schedule:
+    - cron: "17 14 * * 1,2"          # Mondays, four hours after the backup comes out, and Tuesdays in case it was late
+  push:
+    branches: [main]
+    paths: [early/**, live/page.html, live/fonts/**, data/**, results/forecast.csv, .github/workflows/weekly.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: weekly
+
+permissions: {}                      # each job asks only for what it needs
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write                # saves the line of the week
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: It says the same as the study
+        run: python -m pytest -q tests/test_live.py
+
+      - name: Read the last backup
+        run: python -m early.live
+
+      - name: Save what it said this week
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/history.csv
+          git diff --cached --quiet || git commit -m "The backup of $(tail -n 1 live/history.csv | cut -d, -f1)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    needs: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+  alert:
+    needs: [read, publish]
+    if: always()                     # also when the other two break
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write                  # keeps one alert open while it lasts
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      BROKEN: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+    steps:
+      - run: |
+          open=$(gh issue list --label alert --state open --json number --jq '.[0].number // empty')
+          if [ "$BROKEN" = true ] && [ -z "$open" ]; then
+            gh label create alert --color C2410C --description "The weekly page did not come out" --force
+            gh issue create --label alert --assignee "$GITHUB_REPOSITORY_OWNER" --title "The weekly page did not come out"               --body "It keeps the numbers of the last time. [This run]($RUN) says why."
+          elif [ "$BROKEN" = true ]; then
+            gh issue comment "$open" --body "Again. [This run]($RUN)"
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "It came out. [This run]($RUN)"
+          fi

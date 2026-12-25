@@ -10,6 +10,10 @@ incident of that year in which an AI went after goals of its own. Twelve had alr
 This repository measures how much is missing on the day of the reading, corrects for it, and shows
 when the correction works and when it does not.
 
+**[A page reads the database again every week](https://juantorres29.github.io/counted-too-early/)** and
+says how much of the last twelve months is still missing. The study below does not move with it: its data
+are those of 21 December 2026.
+
 ## What was printed, and what the database says now
 
 The [AI Index](https://hai.stanford.edu/ai-index) of Stanford draws the yearly count of the
@@ -61,7 +65,8 @@ count would be if it grew as each of the last four years did. For December 2027 
 543, so 584 may be high. And the past answers are few: 22 to 34 periods that overlap, all of them since
 2024, when the method was doing well.
 
-These forecasts were written on 25 December 2026, and `python -m early.score` will check them.
+These forecasts were written on 25 December 2026. `python -m early.score` will check them, and the weekly
+page will say what became of each one.
 
 ## What is behind the total
 
@@ -243,6 +248,7 @@ python -m early.kinds       # what is behind the total
 python -m early.agents      # what agents do by themselves
 python -m early.courts      # the court decisions
 python -m early.figures
+python -m early.live        # the weekly page: downloads the last backup, 170 MB
 python -m pytest tests
 ```
 
