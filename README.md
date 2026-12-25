@@ -253,4 +253,4 @@ python -m pytest tests
 ```
 
 The three records come reduced to dates and classes, without titles or text.
-[Where they come from, and their licences](data/README.md). The code is under the [MIT licence](LICENSE).
+[Where they come from, and their licenses](data/README.md). The code is under the [MIT license](LICENSE).

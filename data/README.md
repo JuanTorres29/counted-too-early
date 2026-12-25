@@ -1,6 +1,6 @@
 # The data
 
-| File | What it holds | Source | Licence |
+| File | What it holds | Source | License |
 | --- | --- | --- | --- |
 | `aiid.csv` | One line per incident: its number, the day it happened, the day of the first news about it, the day it got into the database, who caused it and its kind | [AI Incident Database](https://incidentdatabase.ai), weekly backup of 21 December 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `kinds.csv` | The name of each kind of risk | The domains of the [MIT AI Risk Repository](https://airisk.mit.edu) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -29,7 +29,7 @@ scale in the PDF, and dividing by the last one gives whole numbers for all of th
 copies is read on a straight line between them, so it is approximate.
 
 **The weekly page.** `live/history.csv`, with one line for each week, and the files of the page are made from
-the weekly backups of the AI Incident Database and carry its licence.
+the weekly backups of the AI Incident Database and carry its license.
 
 **The incidents of agents.** Rogue AI Tracker had 260, and here are the 175 with a date for the event itself.
 When only the month is known, the last day of it counts. The page is
