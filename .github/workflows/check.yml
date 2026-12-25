@@ -28,7 +28,9 @@ jobs:
         run: |
           python -m early.printed
           python -m early.backtest
+          python -m early.news
           python -m early.now
+          python -m early.kinds
           python -m early.courts
           python -m early.figures
           git diff --exit-code results figures

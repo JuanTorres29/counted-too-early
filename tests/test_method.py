@@ -3,6 +3,7 @@ import numpy as np
 
 from early.curve import arrival_curve, expected, month_start
 from early.data import Record, day
+from early.news import with_the_news_delay
 
 # Taylor and Ashe (1983), as printed by Mack (1993), ASTIN Bulletin 23(2): what an insurer had paid,
 # by year of the accident and years gone by. The article gives 18,681 thousand still to be paid.
@@ -54,6 +55,22 @@ def test_recovers_what_is_missing_in_a_made_up_world():
     assert np.mean(missing) > 0.2
     assert np.mean(np.abs(off)) < 0.025
     assert abs(np.mean(off)) < 0.01
+
+
+def test_the_delay_of_the_news_is_not_enough_when_the_record_is_opened_later():
+    """The news comes the next day and the record 120 days after it, on average."""
+    first, after, today, later = (day(d) for d in ("2024-01-01", "2025-01-01", "2025-01-28", "2026-01-28"))
+    slow = made_up(3, 120, 5)
+    slow.news = slow.happened + 1.0
+    truth = slow.count(first, after, later)
+    assert with_the_news_delay(slow, first, after, today) < 0.8 * truth
+    assert abs(expected(slow, 2024, today, later) / truth - 1) < 0.05
+    # when the record is opened with the news, that correction is right
+    quick = made_up(3, 30, 5)
+    quick.news = quick.entered
+    truth = quick.count(first, after, later)
+    assert quick.count(first, after, today) < 0.97 * truth
+    assert abs(with_the_news_delay(quick, first, after, today) / truth - 1) < 0.02
 
 
 def test_a_forecast_sees_nothing_that_came_later():

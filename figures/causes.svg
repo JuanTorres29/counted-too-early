@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Incidents of 2025 and 2026 on record, by months since the year began. Those caused by the AI system: 154 in 2026, against 97 in 2025 at the same age and 156 now. Those caused by a person: 220, against 235 and 323">
+<rect width="700" height="330" fill="#fff"/>
+<line x1="40" x2="324" y1="290.0" y2="290.0" stroke="#4b5560"/>
+<text x="34.0" y="294.0" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<line x1="40" x2="324" y1="256.3" y2="256.3" stroke="#dfe4ea"/>
+<text x="34.0" y="260.3" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">50</text>
+<line x1="40" x2="324" y1="222.6" y2="222.6" stroke="#dfe4ea"/>
+<text x="34.0" y="226.6" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">100</text>
+<line x1="40" x2="324" y1="188.9" y2="188.9" stroke="#dfe4ea"/>
+<text x="34.0" y="192.9" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">150</text>
+<line x1="40" x2="324" y1="155.1" y2="155.1" stroke="#dfe4ea"/>
+<text x="34.0" y="159.1" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">200</text>
+<line x1="40" x2="324" y1="121.4" y2="121.4" stroke="#dfe4ea"/>
+<text x="34.0" y="125.4" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">250</text>
+<line x1="40" x2="324" y1="87.7" y2="87.7" stroke="#dfe4ea"/>
+<text x="34.0" y="91.7" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">300</text>
+<line x1="40" x2="324" y1="54.0" y2="54.0" stroke="#dfe4ea"/>
+<text x="34.0" y="58.0" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">350</text>
+<text x="40.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<text x="111.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">6</text>
+<text x="182.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">12</text>
+<text x="253.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">18</text>
+<text x="324.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">24</text>
+<text x="40.0" y="40.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Caused by the AI system</text>
+<polyline points="177.6,290.0 177.6,60.7" fill="none" stroke="#4b5560" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="171.6" y="68.8" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">21 December</text>
+<polyline points="40.0,290.0 42.7,289.3 45.4,288.7 48.2,288.7 50.9,288.7 53.6,288.7 56.3,288.7 59.0,288.0 61.8,286.6 64.5,284.6 67.2,281.2 69.9,281.2 72.7,279.9 75.4,279.9 78.1,279.2 80.8,277.9 83.5,274.5 86.3,273.1 89.0,272.5 91.7,272.5 94.4,271.1 97.1,271.1 99.9,269.8 102.6,269.8 105.3,268.4 108.0,266.4 110.8,266.4 113.5,264.4 116.2,264.4 118.9,264.4 121.6,262.4 124.4,260.3 127.1,259.0 129.8,254.9 132.5,250.9 135.2,249.5 138.0,248.2 140.7,247.5 143.4,245.5 146.1,244.8 148.9,242.1 151.6,242.1 154.3,239.4 157.0,238.1 159.7,236.7 162.5,236.1 165.2,232.7 167.9,230.7 170.6,230.0 173.3,229.3 176.1,224.6 178.8,224.6 181.5,222.6 184.2,222.6 187.0,220.5 189.7,220.5 192.4,220.5 195.1,219.9 197.8,219.9 200.6,219.2 203.3,219.2 206.0,218.5 208.7,217.9 211.4,217.2 214.2,216.5 216.9,215.2 219.6,213.8 222.3,213.8 225.1,213.1 227.8,213.1 230.5,213.1 233.2,212.5 235.9,212.5 238.7,212.5 241.4,211.8 244.1,211.8 246.8,210.4 249.5,208.4 252.3,207.1 255.0,205.0 257.7,203.0 260.4,201.7 263.2,201.7 265.9,201.0 268.6,200.3 271.3,199.0 274.0,197.6 276.8,196.9 279.5,196.3 282.2,196.3 284.9,196.3 287.6,196.3 290.4,195.6 293.1,194.3 295.8,192.9 298.5,192.9 301.3,192.9 304.0,191.6 306.7,190.9 309.4,187.5 312.1,187.5 314.9,184.8 317.6,184.8 319.5,184.8" fill="none" stroke="#1b5fa8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40.0,290.0 42.7,290.0 45.4,288.7 48.2,288.0 50.9,288.0 53.6,287.3 56.3,286.6 59.0,286.0 61.8,284.6 64.5,281.2 67.2,281.2 69.9,278.5 72.7,277.2 75.4,276.5 78.1,273.1 80.8,272.5 83.5,271.8 86.3,271.1 89.0,269.1 91.7,269.1 94.4,269.1 97.1,265.7 99.9,263.7 102.6,263.7 105.3,261.7 108.0,258.3 110.8,257.6 113.5,255.6 116.2,253.6 118.9,251.6 121.6,249.5 124.4,248.9 127.1,246.2 129.8,242.8 132.5,242.1 135.2,240.8 138.0,233.4 140.7,233.4 143.4,230.7 146.1,228.6 148.9,225.9 151.6,223.9 154.3,217.2 157.0,213.8 159.7,212.5 162.5,204.4 165.2,199.6 167.9,196.9 170.6,193.6 173.3,190.2 176.1,187.5 177.6,186.2" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="177.6" cy="224.6" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<circle cx="177.6" cy="186.2" r="4.5" fill="#d9822b" stroke="#fff" stroke-width="2"/>
+<circle cx="319.5" cy="184.8" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<text x="186.6" y="240.6" fill="#14181d" font-size="11" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">2025: 97</text>
+<text x="168.6" y="178.2" fill="#14181d" font-size="11" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">2026: 154</text>
+<text x="317.5" y="174.8" fill="#14181d" font-size="11" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">2025, a year later: 156</text>
+<text x="4.0" y="14.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Incidents of that year in the database</text>
+<text x="350.0" y="324.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Months since the year began</text>
+<line x1="392" x2="676" y1="290.0" y2="290.0" stroke="#4b5560"/>
+<line x1="392" x2="676" y1="256.3" y2="256.3" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="222.6" y2="222.6" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="188.9" y2="188.9" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="155.1" y2="155.1" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="121.4" y2="121.4" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="87.7" y2="87.7" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="54.0" y2="54.0" stroke="#dfe4ea"/>
+<text x="392.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<text x="463.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">6</text>
+<text x="534.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">12</text>
+<text x="605.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">18</text>
+<text x="676.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">24</text>
+<text x="392.0" y="40.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Caused by a person</text>
+<polyline points="529.6,290.0 529.6,60.7" fill="none" stroke="#4b5560" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="523.6" y="68.8" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">21 December</text>
+<polyline points="392.0,290.0 394.7,290.0 397.4,286.6 400.2,283.9 402.9,282.6 405.6,282.6 408.3,276.5 411.0,273.1 413.8,267.1 416.5,264.4 419.2,257.6 421.9,254.9 424.7,252.2 427.4,250.2 430.1,246.2 432.8,243.5 435.5,240.1 438.3,238.1 441.0,231.3 443.7,229.3 446.4,222.6 449.1,218.5 451.9,213.1 454.6,213.1 457.3,211.1 460.0,203.7 462.8,200.3 465.5,189.5 468.2,188.2 470.9,188.2 473.6,187.5 476.4,182.8 479.1,182.1 481.8,179.4 484.5,176.0 487.2,175.4 490.0,172.7 492.7,172.0 495.4,169.3 498.1,168.6 500.9,162.6 503.6,161.9 506.3,153.8 509.0,153.8 511.7,153.8 514.5,149.1 517.2,143.7 519.9,141.0 522.6,137.6 525.3,135.6 528.1,131.5 530.8,131.5 533.5,125.5 536.2,125.5 539.0,122.8 541.7,120.1 544.4,116.7 547.1,114.7 549.8,114.0 552.6,113.3 555.3,112.7 558.0,109.3 560.7,107.3 563.4,105.9 566.2,103.9 568.9,101.9 571.6,101.9 574.3,101.2 577.1,99.9 579.8,99.2 582.5,99.2 585.2,96.5 587.9,94.5 590.7,93.1 593.4,93.1 596.1,88.4 598.8,87.7 601.5,87.0 604.3,86.4 607.0,85.0 609.7,85.0 612.4,85.0 615.2,85.0 617.9,84.3 620.6,83.7 623.3,83.0 626.0,82.3 628.8,82.3 631.5,81.0 634.2,81.0 636.9,81.0 639.6,81.0 642.4,81.0 645.1,79.6 647.8,77.6 650.5,76.9 653.3,76.9 656.0,76.3 658.7,74.9 661.4,74.9 664.1,74.2 666.9,73.6 669.6,72.2 671.5,72.2" fill="none" stroke="#1b5fa8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="392.0,290.0 394.7,290.0 397.4,287.3 400.2,286.0 402.9,286.0 405.6,283.9 408.3,281.2 411.0,279.9 413.8,278.5 416.5,275.2 419.2,273.1 421.9,267.1 424.7,265.1 427.4,265.1 430.1,263.0 432.8,262.4 435.5,261.0 438.3,259.7 441.0,254.9 443.7,252.2 446.4,252.2 449.1,249.5 451.9,246.8 454.6,241.5 457.3,238.1 460.0,235.4 462.8,234.0 465.5,230.7 468.2,223.9 470.9,220.5 473.6,216.5 476.4,214.5 479.1,213.1 481.8,206.4 484.5,205.0 487.2,202.3 490.0,200.3 492.7,197.6 495.4,194.3 498.1,191.6 500.9,184.8 503.6,180.1 506.3,174.7 509.0,170.0 511.7,168.6 514.5,166.6 517.2,162.6 519.9,161.9 522.6,155.8 525.3,149.7 528.1,142.3 529.6,141.7" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="529.6" cy="131.5" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<circle cx="529.6" cy="141.7" r="4.5" fill="#d9822b" stroke="#fff" stroke-width="2"/>
+<circle cx="671.5" cy="72.2" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<text x="520.6" y="123.5" fill="#14181d" font-size="11" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">2025: 235</text>
+<text x="538.6" y="157.7" fill="#14181d" font-size="11" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">2026: 220</text>
+<text x="669.5" y="62.2" fill="#14181d" font-size="11" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">2025, a year later: 323</text>
+</svg>

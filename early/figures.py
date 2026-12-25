@@ -1,4 +1,4 @@
-"""The three figures of the README.
+"""The four figures of the README.
 
     python -m early.figures
 """
@@ -44,11 +44,12 @@ class Chart:
     def upright(self, x, low, high, color, width=1, dash=""):
         self.line([(x, low), (x, high)], color, width, dash)
 
-    def grid(self, ys, xs, unit=""):
+    def grid(self, ys, xs, numbers=True):
         for v in ys:
             self.parts.append(f'<line x1="{self.box[0]}" x2="{self.size[0] - self.box[1]}" y1="{self.py(v):.1f}" '
                               f'y2="{self.py(v):.1f}" stroke="{RULE if v else SOFT}"/>')
-            self.text(self.box[0] - 6, self.py(v) + 4, f"{v}", SOFT, 10.5, "end")
+            if numbers:
+                self.text(self.box[0] - 6, self.py(v) + 4, f"{v}", SOFT, 10.5, "end")
         for v, words in xs:
             self.text(self.px(v), self.size[1] - self.box[3] + 16, words, SOFT, 10.5, "middle")
 
@@ -107,6 +108,40 @@ def incidents():
     c.save("incidents.svg")
 
 
+def causes():
+    """Two panels on one scale: what the AI system caused, and what a person caused."""
+    age = 12 * 354 / 365.25
+    whole, right = [
+        (Chart(700, 330, a, b, 54, 40, (0, 24), (0, 350),
+               "Incidents of 2025 and 2026 on record, by months since the year began. Those caused by the AI system: 154 in "
+               "2026, against 97 in 2025 at the same age and 156 now. Those caused by a person: 220, against 235 and 323"), who, words)
+        for a, b, who, words in ((40, 376, "AI", "Caused by the AI system"), (392, 24, "Human", "Caused by a person"))]
+    for c, who, words in (whole, right):
+        record = aiid(lambda r: r["caused_by"] == who)
+        c.grid(range(0, 351, 50), [(m, f"{m}") for m in range(0, 25, 6)], numbers=who == "AI")
+        c.text(c.box[0], 40, words, INK, 11.5, bold=True)
+        c.upright(age, 0, 340, SOFT, 1, "2 3")
+        c.text(c.px(age) - 6, c.py(328), "21 December", SOFT, 10.5, "end")
+        lines = {y: week_by_week(record, month_start(y, 1), month_start(y + 1, 1), record.last) for y in (2025, 2026)}
+        c.line(lines[2025], BLUE, 3)
+        c.line(lines[2026], ORANGE, 3)
+        then = record.count(month_start(2025, 1), month_start(2026, 1), record.last - 365)
+        c.dot(age, then, BLUE)
+        c.dot(*lines[2026][-1], ORANGE)
+        c.dot(*lines[2025][-1], BLUE)
+        # the higher of the two goes above and to the left, the lower one below and to the right
+        for year, n in ((2025, then), (2026, lines[2026][-1][1])):
+            above = n == max(then, lines[2026][-1][1])
+            c.text(c.px(age) + (-9 if above else 9), c.py(n) + (-8 if above else 16), f"{year}: {n:.0f}", INK, 11,
+                   "end" if above else "start", year == 2026)
+        c.text(c.px(lines[2025][-1][0]) - 2, c.py(lines[2025][-1][1]) - 10, f"2025, a year later: {lines[2025][-1][1]:.0f}", INK, 11, "end")
+    c = whole[0]
+    c.text(4, 14, "Incidents of that year in the database", INK, 11.5, bold=True)
+    c.text(350, c.size[1] - 6, "Months since the year began", SOFT, 10.5, "middle")
+    c.parts += right[0].parts
+    c.save("causes.svg")
+
+
 def decisions():
     copies = court_copies()
     age = max(copies) - month_start(2026, 10)
@@ -156,5 +191,6 @@ def guesses():
 
 if __name__ == "__main__":
     incidents()
+    causes()
     decisions()
     guesses()
