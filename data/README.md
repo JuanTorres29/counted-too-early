@@ -7,6 +7,7 @@
 | `aiid_backups.csv` | How many incidents of each year since 2012 the database showed in 66 older weekly backups: every one from March 2021 to July 2022, and four until January 2026 | Its [weekly backups](https://incidentdatabase.ai/research/snapshots/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `aiid_first_seen.csv` | For each incident in them, the last backup without it and the first one with it | The same | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `courts.csv` | How many decisions of each day were on the list, in 30 dated copies from June 2025 to December 2026 | AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/. The older copies are from the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `rogue.csv` | One line per incident of an AI agent: the day it happened, the day it was first reported, who started it and its page | [Rogue AI Tracker](https://rogueaitracker.com), `incidents.csv` of 25 December 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -27,10 +28,15 @@ scale in the PDF, and dividing by the last one gives whole numbers for all of th
 **The copies of the court list.** They are not evenly spaced. The count at an age that falls between two
 copies is read on a straight line between them, so it is approximate.
 
+**The incidents of agents.** Rogue AI Tracker had 260, and here are the 175 with a date for the event itself.
+When only the month is known, the last day of it counts. The page is
+`https://rogueaitracker.com/incidents/` and the last column.
+
 To build them again from the originals:
 
 ```
 pip install pymongo
 python -m early.data aiid   FOLDER 2026-12-21 BACKUPS   # an unpacked weekly backup, its date, and a folder with older ones
 python -m early.data courts FOLDER                      # copies of the list, named YYYYMMDDhhmmss.csv
+python -m early.data rogue  FILE                        # incidents.csv, from https://rogueaitracker.com/data/
 ```

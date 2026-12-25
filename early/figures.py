@@ -1,7 +1,8 @@
-"""The four figures of the README.
+"""The five figures of the README.
 
     python -m early.figures
 """
+from . import agents
 from .backtest import RESULTS
 from .courts import at_age, climb, name
 from .curve import expected, month_start
@@ -142,6 +143,43 @@ def causes():
     c.save("causes.svg")
 
 
+def what_agents_do():
+    """Two panels: the incidents that had already happened each day, and the ones that were known."""
+    first, until = month_start(2026, 1), day("2026-12-21")
+    found, june = agents.incidents(), day("2026-06-30") - first
+    panels = [(Chart(700, 330, a, b, 54, 40, (0, until - first), (0, 50),
+                     "Incidents of 2026 that an AI agent did by itself. By the end of June 12 had happened that are now in the "
+                     "AI Incident Database, which had none of them on record. In Rogue AI Tracker, 23 had happened and none "
+                     "had been reported"), key, words)
+              for a, b, key, words in ((40, 376, (agents.DATABASE, "an AI after its own goals"), "AI Incident Database"),
+                                       (392, 24, (agents.TRACKER, "started by the agent"), "Rogue AI Tracker"))]
+    for c, key, words in panels:
+        rows = [(day(h) - first, day(k) - first) for h, k in found[key]]
+        c.grid(range(0, 51, 10), [(month_start(2026, m) - first, name) for m, name in
+                                  ((1, "Jan"), (4, "Apr"), (7, "Jul"), (10, "Oct"))], numbers=c is panels[0][0])
+        c.text(c.box[0], 40, words, INK, 11.5, bold=True)
+        c.upright(june, 0, 48, SOFT, 1, "2 3")
+        c.text(c.px(june) - 6, c.py(46), "30 June", SOFT, 10.5, "end")
+        for which, color in ((0, BLUE), (1, ORANGE)):
+            steps, n = [(0, 0)], 0
+            for t in sorted(r[which] for r in rows if r[which] <= until - first):
+                steps += [(t, n), (t, n + 1)]
+                n += 1
+            c.line(steps + [(until - first, n)], color, 3)
+            then = sum(r[which] <= june for r in rows)
+            c.dot(june, then, color)
+            c.text(c.px(june) - 9, c.py(then) - 8, f"{then}", INK, 12, "end", True)
+        c.text(c.px(until - first), c.py(len(rows)) - 8, f"{len(rows)}", INK, 12, "end", True)
+    c = panels[0][0]
+    c.text(4, 14, "Incidents of 2026 that an AI agent did by itself", INK, 11.5, bold=True)
+    for x, color, words in ((440, BLUE, "had already happened"), (590, ORANGE, "were known")):
+        c.parts.append(f'<rect x="{x}" y="8.5" width="16" height="3" rx="1.5" fill="{color}"/>')
+        c.text(x + 21, 14, words, INK, 11)
+    c.text(350, c.size[1] - 6, "2026", SOFT, 10.5, "middle")
+    c.parts += panels[1][0].parts
+    c.save("agents.svg")
+
+
 def decisions():
     copies = court_copies()
     age = max(copies) - month_start(2026, 10)
@@ -192,5 +230,6 @@ def guesses():
 if __name__ == "__main__":
     incidents()
     causes()
+    what_agents_do()
     decisions()
     guesses()

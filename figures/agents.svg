@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Incidents of 2026 that an AI agent did by itself. By the end of June 12 had happened that are now in the AI Incident Database, which had none of them on record. In Rogue AI Tracker, 23 had happened and none had been reported">
+<rect width="700" height="330" fill="#fff"/>
+<line x1="40" x2="324" y1="290.0" y2="290.0" stroke="#4b5560"/>
+<text x="34.0" y="294.0" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<line x1="40" x2="324" y1="242.8" y2="242.8" stroke="#dfe4ea"/>
+<text x="34.0" y="246.8" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">10</text>
+<line x1="40" x2="324" y1="195.6" y2="195.6" stroke="#dfe4ea"/>
+<text x="34.0" y="199.6" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">20</text>
+<line x1="40" x2="324" y1="148.4" y2="148.4" stroke="#dfe4ea"/>
+<text x="34.0" y="152.4" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">30</text>
+<line x1="40" x2="324" y1="101.2" y2="101.2" stroke="#dfe4ea"/>
+<text x="34.0" y="105.2" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">40</text>
+<line x1="40" x2="324" y1="54.0" y2="54.0" stroke="#dfe4ea"/>
+<text x="34.0" y="58.0" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">50</text>
+<text x="40.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Jan</text>
+<text x="112.2" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Apr</text>
+<text x="185.2" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Jul</text>
+<text x="259.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Oct</text>
+<text x="40.0" y="40.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">AI Incident Database</text>
+<polyline points="184.4,290.0 184.4,63.4" fill="none" stroke="#4b5560" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="178.4" y="72.9" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">30 June</text>
+<polyline points="40.0,290.0 108.2,290.0 108.2,285.3 135.5,285.3 135.5,280.6 141.1,280.6 141.1,275.8 144.3,275.8 144.3,271.1 147.5,271.1 147.5,266.4 154.7,266.4 154.7,261.7 157.1,261.7 157.1,257.0 174.0,257.0 174.0,252.2 174.0,252.2 174.0,247.5 174.8,247.5 174.8,242.8 174.8,242.8 174.8,238.1 181.2,238.1 181.2,233.4 193.2,233.4 193.2,228.6 198.8,228.6 198.8,223.9 205.3,223.9 205.3,219.2 213.3,219.2 213.3,214.5 254.2,214.5 254.2,209.8 270.2,209.8 270.2,205.0 274.3,205.0 274.3,200.3 324.0,200.3" fill="none" stroke="#1b5fa8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="184.4" cy="233.4" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<text x="175.4" y="225.4" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">12</text>
+<polyline points="40.0,290.0 202.1,290.0 202.1,285.3 219.7,285.3 219.7,280.6 221.3,280.6 221.3,275.8 224.5,275.8 224.5,271.1 237.4,271.1 237.4,266.4 253.4,266.4 253.4,261.7 255.0,261.7 255.0,257.0 269.4,257.0 269.4,252.2 275.1,252.2 275.1,247.5 275.9,247.5 275.9,242.8 277.5,242.8 277.5,238.1 283.1,238.1 283.1,233.4 288.7,233.4 288.7,228.6 288.7,228.6 288.7,223.9 288.7,223.9 288.7,219.2 288.7,219.2 288.7,214.5 288.7,214.5 288.7,209.8 288.7,209.8 288.7,205.0 295.1,205.0 295.1,200.3 324.0,200.3" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="184.4" cy="290.0" r="4.5" fill="#d9822b" stroke="#fff" stroke-width="2"/>
+<text x="175.4" y="282.0" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<text x="324.0" y="192.3" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">19</text>
+<text x="4.0" y="14.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Incidents of 2026 that an AI agent did by itself</text>
+<rect x="440" y="8.5" width="16" height="3" rx="1.5" fill="#1b5fa8"/>
+<text x="461.0" y="14.0" fill="#14181d" font-size="11" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">had already happened</text>
+<rect x="590" y="8.5" width="16" height="3" rx="1.5" fill="#d9822b"/>
+<text x="611.0" y="14.0" fill="#14181d" font-size="11" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">were known</text>
+<text x="350.0" y="324.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">2026</text>
+<line x1="392" x2="676" y1="290.0" y2="290.0" stroke="#4b5560"/>
+<line x1="392" x2="676" y1="242.8" y2="242.8" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="195.6" y2="195.6" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="148.4" y2="148.4" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="101.2" y2="101.2" stroke="#dfe4ea"/>
+<line x1="392" x2="676" y1="54.0" y2="54.0" stroke="#dfe4ea"/>
+<text x="392.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Jan</text>
+<text x="464.2" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Apr</text>
+<text x="537.2" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Jul</text>
+<text x="611.0" y="306.0" fill="#4b5560" font-size="10.5" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">Oct</text>
+<text x="392.0" y="40.0" fill="#14181d" font-size="11.5" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Rogue AI Tracker</text>
+<polyline points="536.4,290.0 536.4,63.4" fill="none" stroke="#4b5560" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="530.4" y="72.9" fill="#4b5560" font-size="10.5" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4">30 June</text>
+<polyline points="392.0,290.0 473.8,290.0 473.8,285.3 474.6,285.3 474.6,280.6 482.7,280.6 482.7,275.8 495.5,275.8 495.5,271.1 496.3,271.1 496.3,266.4 497.9,266.4 497.9,261.7 499.5,261.7 499.5,257.0 506.7,257.0 506.7,252.2 509.1,252.2 509.1,247.5 512.3,247.5 512.3,242.8 512.3,242.8 512.3,238.1 512.3,238.1 512.3,233.4 525.2,233.4 525.2,228.6 525.2,228.6 525.2,223.9 525.2,223.9 525.2,219.2 526.0,219.2 526.0,214.5 526.0,214.5 526.0,209.8 526.0,209.8 526.0,205.0 526.8,205.0 526.8,200.3 527.6,200.3 527.6,195.6 530.8,195.6 530.8,190.9 533.2,190.9 533.2,186.2 536.4,186.2 536.4,181.4 542.8,181.4 542.8,176.7 543.6,176.7 543.6,172.0 550.8,172.0 550.8,167.3 558.9,167.3 558.9,162.6 566.9,162.6 566.9,157.8 578.9,157.8 578.9,153.1 582.1,153.1 582.1,148.4 586.1,148.4 586.1,143.7 602.2,143.7 602.2,139.0 607.0,139.0 607.0,134.2 608.6,134.2 608.6,129.5 610.2,129.5 610.2,124.8 612.6,124.8 612.6,120.1 615.0,120.1 615.0,115.4 615.0,115.4 615.0,110.6 616.6,110.6 616.6,105.9 623.9,105.9 623.9,101.2 626.3,101.2 626.3,96.5 634.3,96.5 634.3,91.8 653.5,91.8 653.5,87.0 672.8,87.0 672.8,82.3 676.0,82.3" fill="none" stroke="#1b5fa8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="536.4" cy="181.4" r="4.5" fill="#1b5fa8" stroke="#fff" stroke-width="2"/>
+<text x="527.4" y="173.4" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">23</text>
+<polyline points="392.0,290.0 549.2,290.0 549.2,285.3 552.5,285.3 552.5,280.6 564.5,280.6 564.5,275.8 565.3,275.8 565.3,271.1 574.9,271.1 574.9,266.4 575.7,266.4 575.7,261.7 580.5,261.7 580.5,257.0 582.1,257.0 582.1,252.2 589.4,252.2 589.4,247.5 589.4,247.5 589.4,242.8 595.0,242.8 595.0,238.1 598.2,238.1 598.2,233.4 599.0,233.4 599.0,228.6 599.0,228.6 599.0,223.9 599.0,223.9 599.0,219.2 601.4,219.2 601.4,214.5 604.6,214.5 604.6,209.8 606.2,209.8 606.2,205.0 607.0,205.0 607.0,200.3 608.6,200.3 608.6,195.6 609.4,195.6 609.4,190.9 610.2,190.9 610.2,186.2 610.2,186.2 610.2,181.4 614.2,181.4 614.2,176.7 617.4,176.7 617.4,172.0 617.4,172.0 617.4,167.3 617.4,167.3 617.4,162.6 617.4,162.6 617.4,157.8 617.4,157.8 617.4,153.1 621.4,153.1 621.4,148.4 622.2,148.4 622.2,143.7 622.2,143.7 622.2,139.0 622.2,139.0 622.2,134.2 622.2,134.2 622.2,129.5 626.3,129.5 626.3,124.8 626.3,124.8 626.3,120.1 638.3,120.1 638.3,115.4 639.9,115.4 639.9,110.6 644.7,110.6 644.7,105.9 645.5,105.9 645.5,101.2 649.5,101.2 649.5,96.5 664.8,96.5 664.8,91.8 666.4,91.8 666.4,87.0 675.2,87.0 675.2,82.3 676.0,82.3" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="536.4" cy="290.0" r="4.5" fill="#d9822b" stroke="#fff" stroke-width="2"/>
+<text x="527.4" y="282.0" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">0</text>
+<text x="676.0" y="74.3" fill="#14181d" font-size="12" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">44</text>
+</svg>

@@ -1,0 +1,16 @@
+record,incidents,on,known,had_already_happened
+AI Incident Database,all the others,2026-06-30,131,201
+AI Incident Database,all the others,2026-08-31,199,256
+AI Incident Database,all the others,2026-10-31,284,318
+AI Incident Database,an AI after its own goals,2026-06-30,0,12
+AI Incident Database,an AI after its own goals,2026-08-31,4,16
+AI Incident Database,an AI after its own goals,2026-10-31,12,19
+AI Incident Database,"the same, without the six from OpenAI",2026-06-30,0,6
+AI Incident Database,"the same, without the six from OpenAI",2026-08-31,4,10
+AI Incident Database,"the same, without the six from OpenAI",2026-10-31,11,13
+Rogue AI Tracker,started by a person,2026-06-30,9,19
+Rogue AI Tracker,started by a person,2026-08-31,22,33
+Rogue AI Tracker,started by a person,2026-10-31,38,60
+Rogue AI Tracker,started by the agent,2026-06-30,0,23
+Rogue AI Tracker,started by the agent,2026-08-31,8,31
+Rogue AI Tracker,started by the agent,2026-10-31,36,42

@@ -1,0 +1,11 @@
+record,incidents,happened,how_many,median_days_until_known
+AI Incident Database,all the others,January to June,201,38
+AI Incident Database,all the others,since July,156,11.0
+AI Incident Database,an AI after its own goals,January to June,12,142.5
+AI Incident Database,an AI after its own goals,since July,7,14
+AI Incident Database,"the same, without the six from OpenAI",January to June,6,124.5
+AI Incident Database,"the same, without the six from OpenAI",since July,7,14
+Rogue AI Tracker,started by a person,January to June,19,68
+Rogue AI Tracker,started by a person,since July,63,16
+Rogue AI Tracker,started by the agent,January to June,23,120
+Rogue AI Tracker,started by the agent,since July,21,14

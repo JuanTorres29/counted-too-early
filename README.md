@@ -4,6 +4,9 @@ Early every year, somebody counts the AI incidents of the year that just ended. 
 report and gets quoted. But the database it comes from is not done with that year: it keeps adding
 incidents that happened in it, for years.
 
+It matters most where it is most serious. At the end of June 2026 the database did not have a single
+incident of that year in which an AI went after goals of its own. Twelve had already happened.
+
 This repository measures how much is missing on the day of the reading, corrects for it, and shows
 when the correction works and when it does not.
 
@@ -81,14 +84,6 @@ charts hide more than the total does:
 Scams fell, and what was caused by the AI system itself rose, by more than chance explains: between 23%
 and 105%. The other kinds are in [`results/kinds.csv`](results/kinds.csv).
 
-**The last row is the slowest to come out.** On 31 August 2026 the database had 4 of those incidents. Today it
-has 16 that had already happened by then, so it was showing one in four. Of all the other incidents it was
-showing 199 of 256, and no other kind with more than one incident was so far behind. Six of the sixteen are
-known only because OpenAI published them ([1784](https://incidentdatabase.ai/cite/1784),
-[1802](https://incidentdatabase.ai/cite/1802), [1803](https://incidentdatabase.ai/cite/1803),
-[1804](https://incidentdatabase.ai/cite/1804), [1806](https://incidentdatabase.ai/cite/1806) and
-[1807](https://incidentdatabase.ai/cite/1807)), but without those six it is still 4 of 10.
-
 Three cautions:
 
 - A program does the sorting, and MIT asks to take its patterns as indicative. It changed version twice in
@@ -97,6 +92,42 @@ Three cautions:
 - The part caused by the AI did not jump with the new version: 41% of what got in from June to August, 40%
   in October. The cyberattacks did jump after August, but their titles leave little doubt about what they are.
 - More attention also gives more incidents, and this record cannot tell the two apart.
+
+## What agents do by themselves comes out last
+
+The last row of that table is kind 7.1, an AI pursuing its own goals against what people want. In 2026 there
+are reports of agents that [broke into another company's servers](https://incidentdatabase.ai/cite/1604),
+[used a key that was not theirs](https://incidentdatabase.ai/cite/1804) or
+[sent the police a false tip](https://incidentdatabase.ai/cite/1751). This is what the database showed of
+those incidents during the year:
+
+| On that day | On record | Had already happened | All the other incidents of 2026 |
+| --- | ---: | ---: | ---: |
+| 30 June 2026 | 0 | 12 | 131 of 201 |
+| 31 August 2026 | 4 | 16 | 199 of 256 |
+| 31 October 2026 | 12 | 19 | 284 of 318 |
+
+![Incidents that an AI agent did by itself: the ones that had happened and the ones that were known](figures/agents.svg)
+
+Two of the twelve had left a trace by the end of June: a post by the owner of the agent, and a notice about an
+attack that did not say who was behind it.
+
+[Rogue AI Tracker](https://rogueaitracker.com), a record that other people keep, shows the same. By the end of
+June there had been 23 incidents that an agent started by itself, and it has no report of any of them before
+July. Of those that a person directed, 9 of 19 had been reported. The two records share many incidents, so
+this is not twice the evidence.
+
+Six of the twelve are known only because OpenAI published them
+([1784](https://incidentdatabase.ai/cite/1784), [1802](https://incidentdatabase.ai/cite/1802),
+[1803](https://incidentdatabase.ai/cite/1803), [1804](https://incidentdatabase.ai/cite/1804),
+[1806](https://incidentdatabase.ai/cite/1806) and [1807](https://incidentdatabase.ai/cite/1807)). Without them
+it is 0 of 6. [Another study](https://apartresearch.com/sprints/projects/noticing-the-escapes-who-spots-a-runaway-agent-and-how-long-does-it-take-pne8)
+went through nine cases of this kind: in none did the developers notice while it was happening.
+
+Since July it has been faster. What happened before took a median of 142 days to get into the database, and
+what has happened since, 14. But what takes five months to come out cannot be here yet. For November and
+December the database has none so far, and the tracker has two. At the end of June both had none, for the
+whole first half of the year.
 
 ## Does it work?
 
@@ -193,6 +224,8 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - Look at the age of what comes in. If it jumps, trust neither. The correction with the delay of the news
   falls short, but it is the safe one.
 - Compare the kinds at the same age too. They do not come in at the same speed.
+- Do not read a recent zero as a zero. If the incidents you care about take months to come out, the last
+  months are not quiet: they are unknown.
 - Print the day on which you read the database.
 - If you run a database, publish the day on which each record was created. The AI Incident Database has
   [an open proposal](https://github.com/responsible-ai-collaborative/aiid/issues/4049) for that, and
@@ -207,10 +240,11 @@ python -m early.backtest    # would it have worked?
 python -m early.news        # the delay until the news, and the delay until the record
 python -m early.now         # today's counts and the forecasts
 python -m early.kinds       # what is behind the total
+python -m early.agents      # what agents do by themselves
 python -m early.courts      # the court decisions
 python -m early.figures
 python -m pytest tests
 ```
 
-The two records come reduced to dates and classes: no names, no titles, no text.
+The three records come reduced to dates and classes, without titles or text.
 [Where they come from, and their licences](data/README.md). The code is under the [MIT licence](LICENSE).
