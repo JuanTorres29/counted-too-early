@@ -13,6 +13,8 @@ def test_only_dates_numbers_and_classes():
     assert set(read("aiid_backups.csv")[0]) == {"read_on", "year", "incidents"}
     assert set(read("aiid_first_seen.csv")[0]) == {"incident", "not_yet_on", "there_on"}
     assert set(read("courts.csv")[0]) == {"read_on", "decided_on", "cases"}
+    assert set(read("rogue.csv")[0]) == {"happened", "reported", "started_by", "page"}
+    assert {r["started_by"] for r in read("rogue.csv")} == {"the agent", "a person"}
     assert all(r["incident"].isdigit() and day(r["happened"]) and day(r["entered"]) for r in read("aiid.csv"))
     kinds = {r["kind"] for r in read("kinds.csv")}
     assert all(r["caused_by"] in ("AI", "Human", "Other") and r["kind"] in kinds for r in read("aiid.csv"))

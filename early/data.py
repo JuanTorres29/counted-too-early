@@ -1,11 +1,13 @@
-"""Two public records, reduced to dates and classes.
+"""Three public records, reduced to dates and classes.
 
     python -m early.data aiid   FOLDER 2026-12-21 BACKUPS    an unpacked weekly backup of the AI Incident Database,
                                                              its date, and a folder with older ones as they come
     python -m early.data courts FOLDER                       dated copies of the court list, YYYYMMDDhhmmss.csv
+    python -m early.data rogue  FILE                         the incidents.csv that Rogue AI Tracker publishes
 
-Nothing else is kept: no names, no titles, no text. The first one needs `pip install pymongo`.
+Nothing else is kept: no titles and no text. The first one needs `pip install pymongo`.
 """
+import calendar
 import csv
 import datetime as dt
 import re
@@ -121,6 +123,25 @@ def build_courts(folder):
     print(f"{len(copies)} copies, {sum(copies[max(copies)].values())} cases in the last one")
 
 
+def build_rogue(file):
+    """When each incident of an AI agent happened, when it was first reported, and who started it.
+
+    Only those with a date for the event itself. If just the month is known, the last day of it counts."""
+    rows = []
+    with open(file, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["date_basis"] != "source-event-date":
+                continue
+            happened = r["occurred_at"][:10]
+            if len(happened) == 7:
+                year, month = map(int, happened.split("-"))
+                happened = f"{happened}-{calendar.monthrange(year, month)[1]}"
+            started_by = {"agent-initiated": "the agent", "human-directed": "a person"}[r["evidence_attribution"]]
+            rows.append((happened, r["reported_at"][:10], started_by, r["slug"]))
+    write("rogue.csv", ("happened", "reported", "started_by", "page"), sorted(rows))
+    print(f"{len(rows)} incidents, {sum(r[2] == 'the agent' for r in rows)} of them started by the agent")
+
+
 def write(name, header, rows, folder=DATA):
     with open(Path(folder) / name, "w", encoding="utf-8", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
@@ -166,4 +187,4 @@ def court_copies():
 
 
 if __name__ == "__main__":
-    {"aiid": build_aiid, "courts": build_courts}[sys.argv[1]](*sys.argv[2:])
+    {"aiid": build_aiid, "courts": build_courts, "rogue": build_rogue}[sys.argv[1]](*sys.argv[2:])
