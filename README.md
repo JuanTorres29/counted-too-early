@@ -177,7 +177,8 @@ A [page about the attack on RubyGems](https://rubyhack.ai/) has that question fo
 put it to a company about another case. Neither could give a day.
 
 We went through the 19 incidents of 2026 in which an AI pursued its own goals, with every report that the
-database keeps about them, and we looked outside for the days that they do not give.
+database keeps about them, and we looked outside for the days that they do not give. They are a part: with Rogue
+AI Tracker, the two records have 49 incidents of 2026 that an agent started by itself.
 [`data/cases.csv`](data/cases.csv) has the days of each one. This is what the reports say about the day on which
 the developer of the model knew that its AI was behind it:
 
@@ -219,13 +220,17 @@ first from somebody else.
 
 What this table is not:
 
-- **Checked by other people.** It is a first pass. The days of the six come from the list of OpenAI. For the
-  other 13, a program read all the reports twice, each time from zero and with
-  [rules written before](data/README.md#the-incidents-read-one-by-one). The two readings agreed in 84 of 91
-  answers, and we settled the other seven with the reports in hand. Then we compared the days with Manifold's
-  ledger. Eight of them can be compared, and seven are the same. The other one is a day apart. The comparison also
-  showed that the first version of this table, which said seven where it now says nine,
-  [was missing two days](data/README.md#what-was-corrected).
+- **Checked by people.** It is a first pass, and no person has gone through all of the reports yet. The days of the
+  six come from the list of OpenAI. The reports of the other 13 were read automatically, twice, each time from zero
+  and with [rules written before](data/README.md#the-incidents-read-one-by-one). The two readings agreed in 84 of 91
+  answers, and we settled the other seven with the reports in hand. They can also agree and be wrong: both passed
+  over the sentence in which Reuters says that OpenAI had known about [1668](https://incidentdatabase.ai/cite/1668)
+  for weeks. We saw it later, when we looked outside the database and compared the days with Manifold's ledger. That
+  also showed that the first version of this table, which said seven where it now says nine,
+  [was missing two days](data/README.md#what-was-corrected). Eight days can be compared with the ledger now. Seven
+  are the same and the other one is a day apart, but OpenAI had published most of them itself, so both records may
+  have copied them from the same place. The day on which the public knew is also in Rogue AI Tracker for 14 of the
+  19, and it is the same in 13, one of which we took from there.
 - **A measure of all the incidents.** They are 19, of a single kind and from a single database, and it only has
   what somebody published. A day that is missing here may be known to the company.
 - **The day on which those affected were told.** OpenAI wrote to the Australian government

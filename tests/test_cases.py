@@ -1,6 +1,6 @@
 """The incidents read one by one: all of them, with days in order, and the same as in the two sources they share."""
 from early.agents import OWN_GOALS, PUBLISHED_BY_ITS_MAKER
-from early.cases import WHO, found_out_after, next_to_the_ledger, told_after, when_it_knew
+from early.cases import WHO, found_out_after, next_to_the_ledger, on_record, told_after, when_it_knew
 from early.data import read
 from early.noticed import IN_THE_DATABASE
 
@@ -61,6 +61,16 @@ def test_the_days_are_the_ones_of_the_other_record():
     assert {r["incident"] for r in read("manifold.csv")} == set(CASES) - {"1710", "1800"}      # those are part of others there
     apart = next_to_the_ledger(CASES.values())
     assert len(apart) == 8 and {n: d for n, d in apart.items() if d} == {"1604": 1}
+
+
+def test_the_two_records_are_paired_and_counted_once():
+    ours = {r["incident"]: r["page"] for r in read("tracker.csv")}
+    theirs = {r["page"]: r for r in read("rogue.csv")}
+    assert set(ours) == set(CASES) and [n for n, page in ours.items() if not page] == ["1642", "1649", "1774", "1800", "1803"]
+    pages = {number: page for number, page in ours.items() if page}
+    assert len(set(pages.values())) == 14 and all(theirs[page]["started_by"] == "the agent" for page in pages.values())
+    assert [n for n, page in pages.items() if theirs[page]["reported"] != CASES[n]["public"]] == ["1710"]  # five days later there
+    assert on_record() == 49
 
 
 def test_only_a_day_that_somebody_gives_makes_a_wait():

@@ -7,7 +7,7 @@ from early.knew import at, line, months, page, say
 
 CASES = read("cases.csv")
 WORDS = read("cases_words.csv")
-DAYS = ("noticed", "developer_knew", "public")
+DAYS = ("happened", "noticed", "developer_knew", "public")
 TEXT = page(CASES, WORDS)
 
 
@@ -37,6 +37,24 @@ def test_the_page_has_them_all():
         assert said in TEXT, said
     took = [int(n) for n in re.findall(r"<small>(\d+) days? later</small>", TEXT)]
     assert sorted(took) == sorted(d for c in CASES if (d := found_out_after(c))) and TEXT.count("<small>the same day</small>") == 2
+
+
+def test_the_words_come_in_the_order_of_the_days():
+    for c in CASES:
+        order = [DAYS.index(w["day"]) for w in WORDS if w["incident"] == c["incident"]]
+        assert order == sorted(order), c["incident"]
+
+
+def test_what_suggests_an_earlier_day_has_its_words_and_does_not_count_as_one():
+    hinted = [c for c in CASES if c["earlier"]]
+    assert [c["incident"] for c in hinted] == ["1668"] and all(c["that_day"] and found_out_after(c) is None for c in hinted)
+    assert any(w["incident"] == "1668" and w["address"] == "https://collusion.wiki/" for w in WORDS)
+    assert "since 21 June</small>" in TEXT
+
+
+def test_the_list_of_openai_is_told_with_its_numbers():
+    assert "has them in 24 of 29." in TEXT and "in a median of 4 days, and took about three months more" in TEXT
+    assert "For the seven that it has found since the list began, in September, it has been 20 days so far." in TEXT
 
 
 def test_every_mark_is_on_the_line_and_in_order():
