@@ -2,7 +2,7 @@
 import re
 
 from early.cases import found_out_after, told_after
-from early.data import read
+from early.data import DATA, read
 from early.knew import at, line, months, page, say
 
 CASES = read("cases.csv")
@@ -17,6 +17,12 @@ def test_every_day_has_a_report_that_gives_it():
         for d in DAYS:
             assert not c[d] or (c["incident"], d) in given, (c["incident"], d)
     assert {w["incident"] for w in WORDS} == {c["incident"] for c in CASES}
+
+
+def test_the_notes_name_the_incidents_without_the_day_they_happened():
+    missing = [c["incident"] for c in CASES if not c["happened"]]
+    notes = " ".join((DATA / "README.md").read_text(encoding="utf-8").split())
+    assert f"Four incidents have no such day ({', '.join(missing[:-1])} and {missing[-1]})" in notes and len(missing) == 4
 
 
 def test_the_quotes_are_short_and_say_where_they_are():
