@@ -137,27 +137,78 @@ whole first half of the year.
 ### Noticed late, or told late?
 
 OpenAI keeps [a list of reports](https://openai.com/safety-alignment/misalignment-reports/) about models of its
-own that did what nobody had asked for. On 30 December 2026 it had 29, and 19 of them give three days: when it
-happened, when the company discovered it and when it posted the report. For those 19, 88% of the wait came
+own that did what nobody had asked for. On 30 December 2026 it had 29, and 24 of them give three days: when it
+happened, when the company discovered it and when it posted the report. For those 24, 78% of the wait came
 after the discovery:
 
 | Days it took | Median | Longest |
 | --- | ---: | ---: |
-| To discover it (19 reports) | 2 | 57 |
-| To post the report (the same 19) | 93 | 189 |
+| To discover it (24 reports) | 4 | 215 |
+| To post the report (the same 24) | 91.5 | 189 |
 | From there to the database (the six above) | 29.5 | 52 |
 
 The editors of a database can only shorten the last row.
 
-Three cautions here too:
+Five cautions here too:
 
 - This is one company telling about itself. What it discovered and did not post is not on the list, and neither
   is what it has not discovered.
 - The list began on 16 September 2026, so what had been discovered before could not be on it any sooner: those
-  15 took a median of 106 days, and the five discovered since, 22. The 22 will go up if something else from
-  those months is still to be posted.
+  18 took a median of 109 days, and the seven discovered since, 20. The 20 will go up if something else from
+  those months is still to be posted. (One of these 25 does not say when it happened.)
+- OpenAI has [deadlines for each step](https://openai.com/index/model-misalignment-reporting-framework/), which
+  start when one of its employees raises a case. The press gave
+  [six working days for a case that is ready and 12 for a minor investigation](https://thenextweb.com/news/openai-misalignment-reports-six-incidents-disclosure-framework).
+  The reports do not say when each case was raised, so nobody can check it from outside. Counted from the
+  discovery, three of the seven took 12 working days or less.
 - The list does not say what those days went into, or whether part of it had been told somewhere else. For the
   six in the database, its editors found no earlier news.
+- The list leaves out the day of discovery of five reports, and the page of each one has it. We missed that at
+  first. Three of them had taken 17, 91 and 215 days to be discovered, so for a few hours of 30 December 2026
+  this table said 2 days and 93.
+
+### What did the developer know, and when?
+
+A [page about the attack on RubyGems](https://rubyhack.ai/) has that question for a heading, and
+[a reporter](https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/)
+put it to a company about another case. Neither could give a day.
+
+We went through the 19 incidents of 2026 in which an AI pursued its own goals, with every report that the
+database keeps about them. [`data/cases.csv`](data/cases.csv) has the days of each one. This is what the
+reports say about the day on which the developer of the model knew that its AI was behind it:
+
+| The reports | Incidents |
+| --- | ---: |
+| give the day | 7 |
+| only show that it knew by some day | 7 |
+| do not say when, or whether it knew | 5 |
+
+In the seven that give it, between 11 and 189 days went by until it was public, with a median of 63. Five of
+the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
+
+| | Noticed it first | Told the public first |
+| --- | ---: | ---: |
+| The developer of the model | 9 | 6 |
+| Those who suffered it | 5 | 5 |
+| Those who were running the agent | 2 | 2 |
+| Somebody else | 2 | 6 |
+| It is not clear | 1 | 0 |
+
+The six that the developer told first are the six on the list of OpenAI. In the other 13, the public heard it
+first from somebody else.
+
+What this table is not:
+
+- **Checked by other people.** It is a first pass. The days of the six come from the list of OpenAI. For the
+  other 13, a program read all the reports twice, each time from zero and with
+  [rules written before](data/README.md#the-incidents-read-one-by-one). The two readings agreed in 84 of 91
+  answers, and we settled the other seven with the reports in hand.
+- **A measure of all the incidents.** They are 19, of a single kind and from a single database, and it only has
+  what somebody published. A day that is missing here may be known to the company.
+- **The day on which those affected were told.** OpenAI wrote to the Australian government
+  [13 days before](https://incidentdatabase.ai/cite/1707) the public knew, and Anthropic to the police of
+  Philadelphia [two days before](https://incidentdatabase.ai/cite/1751). We have not looked for that day in
+  the other cases yet.
 
 ## Does it work?
 
@@ -303,6 +354,7 @@ python -m early.now         # today's counts and the forecasts
 python -m early.kinds       # what is behind the total
 python -m early.agents      # what agents do by themselves
 python -m early.noticed     # when a developer noticed, and when it told
+python -m early.cases       # who noticed first, who told first, and when the developer knew
 python -m early.courts      # the court decisions
 python -m early.figures
 python -m early.live        # the weekly page: downloads the last backup, 170 MB

@@ -4,7 +4,7 @@
                                                              its date, and a folder with older ones as they come
     python -m early.data courts FOLDER                       dated copies of the court list, YYYYMMDDhhmmss.csv
     python -m early.data rogue  FILE                         the incidents.csv that Rogue AI Tracker publishes
-    python -m early.data openai PAGE                         the page where OpenAI lists its reports, as it is saved
+    python -m early.data openai PAGE FOLDER                  the page where OpenAI lists its reports, and a folder with the page of each one
 
 Nothing else is kept: no titles and no text. The first one needs `pip install pymongo`.
 """
@@ -144,22 +144,38 @@ def build_rogue(file):
     print(f"{len(rows)} incidents, {sum(r[2] == 'the agent' for r in rows)} of them started by the agent")
 
 
-def build_openai(page):
-    """The days that OpenAI gives for each report on its list: when it happened, was discovered and was posted.
+DISCOVERED = re.compile(r"Discover(?:ed|y)(?: date)?: (By )?([A-Z][a-z]{2} \d{1,2}, \d{4})")
 
-    Of several incidents in one report, the first counts. Its notices give one day only, and are left out."""
+
+def discovered(text):
+    """The first day of discovery that the page of a report gives, and `or before` if it says that it was by that day."""
+    found = DISCOVERED.search(text)
+    if not found:
+        return "", ""
+    return dt.datetime.strptime(found[2], "%b %d, %Y").date().isoformat(), "or before" if found[1] else ""
+
+
+def build_openai(page, folder):
+    """The days that OpenAI gives for each of its reports: when it happened, was discovered and was posted.
+
+    Of several incidents in one report, the first counts. Its notices give one day only, and are left out.
+    The list leaves out some of the days of discovery, and the page of the report has them. FOLDER holds
+    those pages, each one saved with the last part of its address as its name."""
     text = Path(page).read_text(encoding="utf-8").replace('\\"', '"')
     start = text.rindex('"items":[', 0, text.index('"reportDates"')) + len('"items":')
     items, _ = json.JSONDecoder(strict=False).raw_decode(text, start)
-    rows = []
+    rows, only_there = [], 0
     for item in items:
         if "reports" in item["filters"]["type"]:
-            days = item["reportDates"]
-            rows.append((min(days.get("incidents") or [""]), min(days.get("discovered") or [""]),
-                         "or before" if days.get("discoveredBy") else "", days.get("firstPosted") or "",
-                         item["href"].rstrip("/").rsplit("/", 1)[1]))
+            days, name = item["reportDates"], item["href"].rstrip("/").rsplit("/", 1)[1]
+            listed = min(days.get("discovered") or [""]), "or before" if days.get("discoveredBy") else ""
+            printed = discovered((Path(folder) / f"{name}.html").read_text(encoding="utf-8"))
+            if listed[0] and listed != printed:
+                raise ValueError(f"The list says {listed} and the page says {printed}: {name}")
+            only_there += printed[0] != listed[0]
+            rows.append((min(days.get("incidents") or [""]), *printed, days.get("firstPosted") or "", name))
     write("openai.csv", ("happened", "discovered", "that_day", "posted", "page"), sorted(rows))
-    print(f"{len(rows)} reports")
+    print(f"{len(rows)} reports. The day of discovery of {only_there} is only on their own page")
 
 
 def write(name, header, rows, folder=DATA):

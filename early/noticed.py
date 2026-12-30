@@ -7,6 +7,7 @@ the day it happened, the day it was discovered and the day it was posted. The li
 chose to tell about itself, and it began on 16 September 2026: what had been discovered before could not
 be on it any sooner.
 """
+import datetime as dt
 from statistics import median
 
 from .data import day, read, write
@@ -28,6 +29,13 @@ def between(first, then):
     return day(then) - day(first) if first and then else None
 
 
+def working_days(first, then):
+    """Days from Monday to Friday after the first date and up to the other, holidays included."""
+    if first and then:
+        return sum(dt.date.fromordinal(n).weekday() < 5 for n in range(day(first) + 1, day(then) + 1))
+    return None
+
+
 def waits():
     """For each report: (page, days to discover it, days to tell it, days from there to the database)."""
     entered = {r["incident"]: r["entered"] for r in read("aiid.csv")}
@@ -39,8 +47,9 @@ def waits():
 def main():
     reports = read("openai.csv")
     rows = list(waits())
-    write("noticed.csv", ("page", "days_to_discover", "days_to_tell", "days_to_the_database"),
-          [["" if v is None else v for v in r] for r in rows], RESULTS)
+    worked = {r["page"]: working_days(r["discovered"], r["posted"]) for r in reports}
+    write("noticed.csv", ("page", "days_to_discover", "days_to_tell", "working_days_to_tell", "days_to_the_database"),
+          [["" if v is None else v for v in (*r[:3], worked[r[0]], r[3])] for r in rows], RESULTS)
     whole = [r for r in rows if r[1] is not None and r[2] is not None]
     began = min(r["posted"] for r in reports if r["posted"])
     told = {r["page"]: r for r in reports if r["discovered"] and r["posted"]}
@@ -58,6 +67,8 @@ def main():
         print(f"  {what:46s} {n:2d} reports, median {half:5.1f} days, longest {longest}")
     unknown, untold = sum(r[1] for r in whole), sum(r[2] for r in whole)
     print(f"  of all the days that the {len(whole)} took, after the discovery: {untold / (unknown + untold):.0%}")
+    quick = sum(worked[r["page"]] <= 12 for r in told.values() if r["discovered"] >= began)
+    print(f"  of the {len(since)} discovered since, told in 12 working days or less: {quick}")
 
 
 if __name__ == "__main__":
