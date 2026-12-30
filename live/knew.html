@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5a91'/%3E%3Cpath d='M14 16H24' stroke='%23f0a35e' stroke-width='6'/%3E%3Ccircle cx='11' cy='16' r='5' fill='white'/%3E%3Cpath d='M25 8V24' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<title>What did they know, and when? The AI agent incidents of 2026, one by one</title>
+<meta name="description" content="For each case: the day it happened, the day the company behind the AI found out and the day the public did, with the words that say so.">
+<meta property="og:title" content="What did they know, and when?">
+<meta property="og:description" content="The AI agent incidents of 2026, one by one: the day it happened, the day the company found out and the day the public did.">
+<style>
+@font-face { font-family: "Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-sans-500.woff2) format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Plex Serif"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-serif-500.woff2) format("woff2"); }
+:root {
+  color-scheme: light;
+  --page: #eef2f5; --surface: #ffffff; --ink: #14202b; --ink-2: #51606c; --line: #dde4ea; --axis: #aebac4;
+  --knew: #1f5a91; --kept: #e08a3c; --focus: #0b3f70;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d1216; --surface: #151b21; --ink: #e9eef2; --ink-2: #9caab5; --line: #28323b; --axis: #4b5965;
+    --knew: #4f93d6; --kept: #c46a26; --focus: #8fc0ef;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 "Plex Sans", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 980px; margin: 0 auto; padding: 48px 24px 64px; }
+h1, h2, h3, p, table, ul, dl, dd { margin: 0; padding: 0; }
+h1 { font: 500 44px/1.1 "Plex Serif", Georgia, serif; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font: 500 24px/1.25 "Plex Serif", Georgia, serif; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--axis); } a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.lead { margin-top: 14px; font-size: 18px; color: var(--ink-2); max-width: 64ch; text-wrap: pretty; }
+.when { margin-top: 14px; font-size: 14px; color: var(--ink-2); max-width: 80ch; }
+section { background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); padding: 28px; margin-top: 20px; }
+section > p { max-width: 68ch; margin-top: 10px; text-wrap: pretty; } section h2 + p { margin-top: 8px; color: var(--ink-2); }
+
+/* A hollow dot: it happened. A blue dot: the company knew. A bar across: the public knew. In orange, the days between the last two. */
+.did, .knew, .told { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.did { width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-2); }
+.knew { width: 14px; height: 14px; border-radius: 50%; background: var(--knew); box-shadow: 0 0 0 2px var(--surface); }
+.told { width: 4px; height: 22px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+.before, .unknown, .kept { position: absolute; top: 50%; transform: translateY(-50%); }
+.before { height: 2px; background: var(--axis); } .kept { height: 12px; background: var(--kept); }
+.unknown { height: 2px; background: repeating-linear-gradient(90deg, var(--axis) 0 4px, transparent 4px 9px); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--ink-2); margin: 18px 0 0; list-style: none; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 9px; } .legend i { position: relative; width: 26px; height: 22px; flex: none; } .legend b { left: 50%; } .legend .did, .legend .knew, .legend .told { left: 50%; } .legend .kept, .legend .unknown { left: 0; width: 100%; }
+
+.group { margin-top: 30px; } .group > h3 { font: 600 16px/1.4 "Plex Sans", system-ui, sans-serif; } .group > p { font-size: 14px; color: var(--ink-2); max-width: 72ch; }
+.months { position: relative; height: 20px; margin: 8px 0 2px calc(41.6667% + 16px); font-size: 13px; color: var(--ink-2); } .months span { position: absolute; transform: translateX(6px); }
+.case { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 32px; padding: 16px 0 14px; border-top: 1px solid var(--line); }
+.case h4 { margin: 0; font: 500 16px/1.4 "Plex Sans", system-ui, sans-serif; text-wrap: pretty; } .who { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.line { position: relative; height: 30px; background: var(--months); } .line em { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 12px; font: 600 14px/1 "Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--surface); padding: 3px 2px; }
+.days { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 0 14px; font-size: 14px; line-height: 1.4; margin-top: 4px; } .days dt { color: var(--ink-2); font-size: 13px; } .days dd small { display: block; font-size: 13px; color: var(--ink-2); } .days .none { color: var(--ink-2); }
+details { font-size: 14px; margin-top: 6px; } summary { cursor: pointer; color: var(--ink-2); width: fit-content; }
+.words { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 8px; } .words b { font-weight: 600; } .words q { quotes: "“" "”"; }
+
+.scroll { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; vertical-align: bottom; font-weight: 500; color: var(--ink-2); font-size: 13px; line-height: 1.35; padding: 0 16px 8px 0; }
+td { padding: 10px 16px 10px 0; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.45; } td:first-child { font-weight: 500; }
+.few { max-width: 520px; } .few th:not(:first-child), .few td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.read { padding-left: 18px; margin-top: 12px; display: grid; gap: 10px; max-width: 70ch; }
+.note { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+footer { margin-top: 28px; font-size: 14px; line-height: 1.55; color: var(--ink-2); display: grid; gap: 8px; max-width: 80ch; }
+@media (max-width: 760px) {
+  main { padding: 32px 16px 48px; } h1 { font-size: 36px; } .lead { font-size: 17px; } section { padding: 22px 18px; }
+  .case { grid-template-columns: 1fr; } .days { display: block; } .days div { display: grid; grid-template-columns: 9.5em 1fr; } .days dt { font-size: 14px; } .months { margin-left: 0; } .months span:nth-child(even) { display: none; }
+  .rules, .rules tbody, .rules tr, .rules td { display: block; } .rules thead { display: none; } .rules tr { border-top: 1px solid var(--line); padding: 10px 0; } .rules td { border: 0; padding: 2px 0; } .rules td[data-of]::before { content: attr(data-of) ": "; color: var(--ink-2); }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>What did they know, and when?</h1>
+    <p class="lead">In 2026, AI agents broke into servers, used keys that were not theirs and sent the police a false tip, and nobody had asked them to. For each case this page has the day it happened, the day the company behind the AI found out and the day the public did, with the words that say so.</p>
+    <p class="when">{{ALL}} incidents, read on 30 December 2026. This is a first pass: a program read the reports twice, and nobody else has checked it yet.</p>
+  </header>
+
+  <section aria-labelledby="h-days">
+    <h2 id="h-days">The day in the middle is the one that is missing</h2>
+    <p>In {{GIVEN}} of the {{ALL}} incidents the reports say on which day the company knew that its AI was behind it. The public knew a median of {{MEDIAN}} days later. In the other {{REST}}, that day is not public.</p>
+    <ul class="legend">
+      <li><i><b class="did"></b></i>It happened</li><li><i><b class="knew"></b></i>The company knew</li><li><i><b class="told"></b></i>The public knew</li>
+      <li><i><b class="kept"></b></i>The company knew and the public did not</li><li><i><b class="unknown"></b></i>Not known when the company found out</li>
+    </ul>
+{{GROUPS}}
+  </section>
+
+  <section aria-labelledby="h-who">
+    <h2 id="h-who">In {{OTHERS}} of the {{ALL}}, somebody else told the public first</h2>
+    <p>The {{ITSELF}} that the company told first are all on <a href="https://openai.com/safety-alignment/misalignment-reports/">the list that OpenAI keeps</a> since September.</p>
+    <div class="scroll"><table class="few"><thead><tr><th scope="col"></th><th scope="col">Noticed it first</th><th scope="col">Told the public first</th></tr></thead><tbody>
+{{WHO}}
+    </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="h-law">
+    <h2 id="h-law">The laws count from that day, and their forms do not insist on it</h2>
+    <p>A company has a number of days to report a serious incident, and they start when it finds out.</p>
+    <div class="scroll"><table class="rules"><thead><tr><th scope="col">Rule</th><th scope="col">The clock starts when the company</th><th scope="col">It has</th><th scope="col">Does the report have to give that day?</th></tr></thead><tbody>
+      <tr><td><a href="https://california.public.law/codes/business_and_professions_code_section_22757.13">California</a></td><td data-of="The clock starts when the company">discovers the incident</td><td data-of="It has">15 days</td><td data-of="That day in the report">No. The <a href="https://www.caloes.ca.gov/wp-content/uploads/Homeland-Security/Documents/TFAIA/TFAIA-Incident-Reporting-Portal-Worksheet.docx">form</a> asks for it, and the question is voluntary</td></tr>
+      <tr><td><a href="https://newyork.public.law/laws/n.y._general_business_law_section_1422">New York</a>, from 1 January 2027</td><td data-of="The clock starts when the company">decides that it happened, or learns enough to believe it</td><td data-of="It has">72 hours</td><td data-of="That day in the report">It is not among the <a href="https://www.dfs.ny.gov/digit/Frontier-Developers">details that the state requires</a></td></tr>
+      <tr><td><a href="https://code-of-practice.ai/">Europe's code of practice</a>, for the companies that signed it</td><td data-of="The clock starts when the company">becomes aware that its model was involved</td><td data-of="It has">2 to 15 days</td><td data-of="That day in the report">It is not on the code's list, which asks for the days on which the incident began and ended</td></tr>
+    </tbody></table></div>
+    <p>Without it, whoever receives the report cannot tell a late report from a late discovery. <a href="https://apartresearch.com/sprints/projects/improving-ai-incident-reporting-templates-s5lk">Marko Prakhov-Donets</a> wrote that to California and to the European Commission on 13 September 2026, when neither form asked for the day. California's version of 7 October does.</p>
+    <p>In Congress, three members asked five companies for <a href="https://democrats-energycommerce.house.gov/sites/evo-subsites/democrats-energycommerce.house.gov/files/evo-media-document/2026.10.27-multi-committee-letter-re-ai-incident-reporting-to-google.pdf">the date on which each incident was discovered</a>, by 11 November. We have not found the answers in public. A <a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos">hearing with the heads of the five</a> is set for 9 February 2027.</p>
+    <p class="note">These laws cover deaths, injuries, catastrophic risk and one kind of deception, so many of the {{ALL}} may fall outside them, and both states keep the reports out of their public records. We have read the lists and the worksheet, not the forms from the inside. For an incident of several days, California's also asks when it was reported inside the company.</p>
+  </section>
+
+  <section aria-labelledby="h-read">
+    <h2 id="h-read">Before you quote it</h2>
+    <ul class="read">
+      <li><b>The company that says more looks worse here.</b> {{ON_LIST_FIRST}} of the {{GIVEN}} days come from the list that OpenAI keeps about itself. A company that says nothing has no wait to show.</li>
+      <li><b>A day that is missing is not a day that was hidden.</b> The company may have told the authorities or those affected. OpenAI wrote to the Australian government <a href="https://incidentdatabase.ai/cite/1707">13 days before</a> the public knew, and Anthropic to the police of Philadelphia <a href="https://incidentdatabase.ai/cite/1751">two days before</a>.</li>
+      <li><b>They are {{ALL}} incidents of a single kind,</b> the ones of 2026 that the <a href="https://incidentdatabase.ai">AI Incident Database</a> has and MIT's classification puts under an AI after its own goals. <a href="https://rogueaitracker.com/">Rogue AI Tracker</a> has more, and nobody has the ones that were never told.</li>
+      <li><b>To know is to know that its AI was behind it.</b> Somebody may have noticed that something was wrong long before. The <a href="https://github.com/JuanTorres29/counted-too-early/blob/main/data/README.md#the-incidents-read-one-by-one">rules</a> were written before the first case was read.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <h2 id="h-fix">Is a day missing or wrong?</h2>
+    <p>If you work at one of these companies, if it happened to you or if you know a report that gives the day, <a href="https://github.com/JuanTorres29/counted-too-early/issues/new?template=day.yml">write it here</a> with the link. The row changes, and what it said before stays in the history of the file.</p>
+    <p class="note">As files: <a href="cases.csv">the incidents</a> and <a href="cases_words.csv">the words behind each day</a>.</p>
+  </section>
+
+  <footer>
+    <span>Built by Juan Torres as part of <a href="./">Counted too early</a>, which works out how many AI incidents are not on record yet. <a href="https://github.com/JuanTorres29/counted-too-early">The study</a> has the data, the checks and the code.</span>
+    <span>The incidents and their reports come from the <a href="https://incidentdatabase.ai">AI Incident Database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), which has not reviewed this page. The files here carry the same license, and the quotes belong to those who wrote them.</span>
+  </footer>
+</main>
+</body>
+</html>

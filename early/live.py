@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import knew
 from .backtest import METHODS, RESULTS, WAIT, YEAR, how_it_went, miss, ratios, sorted_by_age, twelve_months
 from .curve import OLD, age_of_arrivals, arrival_curve, expected, month_start
 from .data import DATA, MOVED, Record, created, day, iso, read, write
@@ -235,6 +236,7 @@ def publish(p):
     write("track.csv", ("twelve_months_to", "as_read_four_weeks_later", "estimate_that_day", "a_year_later"),
           [["" if v is None else v for v in r] for r in p["track"]], SITE)
     shutil.copy(LIVE / "history.csv", SITE / "history.csv")
+    knew.publish(SITE)
 
 
 def main(path=None):

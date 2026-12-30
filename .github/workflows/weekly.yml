@@ -5,7 +5,7 @@ on:
     - cron: "17 14 * * 1,2"          # Mondays, four hours after the backup comes out, and Tuesdays in case it was late
   push:
     branches: [main]
-    paths: [early/**, live/page.html, live/fonts/**, data/**, results/forecast.csv, .github/workflows/weekly.yml]
+    paths: [early/**, live/*.html, live/fonts/**, data/**, results/forecast.csv, .github/workflows/weekly.yml]
   workflow_dispatch:
 
 concurrency:

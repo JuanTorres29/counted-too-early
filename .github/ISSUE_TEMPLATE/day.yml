@@ -1,0 +1,43 @@
+name: A day that is missing or wrong
+description: For the page "What did they know, and when?"
+title: "Incident "
+labels: [day]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public, and so is the answer. Please do not write anything here that is not public already.
+  - type: input
+    id: incident
+    attributes:
+      label: Number of the incident
+      description: The one it has in the AI Incident Database. If it is not on the page, write what happened.
+    validations:
+      required: true
+  - type: dropdown
+    id: which
+    attributes:
+      label: Which day?
+      options:
+        - The day it happened
+        - The day somebody noticed
+        - The day the company behind the AI knew
+        - The day the public knew
+        - Who told it first
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: day
+    attributes:
+      label: What should it say?
+      placeholder: 11 August 2026
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where does it say so?
+      description: The link and the words. If you speak for the company, say so, and a link to a page of yours is enough.
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+"""The page with the incidents one by one: every day has the words that give it, and nothing gets lost on the way."""
+import re
+
+from early.cases import told_after
+from early.data import read
+from early.knew import at, line, months, page, say
+
+CASES = read("cases.csv")
+WORDS = read("cases_words.csv")
+DAYS = ("noticed", "developer_knew", "public")
+TEXT = page(CASES, WORDS)
+
+
+def test_every_day_has_a_report_that_gives_it():
+    given = {(w["incident"], w["day"]) for w in WORDS}
+    for c in CASES:
+        for d in DAYS:
+            assert not c[d] or (c["incident"], d) in given, (c["incident"], d)
+    assert {w["incident"] for w in WORDS} == {c["incident"] for c in CASES}
+
+
+def test_the_quotes_are_short_and_say_where_they_are():
+    for w in WORDS:
+        assert w["day"] in DAYS and w["address"].startswith("https://"), w
+        assert len(w["words"].split()) <= 30, w
+        assert w["words"] or w["day"] == "public", w       # only the day of a report can speak for itself
+
+
+def test_the_page_has_them_all():
+    assert "{{" not in TEXT
+    assert re.findall(r'id="i(\d+)"', TEXT) and sorted(re.findall(r'id="i(\d+)"', TEXT)) == sorted(c["incident"] for c in CASES)
+    waits = [int(n) for n in re.findall(r">(\d+) days</em>", TEXT)]
+    assert waits == sorted((d for c in CASES if (d := told_after(c)) is not None), reverse=True)
+    assert "In seven of the 19 incidents" in TEXT and "a median of 54 days later" in TEXT
+
+
+def test_every_mark_is_on_the_line_and_in_order():
+    assert 0 < months()[0][0] < months()[-1][0] < 100
+    for c in CASES:
+        places = [float(p) for p in re.findall(r'<b class="\w+" style="left:([\d.]+)%', line(c))]
+        assert places and all(0 < p < 100 for p in places), c["incident"]
+        assert places == sorted(places), c["incident"]
+        assert all(float(w) >= 0 for w in re.findall(r"width:(-?[\d.]+)%", line(c))), c["incident"]
+
+
+def test_the_days_are_said_as_people_say_them():
+    assert say("2026-07-09") == "9 July" and say("2026-07") == "July"
+    assert at("2026-07") == at("2026-07-15")
+
+
+def test_nothing_from_the_files_becomes_code():
+    case = {**CASES[0], "what": "<script>alert(1)</script>"}
+    words = [{**w, "words": '"<img onerror=x>'} for w in WORDS if w["incident"] == case["incident"]]
+    others = [c for c in CASES if c["incident"] != case["incident"]]
+    text = page([case, *others], words + [w for w in WORDS if w["incident"] != case["incident"]])
+    assert "<script" not in text and "<img" not in text
