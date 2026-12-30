@@ -9,6 +9,7 @@
 | `courts.csv` | How many decisions of each day were on the list, in 30 dated copies from June 2025 to December 2026 | AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/. The older copies are from the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `rogue.csv` | One line per incident of an AI agent: the day it happened, the day it was first reported, who started it and its page | [Rogue AI Tracker](https://rogueaitracker.com), `incidents.csv` of 25 December 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `openai.csv` | One line per report of a developer about its own models: the day it happened, the day it was discovered, the day it was posted, and its page | [OpenAI's list of reports](https://openai.com/safety-alignment/misalignment-reports/), as it was on 30 December 2026 | Facts, given on the page |
+| `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, and who noticed and told it first | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, and `openai.csv` for the six that come from there | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -39,14 +40,44 @@ When only the month is known, the last day of it counts. The page is
 **The reports of a developer.** The list had 29 reports and three notices, and here are the reports. The page of
 each one is `https://openai.com/safety-alignment/misalignment-reports/` and the last column. If a report covers
 several incidents, the first one counts. `or before` means that the report only says the day by which it had been
-discovered. A day that the list does not give is left empty.
+discovered. The list leaves out the day of discovery of five reports, and it was taken from the page of each one.
+A day that neither of them gives is left empty.
 
-To build them again from the originals:
+## The incidents read one by one
+
+`cases.csv` has the 19 incidents of 2026 of kind 7.1, an AI pursuing its own goals in conflict with human goals
+or values. These are the rules with which they were read:
+
+| Column | What it holds |
+| --- | --- |
+| `happened` | The first day on which the AI did what it should not have done |
+| `noticed` | The first day on which any person noticed that something was wrong, even without knowing that an AI was behind it |
+| `noticed_by` | Who that was: the developer of the model, those who were running the agent (`operator`), those who suffered it (`affected`) or somebody else (`outsider`) |
+| `developer_knew` | The first day on which the developer knew that its AI was behind it |
+| `that_day` | `or before`, if the reports only show that the developer knew by that day: for example, because it answered about it |
+| `public` | The first day on which the public knew that an AI had done it |
+| `told_by` | Who told the public first, with the same words |
+| `reports` | The numbers that the database gives to the reports that say so |
+
+A day has the form `2026-07` if only the month is known, and it is empty if no report gives it. It is never worked
+out from the date of a news story, unless that story was the first time that the public knew. If an incident covers
+several events, the first one counts.
+
+The rules were written before the first case was read. The seven answers in which the two readings differed are in
+1633 (when it happened), 1710 (who noticed, and what the developer knew), 1779 (when it happened) and 1797 (when it
+was public, and who told it). The last one showed that a rule was not clear. In 1797 the attack was public from May,
+and only in September did the public know that an AI had done it, so `public` now asks for that day. One more answer
+was changed: in 1800 both readings gave the day of the story as the day somebody noticed, which the rules do not
+allow, so it is empty.
+
+## Building them again
+
+From the originals:
 
 ```
 pip install pymongo
 python -m early.data aiid   FOLDER 2026-12-21 BACKUPS   # an unpacked weekly backup, its date, and a folder with older ones
 python -m early.data courts FOLDER                      # copies of the list, named YYYYMMDDhhmmss.csv
 python -m early.data rogue  FILE                        # incidents.csv, from https://rogueaitracker.com/data/
-python -m early.data openai PAGE                        # the page of the list, as it is saved
+python -m early.data openai PAGE FOLDER                 # the page of the list, and a folder with the page of each report
 ```
