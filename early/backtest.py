@@ -16,11 +16,15 @@ from .news import RESULTS, with_the_news_delay
 WAIT, YEAR = 28, 365
 
 
+def period(year, month, wait=WAIT, ahead=YEAR):
+    """The twelve months that end with that one: (first day, day after the last, day of the reading, day of the check)."""
+    first, after = month_start(year, month - 11), month_start(year, month + 1)
+    return first, after, after - 1 + wait, after - 1 + wait + ahead
+
+
 def twelve_months(record, year, month, wait=WAIT, ahead=YEAR):
     """The period that ends with that month: read `wait` days later, guess, and look `ahead` days on."""
-    first, after = month_start(year, month - 11), month_start(year, month + 1)
-    today = after - 1 + wait
-    later = today + ahead
+    first, after, today, later = period(year, month, wait, ahead)
     if later > record.last:
         return None
     seen = record.count(first, after, today)
