@@ -153,9 +153,23 @@ only what was on record that day, and compared four guesses with what the record
 In 2022 the editors were filling in old years: half of what came in that year had happened more than
 two years before. The curve took that for the normal pace, and then it stopped.
 
-It can be seen coming, because what comes in gets older. Its median age was 778 days in 2022, 70 in 2023,
-33 in 2024, 16 in 2025 and 69 in 2026. That last number is a warning. The curve now expects the filling-in
-of 2026 to go on: if it stops, 584 is too high, and if it grows, too low.
+There was a way to see it on the day. The curve learns from what came in over the last twelve months. When
+half of that is more than a year old, the editors are filling in old years:
+
+| Half of the arrivals of that year were | Periods | The curve missed by | The plain count by |
+| --- | ---: | ---: | ---: |
+| more than a year old | 18 | 80% | 29% |
+| newer than that | 28 | 6%, never over 14% | 23% |
+
+The curve did worse than the plain count in 14 periods, and all of them are in the first row. We wrote this
+rule after seeing those years, and they are a single stretch, so it has one case behind it. Until 30 December
+2026 the weekly page used another sign: the arrivals of the last three months beside those of a year before.
+We had not tested it, and it fails. It would have warned in 6 of those 14 periods, and in the two worst it
+would have said that the method was working.
+
+On 21 December 2026, half of the arrivals of the year were more than 64 days old, against 18 a year before.
+That is far from a year, but the curve now expects the filling-in of 2026 to go on: if it stops, 584 is too
+high, and if it grows, too low.
 
 **The second row is how it had been done.** [Abraham and others (2026)](https://arxiv.org/abs/2604.19914),
 among them people from the tracker and from the database, correct the counts of deepfakes and of
@@ -226,8 +240,9 @@ The method is in [`early/curve.py`](early/curve.py), and it is checked against t
 - To estimate where the new year will end up, multiply it by how much the count of the year before has
   grown since you read it. Since 2024 that one line has missed by 9%, against 22% for the plain count. In
   2023 it would have been worse than doing nothing.
-- Look at the age of what comes in. If it jumps, trust neither. The correction with the delay of the news
-  falls short, but it is the safe one.
+- Look at how old the arrivals of the last twelve months are. If half of them are more than a year old, trust
+  neither of those two. The correction with the delay of the news falls short, but it is the safe one: in the
+  18 periods when that was so, it missed by 20%.
 - Compare the kinds at the same age too. They do not come in at the same speed.
 - Do not read a recent zero as a zero. If the incidents you care about take months to come out, the last
   months are not quiet: they are unknown.

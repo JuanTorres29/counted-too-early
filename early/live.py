@@ -20,8 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .backtest import METHODS, RESULTS, WAIT, YEAR, miss, ratios, twelve_months
-from .curve import arrival_curve, expected, month_start
+from .backtest import METHODS, RESULTS, WAIT, YEAR, how_it_went, miss, ratios, sorted_by_age, twelve_months
+from .curve import OLD, age_of_arrivals, arrival_curve, expected, month_start
 from .data import DATA, MOVED, Record, created, day, iso, read, write
 from .kinds import by_chance
 from .now import middle, past_answers, years_on
@@ -183,11 +183,6 @@ def compared(rows, kinds, first, after, today):
                    "in_a_chart": here / old - 1 if old else None, "same_age": fair}
 
 
-def age_of_what_comes_in(record, today, days=90):
-    came = (record.entered > today - days) & (record.entered <= today)
-    return int(np.median(np.maximum(record.entered - record.happened, 0)[came]))
-
-
 def promised(record, today):
     """The forecasts of the study, and what became of them."""
     for r in read("forecast.csv", RESULTS):
@@ -202,8 +197,8 @@ def picture(rows, kinds, today):
     first, after = last_months(today)
     guess, low, high = in_a_year(record, first, after, today)
     before = years_on(first, -1), years_on(after, -1)
-    tested = [r for y in range(SINCE, year_and_month(today)[0] + 1) for m in range(1, 13)
-              if (r := twelve_months(record, y, m))]
+    every = [r for y in range(2022, year_and_month(today)[0] + 1) for m in range(1, 13) if (r := twelve_months(record, y, m))]
+    tested = [r for r in every if int(r["period_end"][:4]) >= SINCE]
     return {
         "read_on": iso(today), "first": iso(first), "last": iso(after - 1), "incidents": len(rows),
         "on_record": int(record.count(first, after, today)), "expected": round(guess), "low": round(low), "high": round(high),
@@ -212,7 +207,8 @@ def picture(rows, kinds, today):
         "months": [(m, n, round(s, 3)) for m, n, s in month_by_month(record, today)],
         "track": list(track(record, today)),
         "miss": {m: round(miss(ratios(tested, m)), 3) for m in METHODS}, "tested": len(tested),
-        "age": [age_of_what_comes_in(record, today), age_of_what_comes_in(record, years_on(today, -1))],
+        "age": [age_of_arrivals(record, today), age_of_arrivals(record, years_on(today, -1))], "old": OLD,
+        "by_age": [{k: round(v, 3) if isinstance(v, float) else v for k, v in how_it_went(part).items()} for part in sorted_by_age(every)],
         "groups": list(compared(rows, kinds, first, after, today)),
         "forecasts": list(promised(record, today)),
     }

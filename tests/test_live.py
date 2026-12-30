@@ -1,11 +1,13 @@
 """The weekly page: the same numbers as the study, no surprises at New Year, and no page at all if the backup looks wrong."""
 import csv
 import io
+import json
 import tarfile
 
 import pytest
 
 from early import live
+from early.curve import OLD, age_of_arrivals
 from early.data import created, day, iso, read
 
 READ_ON = day("2026-12-21")
@@ -39,6 +41,17 @@ def test_says_the_same_as_the_study():
         p["on_record"], p["before_at_this_age"], p["before_now"])
 
 
+def test_says_when_not_to_trust_the_estimate():
+    p = live.picture(ROWS, KINDS, READ_ON)
+    bad, good = p["by_age"]
+    assert p["age"] == [64, 18] and p["age"][0] <= p["old"]
+    assert (bad["periods"], bad["worse_than_nothing"]) == (18, 14) and bad["curve"] > 2 * bad["as_read"]
+    assert (good["periods"], good["worse_than_nothing"]) == (28, 0) and good["worst"] < 0.15
+    # Seven hundred incidents of three years ago come in during the last ten months.
+    old = [{**r, "happened": iso(READ_ON - 1100 - i % 60), "entered": iso(READ_ON - i % 300)} for i, r in enumerate(ROWS[:700])]
+    assert age_of_arrivals(live.record_of(ROWS + old, READ_ON), READ_ON) > OLD
+
+
 def test_a_month_waits_two_weeks():
     assert [iso(d) for d in live.last_months(day("2027-01-11"))] == ["2025-12-01", "2026-12-01"]
     assert [iso(d) for d in live.last_months(day("2027-01-18"))] == ["2026-01-01", "2027-01-01"]
@@ -48,6 +61,7 @@ def test_a_month_waits_two_weeks():
 def test_goes_on_after_new_year(weeks):
     rows, today = later(weeks)
     p = live.picture(rows, KINDS, today)
+    assert json.loads(json.dumps(p))["read_on"] == iso(today)
     assert p["low"] <= p["expected"] <= p["high"] and p["on_record"] <= p["expected"]
     assert len(p["months"]) == live.MONTHS and p["months"][-1][0] == iso(today)[:7]
     assert all(0 < share <= 1 for _, _, share in p["months"])
