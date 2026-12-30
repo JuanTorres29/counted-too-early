@@ -25,8 +25,9 @@ IN_THE_DATABASE = {
 
 
 def between(first, then):
-    """Days from one date to the other, or None if one of them is missing."""
-    return day(then) - day(first) if first and then else None
+    """Days from one date to the other, or None if one of them is missing or has only its month."""
+    first, then = day(first), day(then)
+    return None if first is None or then is None else then - first
 
 
 def working_days(first, then):

@@ -1,7 +1,7 @@
 """The page with the incidents one by one: every day has the words that give it, and nothing gets lost on the way."""
 import re
 
-from early.cases import told_after
+from early.cases import found_out_after, told_after
 from early.data import read
 from early.knew import at, line, months, page, say
 
@@ -31,7 +31,10 @@ def test_the_page_has_them_all():
     assert re.findall(r'id="i(\d+)"', TEXT) and sorted(re.findall(r'id="i(\d+)"', TEXT)) == sorted(c["incident"] for c in CASES)
     waits = [int(n) for n in re.findall(r">(\d+) days</em>", TEXT)]
     assert waits == sorted((d for c in CASES if (d := told_after(c)) is not None), reverse=True)
-    assert "In seven of the 19 incidents" in TEXT and "a median of 54 days later" in TEXT
+    assert "In seven of the 19 incidents" in TEXT
+    assert "a median of 54 days to find out" in TEXT and "a median of 54 days more" in TEXT
+    took = [int(n) for n in re.findall(r"<small>(\d+) days later</small>", TEXT)]
+    assert sorted(took) == sorted(d for c in CASES if (d := found_out_after(c))) and TEXT.count("<small>the same day</small>") == 2
 
 
 def test_every_mark_is_on_the_line_and_in_order():
