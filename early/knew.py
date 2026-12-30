@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from .cases import WHO, found_out_after, told_after
 from .data import DATA, day, read
+from .news import RESULTS
 from .noticed import IN_THE_DATABASE, between
 
 LIVE, SITE = DATA.parent / "live", DATA.parent / "site"
@@ -24,7 +25,7 @@ TOLD = {
     "operator": "told by those who ran the agent",
     "outsider": "told by somebody else",
 }
-ABOUT = {"noticed": "Somebody noticed.", "developer_knew": "The company.", "public": "The public."}
+ABOUT = {"happened": "It happened.", "noticed": "Somebody noticed.", "developer_knew": "The company.", "public": "The public."}
 SMALL = "zero one two three four five six seven eight nine".split()
 SOON = 14   # two weeks
 GROUPS = (
@@ -96,11 +97,11 @@ def quote(w):
 
 
 def row(c, words):
-    same = {(w["address"], w["words"]) for w in words if w["day"] == "developer_knew"}
-    words = [w for w in words if w["day"] != "noticed" or (w["address"], w["words"]) not in same]
+    said = {(w["address"], w["words"]) for w in words if w["day"] != "noticed"}
+    words = [w for w in words if w["day"] != "noticed" or (w["address"], w["words"]) not in said]
     knew = c["developer_knew"] and (f"by {say(c['developer_knew'])}" if c["that_day"] else say(c["developer_knew"]))
     first = f", {counted(-wait)} before the company knew" if (wait := told_after(c)) is not None and wait < 0 else ""
-    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, later(found_out_after(c))), ("The public knew", say(c["public"]), TOLD[c["told_by"]] + first))
+    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, c["earlier"] or later(found_out_after(c))), ("The public knew", say(c["public"]), TOLD[c["told_by"]] + first))
     told = "".join(f"<div><dt>{name}</dt>" + (f"<dd>{when}" + (f" <small>{note}</small>" if note else "") + "</dd>" if when else '<dd class="none">not said</dd>') + "</div>"
                    for name, when, note in days)
     return f"""      <article class="case" id="i{c['incident']}">
@@ -130,10 +131,14 @@ def fill(cases, words):
     names = {**WHO, "developer": "The company behind the AI", "unclear": "It is not clear"}
     late = [d for d in map(found_out_after, given) if d > SOON]
     waited = [d for d in map(told_after, given) if d >= 0]
+    listed = {r["what"]: r for r in read("noticed_summary.csv", RESULTS)}
+    found, told_late, since = (listed[k] for k in ("to discover it, with the three days", "to tell it, with the three days", "to tell it, discovered since"))
     return {
         "ALL": len(cases), "GIVEN": spell(len(given)), "REST": spell(len(cases) - len(given)),
         "SOON": spell(len(given) - len(late)).capitalize(), "LATE": spell(len(late)), "LATE_FROM": min(late), "LATE_TO": max(late), "WAITED": spell(len(waited)), "WAIT_TO": max(waited),
         "ON_LIST_FIRST": spell(sum(c["incident"] in IN_THE_DATABASE.values() for c in given)).capitalize(), "ITSELF": spell(told["developer"]), "OTHERS": len(cases) - told["developer"],
+        "LISTED": len(read("openai.csv")), "WHOLE": found["reports"], "LIST_FOUND": f"{float(found['median_days']):g}", "LIST_MONTHS": spell(round(float(told_late["median_days"]) / 30.4)),
+        "LIST_NEW": spell(int(since["reports"])), "LIST_NEW_DAYS": f"{float(since['median_days']):g}",
         "GROUPS": "\n".join(group(*g, by_incident) for g in split),
         "WHO": "\n".join(f"      <tr><td>{names[who][0].upper() + names[who][1:]}</td><td>{noticed[who]}</td><td>{told[who]}</td></tr>" for who in WHO),
     }

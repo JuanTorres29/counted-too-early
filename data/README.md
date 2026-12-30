@@ -12,6 +12,7 @@
 | `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, who noticed and told it first, whose AI it was and what it did in one line | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, `openai.csv` for the six that come from there, and three sources outside the database | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `cases_words.csv` | The words behind those days: for each incident and each day, the report that gives it, its address and a quote of up to 30 words. A quote is missing where the day is the one of the report itself | The same reports. `report` is empty where the source is not in the database | The quotes belong to those who wrote them |
 | `manifold.csv` | For 17 of those incidents, the day on which whoever was running the agent found out, and a note where that day cannot be compared with ours | [Agent Incident Ledger](https://www.manifold.security/incidents) by Manifold, as it was on 30 December 2026. The page of each one is `https://www.manifold.security/incidents/` and the second column | Free to use with credit and a link, says [its method](https://www.manifold.security/incidents/methodology) |
+| `tracker.csv` | Which incident of Rogue AI Tracker is each of the 19. The page is empty if it does not have it with a date for the event | `rogue.csv` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -57,6 +58,7 @@ or values. These are the rules with which they were read:
 | `noticed_by` | Who that was: the developer of the model, those who were running the agent (`operator`), those who suffered it (`affected`) or somebody else (`outsider`) |
 | `developer_knew` | The first day on which the developer knew that its AI was behind it |
 | `that_day` | `or before`, if the reports only show that the developer knew by that day: for example, because it answered about it |
+| `earlier` | In that case, what suggests that it knew sooner, in our words |
 | `public` | The first day on which the public knew that an AI had done it |
 | `told_by` | Who told the public first, with the same words |
 | `developer`, `what` | Whose AI it was, and what it did, in our words. `not confirmed` means that the company had not said so in the reports |
@@ -65,7 +67,8 @@ A day has the form `2026-07` if only the month is known, and it is empty if no r
 out from the date of a news story, unless that story was the first time that the public knew. If an incident covers
 several events, the first one counts.
 
-The words that give each day are in `cases_words.csv`. The rules were written before the first case was read. The seven answers in which the two readings differed are in
+The words that give each day are in `cases_words.csv`. The rules were written before the first case was read, and one
+of them changed later, as this paragraph says. The seven answers in which the two readings differed are in
 1633 (when it happened), 1710 (who noticed, and what the developer knew), 1779 (when it happened) and 1797 (when it
 was public, and who told it). The last one showed that a rule was not clear. In 1797 the attack was public from May,
 and only in September did the public know that an AI had done it, so `public` now asks for that day. One more answer
@@ -87,7 +90,10 @@ incident, and compared all of them with Manifold's ledger. Four rows changed:
 | 1604 | The company knew by 21 July | It knew on 20 July, four days after the public. The day is in [a later account by OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) |
 | 1633 | The companies knew by 4 August | They knew on 3 August, when the institute told them, says its [technical report](https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf) |
 | 1642 | It was public on 30 April | It was public on 10 April, in [a post that was deleted later](https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/) |
-| 1668 | The company knew by 4 September | The same, and now with the words of Reuters that both readings had missed: it had known for weeks |
+| 1668 | The company knew by 4 September | The same, and now with two signs that it had known for longer. Reuters says "weeks", which both readings had missed, and [the researchers](https://collusion.wiki/) saw visits to the wiki from OpenAI's addresses since 21 June |
+
+The page also promised the words behind every day, and it did not have any for the day on which each incident
+happened. They were added the same day. Three incidents have no such day, because nobody gives it.
 
 The ledger has 17 of the 19 as incidents of their own, and its day is the one on which whoever was running the agent
 found out. In eight of them that was the company that made the model, and both records give its day. It is the same

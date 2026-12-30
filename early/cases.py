@@ -51,6 +51,15 @@ def next_to_the_ledger(cases):
             if r["found_out"] and not r["note"] and ours[r["incident"]]}
 
 
+def on_record(year="2026"):
+    """How many incidents of a year the two records have, counting once those that are in both.
+
+    From the tracker, the ones that an agent started. data/tracker.csv says which of them are ours.
+    """
+    there = {r["page"] for r in read("rogue.csv") if r["started_by"] == "the agent" and r["happened"][:4] == year}
+    return len(there) + sum(r["page"] not in there for r in read("tracker.csv"))
+
+
 def main():
     cases = read("cases.csv")
     knew = Counter(map(when_it_knew, cases))
@@ -59,7 +68,7 @@ def main():
     write("cases_who.csv", ("who", "noticed_first", "told_first"),
           [(name, noticed[who], told[who]) for who, name in WHO.items()], RESULTS)
     until = lambda wait: sorted(d for d in map(wait, cases) if d is not None)
-    print(f"{len(cases)} incidents. About the day on which the developer knew:")
+    print(f"{len(cases)} incidents, of the {on_record()} of 2026 that the two records have. About the day on which the developer knew:")
     for what, n in knew.most_common():
         print(f"  {what:44s} {n:2d}")
     print("Who was the first to notice, and the first to tell:")
