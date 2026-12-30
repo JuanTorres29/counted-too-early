@@ -196,7 +196,8 @@ const most = Math.max(D.high, D.expected) * 1.04, part = (v) => `${(v / most * 1
 $("bar").append(el("i", { class: "solid", style: `width:${part(D.on_record)}` }), el("i", { class: "hatch", style: `width:${part(D.expected - D.on_record)}` }));
 $("range").style.setProperty("--from", part(D.low));
 $("range").style.setProperty("--to", part(D.high));
-$("range-note").textContent = `Between ${D.low} and ${D.high}. The range takes in most of the past answers to this same question, and what the count would be if it grew as in each of the last four years.`;
+const [older, usual] = D.age, filling = older > D.old;
+$("range-note").textContent = (filling ? "Do not use this estimate today: the editors are filling in old years, and that is when it fails. " : "") + `Between ${D.low} and ${D.high}. The range takes in most of the past answers to this same question, and what the count would be if it grew as in each of the last four years.`;
 const raw = D.on_record / D.before_now - 1, fair = D.on_record / D.before_at_this_age - 1;
 $("chart-growth").textContent = growth(raw);
 $("chart-why").textContent = `${D.on_record} against the ${D.before_now} that the twelve months before have now. But those have had a year more to fill up.`;
@@ -268,9 +269,11 @@ function track() {
   host.replaceChildren(s);
 }
 $("right").textContent = `Since 2024 it has missed by ${Math.round(D.miss.curve * 100)}% on average, over ${D.tested} periods, and the plain count by ${Math.round(D.miss.as_read * 100)}%. Before the middle of 2023 it would have made things worse, because the editors were filling in old years.`;
-const [older, usual] = D.age;
-$("age").textContent = `What warns of that is the age of what comes in. In the last three months half of it was more than ${older} days old, and a year ago more than ${usual}. ` +
-  (older > usual * 1.5 ? "So take today's estimate with care: if the editors are only catching up with old months, it is too high." : older * 1.5 < usual ? "It is coming in sooner than a year ago, so today's estimate may be too high." : "The two are close, and that is when the method works.");
+const [bad, good] = D.by_age, percent = (v) => `${Math.round(v * 100)}%`;
+$("age").textContent = `When to doubt it: the estimate learns from what came in over the last twelve months, and half of that was more than ${older} days old. ${filling ? "That is over a year, so do not use it today." : "The trouble starts at a year."} ` +
+  `In the ${bad.periods} periods since 2022 when half was more than a year old, the estimate missed by ${percent(bad.curve)}, and the plain count by ${percent(bad.as_read)}. In the other ${good.periods} it missed by ${percent(good.curve)}, and never by more than ${percent(good.worst)}. ` +
+  `The first ones ended between ${say(bad.first, monthYear)} and ${say(bad.last, monthYear)}, and this rule was written after seeing them.` +
+  (!filling && older > usual * 1.5 ? ` A year ago it was ${usual} days: if the editors are only catching up with some old months, today's estimate is too high.` : "");
 
 // Kinds
 const words = { "2.1": "Privacy", "3.1": "False or misleading information", "4.1": "Disinformation and surveillance", "4.2": "Cyberattacks, weapons and mass harm", "4.3": "Fraud and scams", "5.1": "Overreliance and unsafe use", "7.1": "An AI after its own goals", "7.3": "Lack of capability or robustness" };

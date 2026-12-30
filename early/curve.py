@@ -12,6 +12,7 @@ import numpy as np
 
 LONGEST = 2190  # six years: what arrives later than that is left out of every forecast
 WINDOW = 365    # learn from the arrivals of the last year only, because the pace of the editors changes
+OLD = 365       # with half of those arrivals older than this, the editors are filling in old years
 
 
 def arrival_curve(record, today, window=WINDOW, longest=LONGEST):
@@ -29,6 +30,14 @@ def arrival_curve(record, today, window=WINDOW, longest=LONGEST):
         part[d] = min(arrived / present, 0.99)
     later = np.cumsum(np.log1p(-part)[::-1])[::-1]
     return np.exp(np.append(later[1:], 0.0))
+
+
+def age_of_arrivals(record, today, window=WINDOW):
+    """How old, in days, was half of what came in over the year that the curve learns from.
+
+    Over OLD, the pace the curve has learned is the one of filling in old years, and it will stop."""
+    came = (record.entered > today - window) & (record.entered <= today)
+    return int(np.median(np.maximum(record.entered - record.happened, 0)[came]))
 
 
 def month_start(year, month):
