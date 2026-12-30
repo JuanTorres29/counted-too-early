@@ -5,6 +5,7 @@ from early.data import read
 from early.noticed import IN_THE_DATABASE
 
 CASES = {c["incident"]: c for c in read("cases.csv")}
+TOLD_BEFORE = {"1802": "2026-07-20"}  # in a post about models that work for days, without the public repository
 
 
 def in_order(first, then):
@@ -39,8 +40,13 @@ def test_the_six_from_openai_have_the_days_of_its_own_list():
     reports = {r["page"]: r for r in read("openai.csv")}
     for page, number in IN_THE_DATABASE.items():
         c, r = CASES[number], reports[page]
-        assert (c["happened"], c["developer_knew"], c["that_day"], c["public"]) == (
-            r["happened"], r["discovered"], r["that_day"], r["posted"]), number
+        assert (c["happened"], c["developer_knew"], c["that_day"]) == (r["happened"], r["discovered"], r["that_day"]), number
+        assert c["public"] == TOLD_BEFORE.get(number, r["posted"]) <= r["posted"], number
+
+
+def test_the_one_that_openai_told_before_its_list_has_the_day_of_the_second_record():
+    tracker = {r["page"]: r["reported"] for r in read("rogue.csv")}
+    assert TOLD_BEFORE == {"1802": tracker["openai-s-model-obfuscated-an-authentication-token-to"]}
 
 
 def test_only_a_day_that_somebody_gives_makes_a_wait():

@@ -70,6 +70,10 @@ and only in September did the public know that an AI had done it, so `public` no
 was changed: in 1800 both readings gave the day of the story as the day somebody noticed, which the rules do not
 allow, so it is empty.
 
+The six from OpenAI have the days of `openai.csv`, with one exception. The company had told part of 1802 before it
+opened the list, in [a post of 20 July 2026](https://openai.com/index/safety-alignment-long-horizon-models/) that
+Rogue AI Tracker found, so that is the day on which it was public.
+
 ## Building them again
 
 From the originals:

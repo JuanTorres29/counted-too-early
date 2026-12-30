@@ -161,8 +161,11 @@ Five cautions here too:
   [six working days for a case that is ready and 12 for a minor investigation](https://thenextweb.com/news/openai-misalignment-reports-six-incidents-disclosure-framework).
   The reports do not say when each case was raised, so nobody can check it from outside. Counted from the
   discovery, three of the seven took 12 working days or less.
-- The list does not say what those days went into, or whether part of it had been told somewhere else. For the
-  six in the database, its editors found no earlier news.
+- The list does not say what those days went into, or whether part of it had been told somewhere else. In one of
+  the six above it had: [a post of 20 July](https://openai.com/index/safety-alignment-long-horizon-models/)
+  tells how a model split a key to get past a scanner
+  ([1802](https://incidentdatabase.ai/cite/1802)), but not that the key ended up in a public repository. For
+  the other five, neither of the two records has any earlier news.
 - The list leaves out the day of discovery of five reports, and the page of each one has it. We missed that at
   first. Three of them had taken 17, 91 and 215 days to be discovered, so for a few hours of 30 December 2026
   this table said 2 days and 93.
@@ -183,7 +186,7 @@ reports say about the day on which the developer of the model knew that its AI w
 | only show that it knew by some day | 7 |
 | do not say when, or whether it knew | 5 |
 
-In the seven that give it, between 11 and 189 days went by until it was public, with a median of 63. Five of
+In the seven that give it, between 11 and 189 days went by until it was public, with a median of 54. Five of
 the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
 
 | | Noticed it first | Told the public first |
