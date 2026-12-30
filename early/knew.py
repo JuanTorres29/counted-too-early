@@ -12,7 +12,7 @@ from html import escape
 from statistics import median
 from urllib.parse import urlsplit
 
-from .cases import WHO, told_after
+from .cases import WHO, found_out_after, told_after
 from .data import DATA, day, read
 from .noticed import IN_THE_DATABASE, between
 
@@ -53,6 +53,11 @@ def spell(n):
     return SMALL[n] if n < len(SMALL) else str(n)
 
 
+def later(days):
+    """How long the company took to find out, next to the day on which it did."""
+    return "" if days is None else "the same day" if days == 0 else "a day later" if days == 1 else f"{days} days later"
+
+
 def months():
     """The first day of each month on the line: (its place, its name)."""
     return [(at(f"2026-{m:02d}-01"), f"{dt.date(2026, m, 1):%b}") for m in range(4, 13)]
@@ -91,7 +96,7 @@ def row(c, words):
     same = {(w["address"], w["words"]) for w in words if w["day"] == "developer_knew"}
     words = [w for w in words if w["day"] != "noticed" or (w["address"], w["words"]) not in same]
     knew = c["developer_knew"] and (f"by {say(c['developer_knew'])}" if c["that_day"] else say(c["developer_knew"]))
-    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, ""), ("The public knew", say(c["public"]), TOLD[c["told_by"]]))
+    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, later(found_out_after(c))), ("The public knew", say(c["public"]), TOLD[c["told_by"]]))
     told = "".join(f"<div><dt>{name}</dt>" + (f"<dd>{when}" + (f" <small>{note}</small>" if note else "") + "</dd>" if when else '<dd class="none">not said</dd>') + "</div>"
                    for name, when, note in days)
     return f"""      <article class="case" id="i{c['incident']}">
@@ -120,7 +125,7 @@ def fill(cases, words):
     noticed, told = (Counter(c[k] for c in cases) for k in ("noticed_by", "told_by"))
     names = {**WHO, "developer": "The company behind the AI", "unclear": "It is not clear"}
     return {
-        "ALL": len(cases), "GIVEN": spell(len(given)), "REST": len(cases) - len(given), "MEDIAN": f"{median(map(told_after, given)):g}",
+        "ALL": len(cases), "GIVEN": spell(len(given)), "REST": len(cases) - len(given), "FOUND_OUT": f"{median(map(found_out_after, given)):g}", "TOLD": f"{median(map(told_after, given)):g}",
         "ON_LIST_FIRST": spell(sum(c["incident"] in IN_THE_DATABASE.values() for c in given)).capitalize(), "ITSELF": spell(told["developer"]), "OTHERS": len(cases) - told["developer"],
         "GROUPS": "\n".join(group(*g, by_incident) for g in split),
         "WHO": "\n".join(f"      <tr><td>{names[who][0].upper() + names[who][1:]}</td><td>{noticed[who]}</td><td>{told[who]}</td></tr>" for who in WHO),

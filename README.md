@@ -186,8 +186,15 @@ reports say about the day on which the developer of the model knew that its AI w
 | only show that it knew by some day | 7 |
 | do not say when, or whether it knew | 5 |
 
-In the seven that give it, between 11 and 189 days went by until it was public, with a median of 54. Five of
-the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
+In the seven that give it, the developer took between 0 and 91 days to find out, counted from the first day of
+the incident, with a median of 54. Then between 11 and 189 days went by until it was public, also with a median
+of 54. Five of the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
+
+Computer security has kept a number like the first since 2011. Every year Mandiant publishes how long the intruders
+were inside before anybody noticed, in the break-ins that it investigates: a median of
+[416 days in 2011](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2021-a-view-from-the-front-lines)
+and [14 in 2025](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026). We do not know of anybody
+who keeps it for AI agents, and seven incidents are too few to say whether it is getting better.
 
 **[The 19, one by one](https://juantorres29.github.io/counted-too-early/knew.html)**, with the words that give
 each day.
