@@ -93,7 +93,8 @@ incident, and compared all of them with Manifold's ledger. Four rows changed:
 | 1668 | The company knew by 4 September | The same, and now with two signs that it had known for longer. Reuters says "weeks", which both readings had missed, and [the researchers](https://collusion.wiki/) saw visits to the wiki from OpenAI's addresses since 21 June |
 
 The page also promised the words behind every day, and it did not have any for the day on which each incident
-happened. They were added the same day. Three incidents have no such day, because nobody gives it.
+happened. They were added the same day. Four incidents have no such day (1642, 1649, 1710 and 1774), because nobody
+gives it.
 
 The ledger has 17 of the 19 as incidents of their own, and its day is the one on which whoever was running the agent
 found out. In eight of them that was the company that made the model, and both records give its day. It is the same
