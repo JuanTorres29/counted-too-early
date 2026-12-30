@@ -59,7 +59,7 @@ def test_what_suggests_an_earlier_day_has_its_words_and_does_not_count_as_one():
 
 
 def test_the_list_of_openai_is_told_with_its_numbers():
-    assert "has them in 24 of 29." in TEXT and "in a median of 4 days, and took about three months more" in TEXT
+    assert "has them in 21 of 29." in TEXT and "in a median of 2 days, and took about three months more" in TEXT
     assert "For the seven that it has found since the list began, in September, it has been 20 days so far." in TEXT
 
 

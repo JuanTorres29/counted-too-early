@@ -83,14 +83,17 @@ Rogue AI Tracker found, so that is the day on which it was public.
 
 At first we only read the reports that the database keeps, and the page said that the day was missing wherever they
 do not give it. On 30 December 2026, the day it came out, we looked for those days outside, with a search for each
-incident, and compared all of them with Manifold's ledger. Four rows changed:
+incident, and compared all of them with Manifold's ledger. Later that day we checked the rows again, against their sources.
+Five rows changed:
 
 | Incident | It said | It says |
 | --- | --- | --- |
 | 1604 | The company knew by 21 July | It knew on 20 July, four days after the public. The day is in [a later account by OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) |
 | 1633 | The companies knew by 4 August | They knew on 3 August, when the institute told them, says its [technical report](https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf) |
 | 1642 | It was public on 30 April | It was public on 10 April, in [a post that was deleted later](https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/) |
-| 1668 | The company knew by 4 September | The same, and now with two signs that it had known for longer. Reuters says "weeks", which both readings had missed, and [the researchers](https://collusion.wiki/) saw visits to the wiki from OpenAI's addresses since 21 June |
+| 1668 | It happened on 11 May | It happened on 24 May, when the agents first wrote in that wiki. On 11 May they had tried [another one](https://collusion.wiki/) |
+| 1668 | The company knew by 4 September | The same, and now with three signs that it had known for longer. Reuters says "weeks", which both readings had quoted and the table left out. OpenAI [writes](https://openai.com/hugging-face-incident-and-misalignment/) of the day when it "initially discovered this wiki activity", and does not say which. And the researchers saw visits to the wiki from its addresses since 21 June |
+| 1797 | Researchers traced the packages to agents of OpenAI | The same, and what OpenAI answers: its agents used the site for harmless tasks, and it could not verify the rest |
 
 The page also promised the words behind every day, and it did not have any for the day on which each incident
 happened. They were added the same day. Four incidents have no such day (1642, 1649, 1710 and 1774), because nobody

@@ -4,6 +4,7 @@ import pytest
 from early import data
 from early.agents import PUBLISHED_BY_ITS_MAKER
 from early.data import day, read
+from early.news import RESULTS
 from early.noticed import IN_THE_DATABASE, between, waits, working_days
 
 REPORTS = {r["page"]: r for r in read("openai.csv")}
@@ -24,6 +25,14 @@ def test_the_database_has_the_same_days_for_the_six_it_took_from_there():
         assert incidents[number]["happened"] == REPORTS[page]["happened"], page
         assert incidents[number]["first_news"] == REPORTS[page]["posted"], page
     assert sum(to_enter is not None for *_, to_enter in waits()) == len(IN_THE_DATABASE)
+
+
+def test_the_day_by_which_it_was_discovered_is_not_counted_as_the_day():
+    limits = [r for r in REPORTS.values() if r["that_day"]]
+    summary = {r["what"]: int(r["reports"]) for r in read("noticed_summary.csv", RESULTS)}
+    whole = [r for r in REPORTS.values() if r["happened"] and r["discovered"] and r["posted"]]
+    assert len(limits) == 3 and all(r in whole for r in limits)
+    assert summary["to discover it, with the three days"] == summary["to tell it, with the three days"] == len(whole) - len(limits)
 
 
 def test_a_missing_day_gives_no_wait():
