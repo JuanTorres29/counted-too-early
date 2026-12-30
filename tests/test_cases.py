@@ -22,7 +22,7 @@ def test_it_has_every_incident_of_the_year_in_which_an_ai_went_after_its_own_goa
 def test_the_days_are_in_order_and_the_words_are_known():
     for number, c in CASES.items():
         assert c["noticed_by"] in WHO and c["told_by"] in WHO and c["told_by"] != "unclear", number
-        assert c["public"] and c["reports"], number
+        assert c["public"] and c["developer"] and c["what"], number
         assert c["that_day"] in ("", "or before") and (c["developer_knew"] or not c["that_day"]), number
         for k in ("happened", "noticed", "developer_knew"):
             assert len(c[k]) in (0, 7, 10), number

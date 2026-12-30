@@ -189,6 +189,9 @@ reports say about the day on which the developer of the model knew that its AI w
 In the seven that give it, between 11 and 189 days went by until it was public, with a median of 54. Five of
 the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
 
+**[The 19, one by one](https://juantorres29.github.io/counted-too-early/knew.html)**, with the words that give
+each day.
+
 | | Noticed it first | Told the public first |
 | --- | ---: | ---: |
 | The developer of the model | 9 | 6 |
@@ -212,6 +215,19 @@ What this table is not:
   [13 days before](https://incidentdatabase.ai/cite/1707) the public knew, and Anthropic to the police of
   Philadelphia [two days before](https://incidentdatabase.ai/cite/1751). We have not looked for that day in
   the other cases yet.
+
+### Why that day matters
+
+The rules count from it. California gives a company
+[15 days](https://california.public.law/codes/business_and_professions_code_section_22757.13) to report a
+serious incident, and New York [72 hours](https://newyork.public.law/laws/n.y._general_business_law_section_1422)
+from 1 January 2027. Both clocks start when the company finds out. The
+[worksheet for California's form](https://www.caloes.ca.gov/wp-content/uploads/Homeland-Security/Documents/TFAIA/TFAIA-Incident-Reporting-Portal-Worksheet.docx)
+asks for that day, and the question is voluntary. New York's
+[list of what a report must have](https://www.dfs.ny.gov/digit/Frontier-Developers) does not include it. Without
+it, whoever receives the report cannot tell a late report from a late discovery.
+[The page](https://juantorres29.github.io/counted-too-early/knew.html#h-law) has the detail, and who asked for
+that day before us.
 
 ## Does it work?
 
@@ -358,11 +374,13 @@ python -m early.kinds       # what is behind the total
 python -m early.agents      # what agents do by themselves
 python -m early.noticed     # when a developer noticed, and when it told
 python -m early.cases       # who noticed first, who told first, and when the developer knew
+python -m early.knew        # the page with those incidents one by one
 python -m early.courts      # the court decisions
 python -m early.figures
 python -m early.live        # the weekly page: downloads the last backup, 170 MB
 python -m pytest tests
 ```
 
-The four records come reduced to dates and classes, without titles or text.
+The four records come reduced to dates and classes, without titles or text. Only the incidents read one by one
+carry some words of their reports, in short quotes.
 [Where they come from, and their licenses](data/README.md). The code is under the [MIT license](LICENSE).

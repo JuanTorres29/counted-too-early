@@ -9,7 +9,8 @@
 | `courts.csv` | How many decisions of each day were on the list, in 30 dated copies from June 2025 to December 2026 | AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/. The older copies are from the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `rogue.csv` | One line per incident of an AI agent: the day it happened, the day it was first reported, who started it and its page | [Rogue AI Tracker](https://rogueaitracker.com), `incidents.csv` of 25 December 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `openai.csv` | One line per report of a developer about its own models: the day it happened, the day it was discovered, the day it was posted, and its page | [OpenAI's list of reports](https://openai.com/safety-alignment/misalignment-reports/), as it was on 30 December 2026 | Facts, given on the page |
-| `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, and who noticed and told it first | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, and `openai.csv` for the six that come from there | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, who noticed and told it first, whose AI it was and what it did in one line | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, and `openai.csv` for the six that come from there | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `cases_words.csv` | The words behind those days: for each incident and each day, the report that gives it, its address and a quote of up to 30 words. A quote is missing where the day is the one of the report itself | The same reports, and a post by OpenAI for 1802 | The quotes belong to those who wrote them |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -57,13 +58,13 @@ or values. These are the rules with which they were read:
 | `that_day` | `or before`, if the reports only show that the developer knew by that day: for example, because it answered about it |
 | `public` | The first day on which the public knew that an AI had done it |
 | `told_by` | Who told the public first, with the same words |
-| `reports` | The numbers that the database gives to the reports that say so |
+| `developer`, `what` | Whose AI it was, and what it did, in our words. `not confirmed` means that the company had not said so in the reports |
 
 A day has the form `2026-07` if only the month is known, and it is empty if no report gives it. It is never worked
 out from the date of a news story, unless that story was the first time that the public knew. If an incident covers
 several events, the first one counts.
 
-The rules were written before the first case was read. The seven answers in which the two readings differed are in
+The words that give each day are in `cases_words.csv`. The rules were written before the first case was read. The seven answers in which the two readings differed are in
 1633 (when it happened), 1710 (who noticed, and what the developer knew), 1779 (when it happened) and 1797 (when it
 was public, and who told it). The last one showed that a rule was not clear. In 1797 the attack was public from May,
 and only in September did the public know that an AI had done it, so `public` now asks for that day. One more answer

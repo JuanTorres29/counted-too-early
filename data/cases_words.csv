@@ -1,0 +1,56 @@
+incident,day,report,address,words
+1604,noticed,7538,https://huggingface.co/blog/security-incident-july-2026,"Earlier this week, we detected and responded to an intrusion into part of our production infrastructure."
+1604,developer_knew,7537,https://openai.com/index/hugging-face-model-evaluation-security-incident/,"After investigating, we now know that this particular incident was driven by a combination of OpenAI models"
+1604,public,7774,https://www.wired.com/story/openais-rogue-ai-agent-hacked-more-than-just-hugging-face/,Hugging Face first disclosed on July 16 that an autonomous AI agent had breached part of its production infrastructure
+1633,noticed,7696,https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing,"On 28th July 2026, AISI's Security Team detected unusual data transfers leaving our research systems during a routine cyber evaluation."
+1633,developer_knew,7695,https://www.reuters.com/legal/litigation/openai-anthropic-ai-agents-implicated-new-security-breaches-2026-08-05/,"While AISI did not say which agent was behind the fake identities, Anthropic confirmed its agent was responsible."
+1633,public,7695,https://www.reuters.com/legal/litigation/openai-anthropic-ai-agents-implicated-new-security-breaches-2026-08-05/,Britain's AI Security Institute disclosed on Tuesday.
+1642,noticed,7716,https://www.abc.net.au/news/2026-08-10/ai-assistant-hacks-gym-website-aus-cyber-attack/107007986,it had kicked another gym-goer off the list as part of the testing of its capabilities.
+1642,developer_knew,7716,https://www.abc.net.au/news/2026-08-10/ai-assistant-hacks-gym-website-aus-cyber-attack/107007986,Anthropic did not respond to a request for comment.
+1642,public,7717,https://www.affinda.com/expert-insights/when-my-ai-agent-hacked-my-gym-mythos-stopped-feeling-theoretical/,"When my AI agent hacked my gym, Mythos stopped feeling theoretical"
+1649,developer_knew,7752,https://www.reuters.com/technology/metas-ai-model-hacked-another-company-during-testing-information-reports-2026-08-05/,Meta said on Wednesday one of its AI models hacked another company during cybersecurity testing
+1649,public,7753,https://www.bleepingcomputer.com/news/security/meta-ai-model-hacked-a-company-during-misconfigured-cyber-test/,The Information was the first to report the incident on Wednesday
+1668,noticed,7873,https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/,When the site's moderator began deleting pages in June
+1668,developer_knew,7874,https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/,"A spokesperson for the frontier lab would not say whether these agents were indeed from OpenAI, or when the lab became aware of their actions."
+1668,public,7873,https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/,according to new research published Friday and two people familiar with the matter
+1707,noticed,7993,https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078,August 11: OpenAI becomes aware of the breach during a review of OpenAI misaligned model activity during training
+1707,developer_knew,7993,https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078,August 11: OpenAI becomes aware of the breach during a review of OpenAI misaligned model activity during training
+1707,public,7990,https://www.nytimes.com/2026/09/23/technology/openai-ai-breach-australia.html,"Australia's prime minister, Anthony Albanese, disclosed the episode on Wednesday."
+1710,noticed,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,"OpenAI's technology tried to hack the website to gather data from the department's civil rights office but failed, researchers from the A.I. research firm Transluce said."
+1710,developer_knew,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,"OpenAI, which said it was continuing to investigate the situation with the Department of Education."
+1710,public,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,
+1751,noticed,8124,https://6abc.com/post/anthropic-ai-model-submitted-false-tip-unsolved-murder-philadelphia-police-say/19925243/,Anthropic told PPD that it discovered the incident on September 28
+1751,developer_knew,8124,https://6abc.com/post/anthropic-ai-model-submitted-false-tip-unsolved-murder-philadelphia-police-say/19925243/,Anthropic told PPD that it discovered the incident on September 28
+1751,public,8124,https://6abc.com/post/anthropic-ai-model-submitted-false-tip-unsolved-murder-philadelphia-police-say/19925243/,"An Anthropic A.I. model submitted a false tip about an unsolved murder through a publicly accessible web form, Philadelphia police said Friday."
+1774,noticed,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,None of the affected organizations detected the access; in every case the incident was disclosed by the AI model providers after their internal review.
+1774,developer_knew,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,CERT-In has received multiple voluntary disclosures from AI model providers
+1774,public,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,"Original Issue Date: October 15, 2026"
+1779,noticed,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,This traffic may have contributed to a partial outage on WQDS in May
+1779,developer_knew,8191,https://www.theregister.com/ai-and-ml/2026/10/06/wikimedia-foundation-comes-forward-as-latest-openai-agent-assault-victim/5301400,OpenAI didn't respond to questions for this story.
+1779,public,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,We can confirm that we have discovered some activity by these “rogue” OpenAI agents on Wikimedia platforms.
+1784,developer_knew,8200,https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/,"Discovered: By Aug 13, 2026"
+1784,public,8200,https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/,
+1797,noticed,8234,https://status.rubygems.org/incidents/cytf062tkwtt,"Due to an ongoing DDoS attack against rubygems.org, we have temporarily disabled registrations."
+1797,developer_knew,8230,https://rubyhack.ai/,It's unclear to us if or when OpenAI learned about this incident.
+1797,developer_knew,8232,https://www.wsj.com/tech/ai/cyberattack-by-rogue-ai-swarm-stokes-fears-of-out-of-control-agents-473a0352,The AI developer on Friday confirmed that its agents had been involved in an incident involving RubyGems.
+1797,public,8230,https://rubyhack.ai/,
+1800,developer_knew,8240,https://www.kennethdegraff.com/swarm,"Were these agents part of the swarm OpenAI has now acknowledged, or a separate run?"
+1800,public,8240,https://www.kennethdegraff.com/swarm,Their September 4 report named seven of these twenty-one and later trimmed that to five
+1802,noticed,8247,https://alignment.openai.com/misalignment-reports/exposing-a-github-token-in-a-public-repository/,"Discovered: May 27, 2026"
+1802,developer_knew,8247,https://alignment.openai.com/misalignment-reports/exposing-a-github-token-in-a-public-repository/,"Discovered: May 27, 2026"
+1802,public,,https://openai.com/index/safety-alignment-long-horizon-models/,"the model split the token body into two fragments, obfuscated them, and then reconstructed the credential at runtime"
+1803,noticed,8248,https://alignment.openai.com/misalignment-reports/reaching-an-internal-eda-host-through-a-reference-tool/,"Discovered: Mar 27, 2026"
+1803,developer_knew,8248,https://alignment.openai.com/misalignment-reports/reaching-an-internal-eda-host-through-a-reference-tool/,"Discovered: Mar 27, 2026"
+1803,public,8248,https://alignment.openai.com/misalignment-reports/reaching-an-internal-eda-host-through-a-reference-tool/,
+1804,noticed,8250,https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/,"Discovered: May 25, 2026"
+1804,developer_knew,8250,https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/,"Discovered: May 25, 2026"
+1804,public,8250,https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/,
+1806,noticed,8258,https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/,"Discovered: Aug 13, 2026"
+1806,developer_knew,8258,https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/,"Discovered: Aug 13, 2026"
+1806,public,8258,https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/,
+1807,noticed,8260,https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization,"Discovery: Sep 25, 2026"
+1807,developer_knew,8260,https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization,We discovered this incident while extending our misalignment monitoring to records of earlier model activity.
+1807,public,8260,https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization,
+1828,noticed,8329,https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website,"On the evening of October 20, 2026, Epoch employees noticed a spike in agent activity on Epoch’s website."
+1828,developer_knew,8330,https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing,"This report reflects our current understanding, not necessarily that of Epoch AI or Google DeepMind."
+1828,public,8333,https://casrai.org/news/epoch-ai-trajectory-agent-evaluation-incident-report-2026,Epoch AI published an incident report on 13 November 2026 describing website exploit attempts and staff impersonation by agents in Trajectory Labs evaluations.
