@@ -55,12 +55,13 @@ def growth(share, first, after, today, later):
     return then / now
 
 
-def expected(record, year, today, later, months=range(1, 13), window=WINDOW):
+def expected(record, year, today, later, months=range(1, 13), window=WINDOW, learn_from=None):
     """What the record will show on `later` for those months, judged from what it shows on `today`.
 
+    The curve is its own, or the one of a larger record that it is a part of.
     Each month is scaled up by its own age. The last three are scaled up together: a month that has
     just started holds a handful of events, too few to multiply by six on their own."""
-    share = arrival_curve(record, today, window)
+    share = arrival_curve(learn_from or record, today, window)
     begun = [m for m in months if month_start(year, m) <= today]
     total = 0.0
     for block in [[m] for m in begun[:-3]] + [begun[-3:]]:

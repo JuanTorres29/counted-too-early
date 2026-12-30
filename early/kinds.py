@@ -5,9 +5,14 @@
 MIT's AI Incident Tracker sorts every incident of the database with a program, and draws the count of
 each year. Here each group is read at the same age: what was on record of 2025 on 21 December 2025,
 beside what is on record of 2026 today.
+
+It also tests the estimate of early/backtest.py for each group. A small one has few arrivals to learn
+from, so it is tried twice: with its own curve, and with the curve of all the incidents.
 """
 import numpy as np
 
+from .backtest import miss, period
+from .curve import expected
 from .data import aiid, day, read, write
 from .news import RESULTS
 from .now import years_on
@@ -16,6 +21,8 @@ from .printed import whole_year
 # Until then one version of the program sorted everything. It changed twice in the autumn of 2026.
 ONE_VERSION = "2026-08-31"
 
+ENOUGH = 40  # incidents in all, for a group to be tested
+FEWEST = 5   # and in a period, a year later, for it to count
 OWN_GOALS = "7.1"  # an AI pursuing its own goals against what people want: early/agents.py is about it
 
 
@@ -55,6 +62,23 @@ def month_by_month(rows, since="2025-01"):
                *(sum(r["classified_by"] == v for r in came) for v in versions))
 
 
+def tested():
+    """For each cause and each kind, since 2024: how far the count was, and how far the two estimates of that day."""
+    everything = aiid()
+    for short, words, keep in groups():
+        record, rows = aiid(keep), []
+        if short == "all" or len(record.happened) < ENOUGH:
+            continue
+        for year, month in ((y, m) for y in range(2024, 2027) for m in range(1, 13)):
+            first, after, today, later = period(year, month)
+            if later <= record.last and (final := record.count(first, after, later)) >= FEWEST:
+                own, shared = (expected(record, year, today, later, months=range(month - 11, month + 1), learn_from=curve)
+                               for curve in (record, everything))
+                rows.append([guess / final for guess in (record.count(first, after, today), own, shared)])
+        if rows:
+            yield (short, words, len(record.happened), len(rows), *(miss(guess) for guess in zip(*rows)))
+
+
 def main():
     out = []
     print("                                      2025 then  2025 now  2026 now  in the chart  at the same age")
@@ -76,6 +100,16 @@ def main():
     for words, chosen in (("June to August 2026", ("2026-06", "2026-07", "2026-08")), ("October 2026", ("2026-10",))):
         came, by_the_ai = (sum(m[k] for m in months if m[0] in chosen) for k in (1, 2))
         print(f"Of the {came} incidents that got in during {words}, the AI caused {by_the_ai / came:.0%}")
+
+    print("\nAverage miss since 2024:                  as read  own curve  curve of all")
+    trials = list(tested())
+    for short, words, n, periods, plain, own, shared in trials:
+        print(f"  {short:5s} {words[:30]:30s} {n:4d} {plain:7.0%} {own:9.0%} {shared:12.0%}")
+    kinds = [t for t in trials if t[0] not in ("AI", "Human", "Other")]
+    print(f"Of {len(kinds)} kinds, closer than the plain count: {sum(t[5] < t[4] for t in kinds)} with their own curve, "
+          f"{sum(t[6] < t[4] for t in kinds)} with the curve of all")
+    write("kinds_tested.csv", ("group", "name", "incidents", "periods", "miss_as_read", "miss_with_its_own_curve", "miss_with_the_curve_of_all"),
+          [(*t[:4], *(f"{v:.3f}" for v in t[4:])) for t in trials], RESULTS)
 
 
 if __name__ == "__main__":

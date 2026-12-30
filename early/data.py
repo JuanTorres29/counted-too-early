@@ -1,15 +1,17 @@
-"""Three public records, reduced to dates and classes.
+"""Four public records, reduced to dates and classes.
 
     python -m early.data aiid   FOLDER 2026-12-21 BACKUPS    an unpacked weekly backup of the AI Incident Database,
                                                              its date, and a folder with older ones as they come
     python -m early.data courts FOLDER                       dated copies of the court list, YYYYMMDDhhmmss.csv
     python -m early.data rogue  FILE                         the incidents.csv that Rogue AI Tracker publishes
+    python -m early.data openai PAGE                         the page where OpenAI lists its reports, as it is saved
 
 Nothing else is kept: no titles and no text. The first one needs `pip install pymongo`.
 """
 import calendar
 import csv
 import datetime as dt
+import json
 import re
 import sys
 import tarfile
@@ -142,6 +144,24 @@ def build_rogue(file):
     print(f"{len(rows)} incidents, {sum(r[2] == 'the agent' for r in rows)} of them started by the agent")
 
 
+def build_openai(page):
+    """The days that OpenAI gives for each report on its list: when it happened, was discovered and was posted.
+
+    Of several incidents in one report, the first counts. Its notices give one day only, and are left out."""
+    text = Path(page).read_text(encoding="utf-8").replace('\\"', '"')
+    start = text.rindex('"items":[', 0, text.index('"reportDates"')) + len('"items":')
+    items, _ = json.JSONDecoder(strict=False).raw_decode(text, start)
+    rows = []
+    for item in items:
+        if "reports" in item["filters"]["type"]:
+            days = item["reportDates"]
+            rows.append((min(days.get("incidents") or [""]), min(days.get("discovered") or [""]),
+                         "or before" if days.get("discoveredBy") else "", days.get("firstPosted") or "",
+                         item["href"].rstrip("/").rsplit("/", 1)[1]))
+    write("openai.csv", ("happened", "discovered", "that_day", "posted", "page"), sorted(rows))
+    print(f"{len(rows)} reports")
+
+
 def write(name, header, rows, folder=DATA):
     with open(Path(folder) / name, "w", encoding="utf-8", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
@@ -187,4 +207,4 @@ def court_copies():
 
 
 if __name__ == "__main__":
-    {"aiid": build_aiid, "courts": build_courts, "rogue": build_rogue}[sys.argv[1]](*sys.argv[2:])
+    {"aiid": build_aiid, "courts": build_courts, "rogue": build_rogue, "openai": build_openai}[sys.argv[1]](*sys.argv[2:])

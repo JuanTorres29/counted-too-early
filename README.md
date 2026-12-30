@@ -134,6 +134,31 @@ what has happened since, 14. But what takes five months to come out cannot be he
 December the database has none so far, and the tracker has two. At the end of June both had none, for the
 whole first half of the year.
 
+### Noticed late, or told late?
+
+OpenAI keeps [a list of reports](https://openai.com/safety-alignment/misalignment-reports/) about models of its
+own that did what nobody had asked for. On 30 December 2026 it had 29, and 19 of them give three days: when it
+happened, when the company discovered it and when it posted the report. For those 19, 88% of the wait came
+after the discovery:
+
+| Days it took | Median | Longest |
+| --- | ---: | ---: |
+| To discover it (19 reports) | 2 | 57 |
+| To post the report (the same 19) | 93 | 189 |
+| From there to the database (the six above) | 29.5 | 52 |
+
+The editors of a database can only shorten the last row.
+
+Three cautions here too:
+
+- This is one company telling about itself. What it discovered and did not post is not on the list, and neither
+  is what it has not discovered.
+- The list began on 16 September 2026, so what had been discovered before could not be on it any sooner: those
+  15 took a median of 106 days, and the five discovered since, 22. The 22 will go up if something else from
+  those months is still to be posted.
+- The list does not say what those days went into, or whether part of it had been told somewhere else. For the
+  six in the database, its editors found no earlier news.
+
 ## Does it work?
 
 Since the middle of 2023, yes. Before that it would have made things worse.
@@ -166,6 +191,22 @@ rule after seeing those years, and they are a single stretch, so it has one case
 2026 the weekly page used another sign: the arrivals of the last three months beside those of a year before.
 We had not tested it, and it fails. It would have warned in 6 of those 14 periods, and in the two worst it
 would have said that the method was working.
+
+**By cause and by kind it is less sure.** We ran the same test since 2024 for each cause, and for the 11 kinds
+of risk with 40 incidents or more. A small group has few arrivals to learn from, so each one was corrected
+twice: with its own curve, and with the curve of all the incidents.
+
+| Average miss since 2024 | As it was read | With its own curve | With the curve of all |
+| --- | ---: | ---: | ---: |
+| Caused by the AI system | 16% | 9% | 11% |
+| Caused by a person | 26% | 10% | 8% |
+| Fraud and scams (4.3) | 29% | 20% | 11% |
+| Lack of capability or robustness (7.3) | 19% | 10% | 8% |
+| Kinds in which it did better than the plain count | | 6 of 11 | 8 of 11 |
+
+The three in which neither curve helped are discrimination (1.1), unequal performance (1.3) and the devaluation
+of human work (6.3). In the first two, little or nothing was still to come. All the kinds are in
+[`results/kinds_tested.csv`](results/kinds_tested.csv).
 
 On 21 December 2026, half of the arrivals of the year were more than 64 days old, against 18 a year before.
 That is far from a year, but the curve now expects the filling-in of 2026 to go on: if it stops, 584 is too
@@ -261,11 +302,12 @@ python -m early.news        # the delay until the news, and the delay until the 
 python -m early.now         # today's counts and the forecasts
 python -m early.kinds       # what is behind the total
 python -m early.agents      # what agents do by themselves
+python -m early.noticed     # when a developer noticed, and when it told
 python -m early.courts      # the court decisions
 python -m early.figures
 python -m early.live        # the weekly page: downloads the last backup, 170 MB
 python -m pytest tests
 ```
 
-The three records come reduced to dates and classes, without titles or text.
+The four records come reduced to dates and classes, without titles or text.
 [Where they come from, and their licenses](data/README.md). The code is under the [MIT license](LICENSE).
