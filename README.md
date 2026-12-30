@@ -137,14 +137,14 @@ whole first half of the year.
 ### Noticed late, or told late?
 
 OpenAI keeps [a list of reports](https://openai.com/safety-alignment/misalignment-reports/) about models of its
-own that did what nobody had asked for. On 30 December 2026 it had 29, and 24 of them give three days: when it
-happened, when the company discovered it and when it posted the report. For those 24, 78% of the wait came
-after the discovery:
+own that did what nobody had asked for. On 30 December 2026 it had 29, and 21 of them give three days: when it
+happened, when the company discovered it and when it posted the report. Three more only say by which day it had
+been discovered, and they are not counted here. For the 21, 78% of the wait came after the discovery:
 
 | Days it took | Median | Longest |
 | --- | ---: | ---: |
-| To discover it (24 reports) | 4 | 215 |
-| To post the report (the same 24) | 91.5 | 189 |
+| To discover it (21 reports) | 2 | 215 |
+| To post the report (the same 21) | 90 | 189 |
 | From there to the database (the six above) | 29.5 | 52 |
 
 The editors of a database can only shorten the last row.
@@ -154,8 +154,8 @@ Five cautions here too:
 - This is one company telling about itself. What it discovered and did not post is not on the list, and neither
   is what it has not discovered.
 - The list began on 16 September 2026, so what had been discovered before could not be on it any sooner: those
-  18 took a median of 109 days, and the seven discovered since, 20. The 20 will go up if something else from
-  those months is still to be posted. (One of these 25 does not say when it happened.)
+  15 took a median of 114 days, and the seven discovered since, 20. The 20 will go up if something else from
+  those months is still to be posted. (One of these 22 does not say when it happened.)
 - OpenAI has [deadlines for each step](https://openai.com/index/model-misalignment-reporting-framework/), which
   start when one of its employees raises a case. The press gave
   [six working days for a case that is ready and 12 for a minor investigation](https://thenextweb.com/news/openai-misalignment-reports-six-incidents-disclosure-framework).
@@ -166,9 +166,9 @@ Five cautions here too:
   tells how a model split a key to get past a scanner
   ([1802](https://incidentdatabase.ai/cite/1802)), but not that the key ended up in a public repository. For
   the other five, neither of the two records has any earlier news.
-- The list leaves out the day of discovery of five reports, and the page of each one has it. We missed that at
-  first. Three of them had taken 17, 91 and 215 days to be discovered, so for a few hours of 30 December 2026
-  this table said 2 days and 93.
+- This table changed twice on 30 December 2026, the day it came out. The list leaves out the day of discovery of
+  five reports, and the page of each one has it: without them, the table said 2 days and 93. Then it said 4 and
+  91.5, because it took the day by which three had been discovered as if it were the day itself.
 
 ### What did the developer know, and when?
 
@@ -201,7 +201,7 @@ still small. In September, Stanislav Lukyanenko
 [went through nine incidents](https://apartresearch.com/sprints/projects/noticing-the-escapes-who-spots-a-runaway-agent-and-how-long-does-it-take-pne8):
 in the four with firm dates, somebody noticed after a median of five days. Manifold keeps an
 [Agent Incident Ledger](https://www.manifold.security/incidents) of 91, with the day on which whoever was running
-the agent found out, when somebody gives it. We count as the laws do, from the day on which the company that made the
+the agent found out, when somebody gives it or the traces show it. We count as the laws do, from the day on which the company that made the
 model knew.
 
 **[The 19, one by one](https://juantorres29.github.io/counted-too-early/knew.html)**, with the words that give
@@ -223,10 +223,11 @@ What this table is not:
 - **Checked by people.** It is a first pass, and no person has gone through all of the reports yet. The days of the
   six come from the list of OpenAI. The reports of the other 13 were read automatically, twice, each time from zero
   and with [rules written before](data/README.md#the-incidents-read-one-by-one). The two readings agreed in 84 of 91
-  answers, and we settled the other seven with the reports in hand. They can also agree and be wrong: both passed
-  over the sentence in which Reuters says that OpenAI had known about [1668](https://incidentdatabase.ai/cite/1668)
-  for weeks. We saw it later, when we looked outside the database and compared the days with Manifold's ledger. That
-  also showed that the first version of this table, which said seven where it now says nine,
+  answers, and we settled the other seven with the reports in hand. They can also agree and be wrong: both took
+  11 May as the first day of [1668](https://incidentdatabase.ai/cite/1668), when the agents had tried another wiki.
+  And the table can lose what they found: both quoted Reuters, which says that OpenAI had known about it for weeks,
+  and the table only said by which day it knew. We saw it later, when we looked outside the database and compared the
+  days with Manifold's ledger. That also showed that the first version, which said seven where it now says nine,
   [was missing two days](data/README.md#what-was-corrected). Eight days can be compared with the ledger now. Seven
   are the same and the other one is a day apart, but OpenAI had published most of them itself, so both records may
   have copied them from the same place. The day on which the public knew is also in Rogue AI Tracker for 14 of the

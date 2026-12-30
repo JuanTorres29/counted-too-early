@@ -3,9 +3,10 @@
     python -m early.noticed
 
 OpenAI keeps a list of its reports about models that did what nobody asked them to do. Most of them say
-the day it happened, the day it was discovered and the day it was posted. The list says what the company
-chose to tell about itself, and it began on 16 September 2026: what had been discovered before could not
-be on it any sooner.
+the day it happened, the day it was discovered and the day it was posted. A few only say by which day it
+had been discovered, and those are left out of the counts. The list says what the company chose to tell
+about itself, and it began on 16 September 2026: what had been discovered before could not be on it any
+sooner.
 """
 import datetime as dt
 from statistics import median
@@ -49,11 +50,12 @@ def main():
     reports = read("openai.csv")
     rows = list(waits())
     worked = {r["page"]: working_days(r["discovered"], r["posted"]) for r in reports}
-    write("noticed.csv", ("page", "days_to_discover", "days_to_tell", "working_days_to_tell", "days_to_the_database"),
-          [["" if v is None else v for v in (*r[:3], worked[r[0]], r[3])] for r in rows], RESULTS)
-    whole = [r for r in rows if r[1] is not None and r[2] is not None]
+    limit = {r["page"]: r["that_day"] for r in reports}
+    write("noticed.csv", ("page", "days_to_discover", "days_to_tell", "working_days_to_tell", "days_to_the_database", "discovered"),
+          [["" if v is None else v for v in (*r[:3], worked[r[0]], r[3], limit[r[0]])] for r in rows], RESULTS)
+    whole = [r for r in rows if not limit[r[0]] and r[1] is not None and r[2] is not None]
     began = min(r["posted"] for r in reports if r["posted"])
-    told = {r["page"]: r for r in reports if r["discovered"] and r["posted"]}
+    told = {r["page"]: r for r in reports if r["discovered"] and r["posted"] and not r["that_day"]}
     before = [between(r["discovered"], r["posted"]) for r in told.values() if r["discovered"] < began]
     since = [between(r["discovered"], r["posted"]) for r in told.values() if r["discovered"] >= began]
     to_enter = [r[3] for r in rows if r[3] is not None]

@@ -12,10 +12,11 @@ incident,day,report,address,words
 1642,public,,https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/,"The incident date is April 10, 2026, the date of Bird's first documented public disclosure."
 1649,developer_knew,7752,https://www.reuters.com/technology/metas-ai-model-hacked-another-company-during-testing-information-reports-2026-08-05/,Meta said on Wednesday one of its AI models hacked another company during cybersecurity testing
 1649,public,7753,https://www.bleepingcomputer.com/news/security/meta-ai-model-hacked-a-company-during-misconfigured-cyber-test/,The Information was the first to report the incident on Wednesday
-1668,happened,7874,https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/,"Starting on May 11, the researchers tracked agents, many with OpenAI identifiers in their names, trying and finally succeeding in editing the German wiki site."
+1668,happened,,https://collusion.wiki/,5/24 The agents make their first successful write to DSEwiki.
 1668,noticed,7873,https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/,When the site's moderator began deleting pages in June
 1668,developer_knew,7873,https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/,OpenAI officials learned of the incident weeks ago but kept it under wraps
 1668,developer_knew,,https://collusion.wiki/,6/21 OpenAI employee IP addresses first visit the wiki.
+1668,developer_knew,8233,https://openai.com/hugging-face-incident-and-misalignment/,"When we initially discovered this wiki activity, we assessed it as similar to other forms of misalignment behavior we had been studying and disclosing."
 1668,developer_knew,7874,https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/,"A spokesperson for the frontier lab would not say whether these agents were indeed from OpenAI, or when the lab became aware of their actions."
 1668,public,7873,https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/,according to new research published Friday and two people familiar with the matter
 1707,happened,7990,https://www.nytimes.com/2026/09/23/technology/openai-ai-breach-australia.html,"On June 18, OpenAI's A.I. hacked an Australian government website, the Medicare Statistics Reporting Service, and acquired health data."
@@ -42,6 +43,7 @@ incident,day,report,address,words
 1797,happened,8230,https://rubyhack.ai/,May 5 Earliest package uploaded by an OpenAI agent to RubyGems
 1797,noticed,8234,https://status.rubygems.org/incidents/cytf062tkwtt,"Due to an ongoing DDoS attack against rubygems.org, we have temporarily disabled registrations."
 1797,developer_knew,8230,https://rubyhack.ai/,It's unclear to us if or when OpenAI learned about this incident.
+1797,developer_knew,8233,https://openai.com/hugging-face-incident-and-misalignment/,"we have not been able to verify the specific claims of our models uploading malicious packages detailed in the report"
 1797,developer_knew,8232,https://www.wsj.com/tech/ai/cyberattack-by-rogue-ai-swarm-stokes-fears-of-out-of-control-agents-473a0352,The AI developer on Friday confirmed that its agents had been involved in an incident involving RubyGems.
 1797,public,8230,https://rubyhack.ai/,
 1800,happened,8240,https://www.kennethdegraff.com/swarm,"The link took 54,250 visits in a single day on June 18, 2026, after fifteen years averaging one visit every other day."
