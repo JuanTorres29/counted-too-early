@@ -9,8 +9,9 @@
 | `courts.csv` | How many decisions of each day were on the list, in 30 dated copies from June 2025 to December 2026 | AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/. The older copies are from the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `rogue.csv` | One line per incident of an AI agent: the day it happened, the day it was first reported, who started it and its page | [Rogue AI Tracker](https://rogueaitracker.com), `incidents.csv` of 25 December 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `openai.csv` | One line per report of a developer about its own models: the day it happened, the day it was discovered, the day it was posted, and its page | [OpenAI's list of reports](https://openai.com/safety-alignment/misalignment-reports/), as it was on 30 December 2026 | Facts, given on the page |
-| `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, who noticed and told it first, whose AI it was and what it did in one line | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, and `openai.csv` for the six that come from there | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `cases_words.csv` | The words behind those days: for each incident and each day, the report that gives it, its address and a quote of up to 30 words. A quote is missing where the day is the one of the report itself | The same reports, and a post by OpenAI for 1802 | The quotes belong to those who wrote them |
+| `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, who noticed and told it first, whose AI it was and what it did in one line | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, `openai.csv` for the six that come from there, and three sources outside the database | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `cases_words.csv` | The words behind those days: for each incident and each day, the report that gives it, its address and a quote of up to 30 words. A quote is missing where the day is the one of the report itself | The same reports. `report` is empty where the source is not in the database | The quotes belong to those who wrote them |
+| `manifold.csv` | For 17 of those incidents, the day on which whoever was running the agent found out, and a note where that day cannot be compared with ours | [Agent Incident Ledger](https://www.manifold.security/incidents) by Manifold, as it was on 30 December 2026. The page of each one is `https://www.manifold.security/incidents/` and the second column | Free to use with credit and a link, says [its method](https://www.manifold.security/incidents/methodology) |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -74,6 +75,26 @@ allow, so it is empty.
 The six from OpenAI have the days of `openai.csv`, with one exception. The company had told part of 1802 before it
 opened the list, in [a post of 20 July 2026](https://openai.com/index/safety-alignment-long-horizon-models/) that
 Rogue AI Tracker found, so that is the day on which it was public.
+
+### What was corrected
+
+At first we only read the reports that the database keeps, and the page said that the day was missing wherever they
+do not give it. On 30 December 2026, the day it came out, we looked for those days outside, with a search for each
+incident, and compared all of them with Manifold's ledger. Four rows changed:
+
+| Incident | It said | It says |
+| --- | --- | --- |
+| 1604 | The company knew by 21 July | It knew on 20 July, four days after the public. The day is in [a later account by OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) |
+| 1633 | The companies knew by 4 August | They knew on 3 August, when the institute told them, says its [technical report](https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf) |
+| 1642 | It was public on 30 April | It was public on 10 April, in [a post that was deleted later](https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/) |
+| 1668 | The company knew by 4 September | The same, and now with the words of Reuters that both readings had missed: it had known for weeks |
+
+The ledger has 17 of the 19 as incidents of their own, and its day is the one on which whoever was running the agent
+found out. In eight of them that was the company that made the model, and both records give its day. It is the same
+in seven. In 1604 they are a day apart: the ledger counts from the alert of 19 July, and we count from the day on which
+OpenAI connected it with the attack. For 1668 the ledger works out 21 June from the visits that the wiki recorded, and
+we keep the day on which somebody says that the company knew. The ledger does not have the day of 1751, which the police
+of Philadelphia gave.
 
 ## Building them again
 

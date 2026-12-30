@@ -29,11 +29,13 @@ def test_the_quotes_are_short_and_say_where_they_are():
 def test_the_page_has_them_all():
     assert "{{" not in TEXT
     assert re.findall(r'id="i(\d+)"', TEXT) and sorted(re.findall(r'id="i(\d+)"', TEXT)) == sorted(c["incident"] for c in CASES)
-    waits = [int(n) for n in re.findall(r">(\d+) days</em>", TEXT)]
-    assert waits == sorted((d for c in CASES if (d := told_after(c)) is not None), reverse=True)
-    assert "In seven of the 19 incidents" in TEXT
-    assert "a median of 54 days to find out" in TEXT and "a median of 54 days more" in TEXT
-    took = [int(n) for n in re.findall(r"<small>(\d+) days later</small>", TEXT)]
+    waits = [int(n) for n in re.findall(r">(\d+) days?</em>", TEXT)]
+    assert waits == sorted((d for c in CASES if (d := told_after(c)) is not None and d >= 0), reverse=True) == [189, 114, 63, 54, 43, 20, 11, 1]
+    assert TEXT.count("the public first</em>") == 1 and ", 4 days before the company knew</small>" in TEXT
+    for said in ("In nine of the 19 incidents,", "Five times it had found out within two weeks", "The other four took it from 54 to 91 days",
+                 "and the other eight times it waited up to 189 days more", "For the remaining 10 incidents"):
+        assert said in TEXT, said
+    took = [int(n) for n in re.findall(r"<small>(\d+) days? later</small>", TEXT)]
     assert sorted(took) == sorted(d for c in CASES if (d := found_out_after(c))) and TEXT.count("<small>the same day</small>") == 2
 
 

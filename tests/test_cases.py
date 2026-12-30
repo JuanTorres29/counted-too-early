@@ -1,6 +1,6 @@
 """The incidents read one by one: all of them, with days in order, and the same as in the two sources they share."""
 from early.agents import OWN_GOALS, PUBLISHED_BY_ITS_MAKER
-from early.cases import WHO, found_out_after, told_after, when_it_knew
+from early.cases import WHO, found_out_after, next_to_the_ledger, told_after, when_it_knew
 from early.data import read
 from early.noticed import IN_THE_DATABASE
 
@@ -31,7 +31,8 @@ def test_the_days_are_in_order_and_the_words_are_known():
         if c["noticed"]:
             assert in_order(c["noticed"], c["public"]), number
         if c["developer_knew"] and not c["that_day"]:
-            assert in_order(c["happened"], c["developer_knew"]) and in_order(c["developer_knew"], c["public"]), number
+            assert in_order(c["happened"], c["developer_knew"]), number
+    assert [n for n, c in CASES.items() if (told_after(c) or 0) < 0] == ["1604"]     # the only one that the public knew first
 
 
 def test_the_six_from_openai_have_the_days_of_its_own_list():
@@ -52,8 +53,14 @@ def test_the_one_that_openai_told_before_its_list_has_the_day_of_the_second_reco
 def test_how_long_the_developer_took_to_find_out():
     days = {number: found_out_after(c) for number, c in CASES.items()}
     assert {n: d for n, d in days.items() if d is not None} == {
-        "1707": 54, "1751": 72, "1802": 0, "1803": 0, "1804": 10, "1806": 57, "1807": 91}
+        "1604": 11, "1633": 9, "1707": 54, "1751": 72, "1802": 0, "1803": 0, "1804": 10, "1806": 57, "1807": 91}
     assert found_out_after({"happened": "2026-05", "that_day": "", "developer_knew": "2026-08-11"}) is None
+
+
+def test_the_days_are_the_ones_of_the_other_record():
+    assert {r["incident"] for r in read("manifold.csv")} == set(CASES) - {"1710", "1800"}      # those are part of others there
+    apart = next_to_the_ledger(CASES.values())
+    assert len(apart) == 8 and {n: d for n, d in apart.items() if d} == {"1604": 1}
 
 
 def test_only_a_day_that_somebody_gives_makes_a_wait():
