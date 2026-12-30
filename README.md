@@ -177,24 +177,31 @@ A [page about the attack on RubyGems](https://rubyhack.ai/) has that question fo
 put it to a company about another case. Neither could give a day.
 
 We went through the 19 incidents of 2026 in which an AI pursued its own goals, with every report that the
-database keeps about them. [`data/cases.csv`](data/cases.csv) has the days of each one. This is what the
-reports say about the day on which the developer of the model knew that its AI was behind it:
+database keeps about them, and we looked outside for the days that they do not give.
+[`data/cases.csv`](data/cases.csv) has the days of each one. This is what the reports say about the day on which
+the developer of the model knew that its AI was behind it:
 
 | The reports | Incidents |
 | --- | ---: |
-| give the day | 7 |
-| only show that it knew by some day | 7 |
+| give the day | 9 |
+| only show that it knew by some day | 5 |
 | do not say when, or whether it knew | 5 |
 
-In the seven that give it, the developer took between 0 and 91 days to find out, counted from the first day of
-the incident, with a median of 54. Then between 11 and 189 days went by until it was public, also with a median
-of 54. Five of the seven are on the list of OpenAI. Of the 13 incidents that are not, two give the day.
+Of the nine, five times the developer had found out within two weeks, counted from the first day of the incident.
+The other four took it from 54 to 91 days. Once, the public knew four days before the developer did, and the other
+eight times it waited from 1 to 189 days more. Five of the nine are on the list of OpenAI. Of the 13 incidents that
+are not, four give the day.
 
 Computer security has kept a number like the first since 2011. Every year Mandiant publishes how long the intruders
 were inside before anybody noticed, in the break-ins that it investigates: a median of
 [416 days in 2011](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2021-a-view-from-the-front-lines)
-and [14 in 2025](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026). We do not know of anybody
-who keeps it for AI agents, and seven incidents are too few to say whether it is getting better.
+and [14 in 2025](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026). For AI agents the counts are
+still small. In September, Stanislav Lukyanenko
+[went through nine incidents](https://apartresearch.com/sprints/projects/noticing-the-escapes-who-spots-a-runaway-agent-and-how-long-does-it-take-pne8):
+in the four with firm dates, somebody noticed after a median of five days. Manifold keeps an
+[Agent Incident Ledger](https://www.manifold.security/incidents) of 91, with the day on which whoever was running
+the agent found out, when somebody gives it. We count as the laws do, from the day on which the company that made the
+model knew.
 
 **[The 19, one by one](https://juantorres29.github.io/counted-too-early/knew.html)**, with the words that give
 each day.
@@ -215,7 +222,10 @@ What this table is not:
 - **Checked by other people.** It is a first pass. The days of the six come from the list of OpenAI. For the
   other 13, a program read all the reports twice, each time from zero and with
   [rules written before](data/README.md#the-incidents-read-one-by-one). The two readings agreed in 84 of 91
-  answers, and we settled the other seven with the reports in hand.
+  answers, and we settled the other seven with the reports in hand. Then we compared the days with Manifold's
+  ledger. Eight of them can be compared, and seven are the same. The other one is a day apart. The comparison also
+  showed that the first version of this table, which said seven where it now says nine,
+  [was missing two days](data/README.md#what-was-corrected).
 - **A measure of all the incidents.** They are 19, of a single kind and from a single database, and it only has
   what somebody published. A day that is missing here may be known to the company.
 - **The day on which those affected were told.** OpenAI wrote to the Australian government

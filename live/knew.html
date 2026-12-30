@@ -79,13 +79,13 @@ footer { margin-top: 28px; font-size: 14px; line-height: 1.55; color: var(--ink-
   <header>
     <h1>What did they know, and when?</h1>
     <p class="lead">In 2026, AI agents broke into servers, used keys that were not theirs and sent the police a false tip, and nobody had asked them to. For each case this page has the day it happened, the day the company behind the AI found out and the day the public did, with the words that say so.</p>
-    <p class="when">{{ALL}} incidents, read on 30 December 2026. This is a first pass: a program read the reports twice, and nobody else has checked it yet.</p>
+    <p class="when">{{ALL}} incidents, read on 30 December 2026. This is a first pass: a program read the reports twice and we compared the days with <a href="https://www.manifold.security/incidents">Manifold's ledger</a>, and nobody else has checked it yet.</p>
   </header>
 
   <section aria-labelledby="h-days">
-    <h2 id="h-days">The day in the middle is the one that is missing</h2>
-    <p class="key">In {{GIVEN}} of the {{ALL}} incidents the reports say on which day the company knew that its AI was behind it. It took the company a median of {{FOUND_OUT}} days to find out, counted from the first day of the incident, and the public a median of {{TOLD}} days more. In the other {{REST}}, that day is not public.</p>
-    <p class="note">Computer security has kept a number like the first since 2011. Every year Mandiant, which investigates break-ins, publishes how long the intruders were inside before anybody noticed. The median was <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2021-a-view-from-the-front-lines">416 days in 2011</a> and <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">14 in 2025</a>. We do not know of anybody who keeps it for AI agents, and {{GIVEN}} incidents are too few to say whether it is getting better.</p>
+    <h2 id="h-days">The day in the middle is the one most often missing</h2>
+    <p class="key">In {{GIVEN}} of the {{ALL}} incidents, somebody has said on which day the company knew that its AI was behind it. {{SOON}} times it had found out within two weeks, counted from the first day of the incident. The other {{LATE}} took it from {{LATE_FROM}} to {{LATE_TO}} days. Once, the public knew before the company did, and the other {{WAITED}} times it waited up to {{WAIT_TO}} days more. For the remaining {{REST}} incidents we have not found that day.</p>
+    <p class="note">Computer security has kept a number like the first since 2011. Every year Mandiant, which investigates break-ins, publishes how long the intruders were inside before anybody noticed. The median was <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2021-a-view-from-the-front-lines">416 days in 2011</a> and <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">14 in 2025</a>. For AI agents the counts are still small. In September, <a href="https://apartresearch.com/sprints/projects/noticing-the-escapes-who-spots-a-runaway-agent-and-how-long-does-it-take-pne8">Stanislav Lukyanenko</a> went through nine incidents: in the four with firm dates, somebody noticed after a median of five days. <a href="https://www.manifold.security/incidents">Manifold's ledger</a> of 91 has the day on which whoever was running the agent found out, when somebody gives it. This page counts as the laws do, from the day on which the company that made the AI knew.</p>
     <ul class="legend">
       <li><i><b class="did"></b></i>It happened</li><li><i><b class="knew"></b></i>The company knew</li><li><i><b class="told"></b></i>The public knew</li>
       <li><i><b class="kept"></b></i>The company knew and the public did not</li><li><i><b class="unknown"></b></i>Not known when the company found out</li>
@@ -126,7 +126,7 @@ footer { margin-top: 28px; font-size: 14px; line-height: 1.55; color: var(--ink-
 
   <section aria-labelledby="h-fix">
     <h2 id="h-fix">Is a day missing or wrong?</h2>
-    <p>If you work at one of these companies, if it happened to you or if you know a report that gives the day, <a href="https://github.com/JuanTorres29/counted-too-early/issues/new?template=day.yml">write it here</a> with the link. The row changes, and what it said before stays in the history of the file.</p>
+    <p>If you work at one of these companies, if it happened to you or if you know a report that gives the day, <a href="https://github.com/JuanTorres29/counted-too-early/issues/new?template=day.yml">write it here</a> with the link. The row changes, and what it said before stays in the history of the file. It has happened already: on the day this page came out we found two days that it was missing and one that was wrong. <a href="https://github.com/JuanTorres29/counted-too-early/blob/main/data/README.md#what-was-corrected">The notes</a> say which.</p>
     <p class="note">As files: <a href="cases.csv">the incidents</a> and <a href="cases_words.csv">the words behind each day</a>.</p>
   </section>
 

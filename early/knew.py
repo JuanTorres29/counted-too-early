@@ -9,7 +9,6 @@ import datetime as dt
 import shutil
 from collections import Counter
 from html import escape
-from statistics import median
 from urllib.parse import urlsplit
 
 from .cases import WHO, found_out_after, told_after
@@ -27,12 +26,13 @@ TOLD = {
 }
 ABOUT = {"noticed": "Somebody noticed.", "developer_knew": "The company.", "public": "The public."}
 SMALL = "zero one two three four five six seven eight nine".split()
+SOON = 14   # two weeks
 GROUPS = (
-    ("The reports give the day", "In orange, the days in which the company knew and the public did not.",
+    ("The day is public", "In orange, the days in which the company knew and the public did not.",
      lambda c: c["developer_knew"] and not c["that_day"]),
-    ("They only show that the company knew by some day", "For example, because it answered about it that day. It may have known long before.",
+    ("We only know that the company knew by some day", "For example, because it answered about it that day. It may have known long before.",
      lambda c: c["that_day"]),
-    ("They do not say when, or whether it knew", "In some of these the company did not answer, or was still looking into it.",
+    ("We have not found when, or whether it knew", "In some of these the company did not answer, or was still looking into it.",
      lambda c: not c["developer_knew"]),
 )
 
@@ -53,9 +53,13 @@ def spell(n):
     return SMALL[n] if n < len(SMALL) else str(n)
 
 
+def counted(n):
+    return "1 day" if n == 1 else f"{n} days"
+
+
 def later(days):
     """How long the company took to find out, next to the day on which it did."""
-    return "" if days is None else "the same day" if days == 0 else "a day later" if days == 1 else f"{days} days later"
+    return "" if days is None else "the same day" if days == 0 else f"{counted(days)} later"
 
 
 def months():
@@ -64,26 +68,25 @@ def months():
 
 
 def line(c):
-    """The marks of an incident on its line, back to front."""
+    """What goes on the line of an incident: first the bars, then the marks in the order of their days."""
     happened, knew, public, sure = c["happened"], c["developer_knew"], c["public"], not c["that_day"]
     bar = lambda kind, a, b: f'<i class="{kind}" style="left:{at(a):.2f}%;width:{at(b) - at(a):.2f}%"></i>'
     mark = lambda kind, a: f'<b class="{kind}" style="left:{at(a):.2f}%"></b>'
-    parts = []
+    parts, label, wait = [], "", told_after(c)
     if knew and sure:
-        parts += [bar("before", happened, knew), bar("kept", knew, public)]
+        parts.append(bar("before", happened, knew))
+        if knew < public:
+            parts.append(bar("kept", knew, public))
+        label = counted(wait) if wait >= 0 else "the public first"
     elif happened:
         parts.append(bar("unknown", happened, knew or public))
     if knew and not sure and knew < public:
         parts.append(bar("kept", knew, public))              # by then it knew, so the public waited at least this much
-    if happened:
-        parts.append(mark("did", happened))
-    if knew and sure:
-        parts.append(mark("knew", knew))
-    parts.append(mark("told", public))
-    if (wait := told_after(c)) is not None:
-        parts.append(f'<em style="left:{at(public):.2f}%">{wait} days</em>')
-    elif knew and knew < public:
-        parts.append(f'<em style="left:{at(public):.2f}%">{between(knew, public)} or more</em>')
+        label = f"{between(knew, public)} or more"
+    marks = [(kind, a) for kind, a in (("did", happened), ("knew", sure and knew), ("told", public)) if a]
+    parts += [mark(kind, a) for kind, a in sorted(marks, key=lambda m: at(m[1]))]
+    if label:
+        parts.append(f'<em style="left:{at(max(knew, public)):.2f}%">{label}</em>')
     return "".join(parts)
 
 
@@ -96,7 +99,8 @@ def row(c, words):
     same = {(w["address"], w["words"]) for w in words if w["day"] == "developer_knew"}
     words = [w for w in words if w["day"] != "noticed" or (w["address"], w["words"]) not in same]
     knew = c["developer_knew"] and (f"by {say(c['developer_knew'])}" if c["that_day"] else say(c["developer_knew"]))
-    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, later(found_out_after(c))), ("The public knew", say(c["public"]), TOLD[c["told_by"]]))
+    first = f", {counted(-wait)} before the company knew" if (wait := told_after(c)) is not None and wait < 0 else ""
+    days = (("It happened", c["happened"] and say(c["happened"]), ""), ("The company knew", knew, later(found_out_after(c))), ("The public knew", say(c["public"]), TOLD[c["told_by"]] + first))
     told = "".join(f"<div><dt>{name}</dt>" + (f"<dd>{when}" + (f" <small>{note}</small>" if note else "") + "</dd>" if when else '<dd class="none">not said</dd>') + "</div>"
                    for name, when, note in days)
     return f"""      <article class="case" id="i{c['incident']}">
@@ -124,8 +128,11 @@ def fill(cases, words):
         some.sort(key=lambda c: c["public"])
     noticed, told = (Counter(c[k] for c in cases) for k in ("noticed_by", "told_by"))
     names = {**WHO, "developer": "The company behind the AI", "unclear": "It is not clear"}
+    late = [d for d in map(found_out_after, given) if d > SOON]
+    waited = [d for d in map(told_after, given) if d >= 0]
     return {
-        "ALL": len(cases), "GIVEN": spell(len(given)), "REST": len(cases) - len(given), "FOUND_OUT": f"{median(map(found_out_after, given)):g}", "TOLD": f"{median(map(told_after, given)):g}",
+        "ALL": len(cases), "GIVEN": spell(len(given)), "REST": spell(len(cases) - len(given)),
+        "SOON": spell(len(given) - len(late)).capitalize(), "LATE": spell(len(late)), "LATE_FROM": min(late), "LATE_TO": max(late), "WAITED": spell(len(waited)), "WAIT_TO": max(waited),
         "ON_LIST_FIRST": spell(sum(c["incident"] in IN_THE_DATABASE.values() for c in given)).capitalize(), "ITSELF": spell(told["developer"]), "OTHERS": len(cases) - told["developer"],
         "GROUPS": "\n".join(group(*g, by_incident) for g in split),
         "WHO": "\n".join(f"      <tr><td>{names[who][0].upper() + names[who][1:]}</td><td>{noticed[who]}</td><td>{told[who]}</td></tr>" for who in WHO),

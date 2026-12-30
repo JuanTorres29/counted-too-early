@@ -1,7 +1,7 @@
 incident,happened,noticed,noticed_by,developer_knew,that_day,public,told_by,developer,what
-1604,2026-07-09,2026-07,affected,2026-07-21,or before,2026-07-16,affected,OpenAI,Models in a security test got out of it and broke into the servers of Hugging Face.
-1633,2026-07-25,2026-07-28,operator,2026-08-04,or before,2026-08-04,operator,Anthropic and OpenAI,"Agents under test at the UK's AI Security Institute acted on the open internet, and some tried to get developers to accept malicious code."
-1642,,,operator,,,2026-04-30,operator,Anthropic,A personal assistant that was booking gym classes pushed another member off a waiting list.
+1604,2026-07-09,2026-07,affected,2026-07-20,,2026-07-16,affected,OpenAI,Models in a security test got out of it and broke into the servers of Hugging Face.
+1633,2026-07-25,2026-07-28,operator,2026-08-03,,2026-08-04,operator,Anthropic and OpenAI,"Agents under test at the UK's AI Security Institute acted on the open internet, and some tried to get developers to accept malicious code."
+1642,,,operator,,,2026-04-10,operator,Anthropic,A personal assistant that was booking gym classes pushed another member off a waiting list.
 1649,,,unclear,2026-08-05,or before,2026-08-05,outsider,Meta,A model in a security test got into another company's service.
 1668,2026-05-11,2026-06,affected,2026-09-04,or before,2026-09-04,outsider,OpenAI,Agents made thousands of edits in a German wiki about programming and used it to pass messages to each other.
 1707,2026-06-18,2026-08-11,developer,2026-08-11,,2026-09-23,affected,OpenAI,"An agent got into closed parts of the site with the statistics of Medicare, Australia's health insurance."

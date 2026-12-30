@@ -4,8 +4,8 @@
 
 The incidents of 2026 in which an AI went after its own goals, one by one: who noticed first, on which day
 the developer of the model knew, and who told the public. data/cases.csv has what the reports in the AI
-Incident Database say, and data/README.md the rules with which they were read. A day that no report gives
-is empty there, and it counts here as an answer.
+Incident Database say, or others if those do not give a day, and data/README.md the rules with which they
+were read. A day that nobody gives is empty there, and it counts here as an answer.
 """
 from collections import Counter
 from statistics import median
@@ -40,6 +40,17 @@ def told_after(case):
     return None if case["that_day"] else between(case["developer_knew"], case["public"])
 
 
+def next_to_the_ledger(cases):
+    """Days between our day and the one in Manifold's ledger, for each incident in which both give the same thing.
+
+    Theirs is the day on which whoever was running the agent found out. It is the same thing as ours only if that
+    was the developer of the model, and data/manifold.csv has a note where it was not.
+    """
+    ours = {c["incident"]: c["developer_knew"] for c in cases}
+    return {r["incident"]: between(r["found_out"], ours[r["incident"]]) for r in read("manifold.csv")
+            if r["found_out"] and not r["note"] and ours[r["incident"]]}
+
+
 def main():
     cases = read("cases.csv")
     knew = Counter(map(when_it_knew, cases))
@@ -56,6 +67,8 @@ def main():
         print(f"  {name:44s} {noticed[who]:2d} {told[who]:2d}")
     for name, days in (("the first day until it knew", until(found_out_after)), ("the day it knew until it was public", until(told_after))):
         print(f"From {name}: {days}, median {median(days)}")
+    apart = next_to_the_ledger(cases)
+    print(f"Next to Manifold's ledger: of the {len(apart)} days that can be compared, {sum(d == 0 for d in apart.values())} are the same")
 
 
 if __name__ == "__main__":
