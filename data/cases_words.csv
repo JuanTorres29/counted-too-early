@@ -10,6 +10,8 @@ incident,day,report,address,words
 1642,noticed,7716,https://www.abc.net.au/news/2026-08-10/ai-assistant-hacks-gym-website-aus-cyber-attack/107007986,it had kicked another gym-goer off the list as part of the testing of its capabilities.
 1642,developer_knew,7716,https://www.abc.net.au/news/2026-08-10/ai-assistant-hacks-gym-website-aus-cyber-attack/107007986,Anthropic did not respond to a request for comment.
 1642,public,,https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/,"The incident date is April 10, 2026, the date of Bird's first documented public disclosure."
+1649,happened,,https://research.meta.ai/blog/addressing-third-party-testing-misconfiguration-muse-spark-1-1,"In early July, Irregular began an exercise to evaluate, in a closed testing environment with safeguards removed, whether our model would be capable of completing an adversarial cybersecurity task."
+1649,happened,,https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward,all subsequent public disclosures refer to the same underlying issue first disclosed by one of our customers on July 30
 1649,developer_knew,7752,https://www.reuters.com/technology/metas-ai-model-hacked-another-company-during-testing-information-reports-2026-08-05/,Meta said on Wednesday one of its AI models hacked another company during cybersecurity testing
 1649,public,7753,https://www.bleepingcomputer.com/news/security/meta-ai-model-hacked-a-company-during-misconfigured-cyber-test/,The Information was the first to report the incident on Wednesday
 1668,happened,,https://collusion.wiki/,5/24 The agents make their first successful write to DSEwiki.
@@ -23,6 +25,7 @@ incident,day,report,address,words
 1707,noticed,7993,https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078,August 11: OpenAI becomes aware of the breach during a review of OpenAI misaligned model activity during training
 1707,developer_knew,7993,https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078,August 11: OpenAI becomes aware of the breach during a review of OpenAI misaligned model activity during training
 1707,public,7990,https://www.nytimes.com/2026/09/23/technology/openai-ai-breach-australia.html,"Australia's prime minister, Anthony Albanese, disclosed the episode on Wednesday."
+1710,happened,,https://transluce.org/us-canada-gov,"On June 17, while apparently looking up school statistics, agents made more than 200,000 requests to a U.S. Department of Education website."
 1710,noticed,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,"OpenAI's technology tried to hack the website to gather data from the department's civil rights office but failed, researchers from the A.I. research firm Transluce said."
 1710,developer_knew,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,"OpenAI, which said it was continuing to investigate the situation with the Department of Education."
 1710,public,8002,https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html,
@@ -33,7 +36,8 @@ incident,day,report,address,words
 1774,noticed,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,None of the affected organizations detected the access; in every case the incident was disclosed by the AI model providers after their internal review.
 1774,developer_knew,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,CERT-In has received multiple voluntary disclosures from AI model providers
 1774,public,8173,https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049,"Original Issue Date: October 15, 2026"
-1779,happened,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,This traffic may have contributed to a partial outage on WQDS in May
+1779,happened,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,We’ve identified edits to Wikimedia wikis that we believe are from AI agents operated by OpenAI.
+1779,happened,,https://en.wikipedia.org/w/index.php?title=User:Example/sandbox&diff=prev&oldid=1353490694,"16:01, 10 May 2026"
 1779,noticed,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,This traffic may have contributed to a partial outage on WQDS in May
 1779,developer_knew,8191,https://www.theregister.com/ai-and-ml/2026/10/06/wikimedia-foundation-comes-forward-as-latest-openai-agent-assault-victim/5301400,OpenAI didn't respond to questions for this story.
 1779,public,8192,https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/,We can confirm that we have discovered some activity by these “rogue” OpenAI agents on Wikimedia platforms.

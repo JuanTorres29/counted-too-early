@@ -12,7 +12,7 @@
 | `cases.csv` | One line per incident of 2026 in which an AI went after its own goals: the day it happened, the day somebody noticed, the day on which the developer of the model knew, the day it was public, who noticed and told it first, whose AI it was and what it did in one line | The reports that the AI Incident Database keeps about each one, read on 30 December 2026, `openai.csv` for the six that come from there, and three sources outside the database | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `cases_words.csv` | The words behind those days: for each incident and each day, the report that gives it, its address and a quote of up to 30 words. A quote is missing where the day is the one of the report itself | The same reports. `report` is empty where the source is not in the database | The quotes belong to those who wrote them |
 | `manifold.csv` | For 17 of those incidents, the day on which whoever was running the agent found out, and a note where that day cannot be compared with ours | [Agent Incident Ledger](https://www.manifold.security/incidents) by Manifold, as it was on 30 December 2026. The page of each one is `https://www.manifold.security/incidents/` and the second column | Free to use with credit and a link, says [its method](https://www.manifold.security/incidents/methodology) |
-| `tracker.csv` | Which incident of Rogue AI Tracker is each of the 19. The page is empty if it does not have it with a date for the event | `rogue.csv` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `tracker.csv` | Which incident of Rogue AI Tracker is each of the 19, and the day it was first reported there. Both are empty if it does not have it. 1642 is not in `rogue.csv`, because it has no date for the event | The same `incidents.csv` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `ai_index.csv` | The height of every bar in the chart of AI incidents | AI Index Report, chapter 3, figure 3.1.2 of the [2024 edition](https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter3.pdf) and figure 3.2.1 of the [2025](https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter3_final.pdf) and [2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf) editions | Facts, measured on the page |
 
 **The day an incident got in.** The identifier of each record holds the second in which it was created
@@ -83,21 +83,25 @@ Rogue AI Tracker found, so that is the day on which it was public.
 
 At first we only read the reports that the database keeps, and the page said that the day was missing wherever they
 do not give it. On 30 December 2026, the day it came out, we looked for those days outside, with a search for each
-incident, and compared all of them with Manifold's ledger. Later that day we checked the rows again, against their sources.
-Five rows changed:
+incident, and compared all of them with Manifold's ledger. Later that day we checked the rows again, against their
+sources, and compared the day on which each one happened with Rogue AI Tracker. Eight rows changed:
 
 | Incident | It said | It says |
 | --- | --- | --- |
 | 1604 | The company knew by 21 July | It knew on 20 July, four days after the public. The day is in [a later account by OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) |
 | 1633 | The companies knew by 4 August | They knew on 3 August, when the institute told them, says its [technical report](https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf) |
 | 1642 | It was public on 30 April | It was public on 10 April, in [a post that was deleted later](https://vibegraveyard.ai/story/openclaw-gym-reservation-cancellation/) |
+| 1649 | It did not say when it happened | In July. [Meta](https://research.meta.ai/blog/addressing-third-party-testing-misconfiguration-muse-spark-1-1) says that the test began early that month, and [Irregular](https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward), which ran it, that another customer told of the same problem on the 30th |
 | 1668 | It happened on 11 May | It happened on 24 May, when the agents first wrote in that wiki. On 11 May they had tried [another one](https://collusion.wiki/) |
 | 1668 | The company knew by 4 September | The same, and now with three signs that it had known for longer. Reuters says "weeks", which both readings had quoted and the table left out. OpenAI [writes](https://openai.com/hugging-face-incident-and-misalignment/) of the day when it "initially discovered this wiki activity", and does not say which. And the researchers saw visits to the wiki from its addresses since 21 June |
+| 1710 | It did not say when it happened | On 17 June, says [the report](https://transluce.org/us-canada-gov) of the researchers who found it |
+| 1779 | It happened in May | On 10 May, the day of the first edit on [the list that Wikimedia published](https://security.wikimedia.org/data/openai-wikimedia-edits-2026-10-04.csv) |
 | 1797 | Researchers traced the packages to agents of OpenAI | The same, and what OpenAI answers: its agents used the site for harmless tasks, and it could not verify the rest |
 
 The page also promised the words behind every day, and it did not have any for the day on which each incident
-happened. They were added the same day. Four incidents have no such day (1642, 1649, 1710 and 1774), because nobody
-gives it.
+happened. They were added the same day. Two incidents have no such day (1642 and 1774), because nobody gives it. For
+some hours these notes said that they were four. Rogue AI Tracker had the month of 1649 and the day of 1710, and our
+own copy of it too.
 
 The ledger has 17 of the 19 as incidents of their own, and its day is the one on which whoever was running the agent
 found out. In eight of them that was the company that made the model, and both records give its day. It is the same
@@ -105,6 +109,10 @@ in seven. In 1604 they are a day apart: the ledger counts from the alert of 19 J
 OpenAI connected it with the attack. For 1668 the ledger works out 21 June from the visits that the wiki recorded, and
 we keep the day on which somebody says that the company knew. The ledger does not have the day of 1751, which the police
 of Philadelphia gave.
+
+Rogue AI Tracker has 16 of the 19. The day on which the public knew is the same in 13, and in 1642, 1649 and 1710 ours
+is earlier. For 15 it says when they happened. It is the same day in 12 and the same month in 1649. In 1633 and 1797
+ours is three and six days earlier, because we count from the first thing that the agents did.
 
 ## Building them again
 

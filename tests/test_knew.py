@@ -22,7 +22,7 @@ def test_every_day_has_a_report_that_gives_it():
 def test_the_notes_name_the_incidents_without_the_day_they_happened():
     missing = [c["incident"] for c in CASES if not c["happened"]]
     notes = " ".join((DATA / "README.md").read_text(encoding="utf-8").split())
-    assert f"Four incidents have no such day ({', '.join(missing[:-1])} and {missing[-1]})" in notes and len(missing) == 4
+    assert f"Two incidents have no such day ({' and '.join(missing)})" in notes and len(missing) == 2
 
 
 def test_the_quotes_are_short_and_say_where_they_are():
@@ -60,7 +60,7 @@ def test_what_suggests_an_earlier_day_has_its_words_and_does_not_count_as_one():
 
 def test_the_list_of_openai_is_told_with_its_numbers():
     assert "has them in 21 of 29." in TEXT and "in a median of 2 days, and took about three months more" in TEXT
-    assert "For the seven that it has found since the list began, in September, it has been 20 days so far." in TEXT
+    assert "In seven reports the day of discovery is after the list began, in September: there it has been 20 days so far." in TEXT
 
 
 def test_every_mark_is_on_the_line_and_in_order():

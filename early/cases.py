@@ -54,7 +54,8 @@ def next_to_the_ledger(cases):
 def on_record(year="2026"):
     """How many incidents of a year the two records have, counting once those that are in both.
 
-    From the tracker, the ones that an agent started. data/tracker.csv says which of them are ours.
+    From the tracker, the ones that an agent started and that have a day for the event, so there may be more.
+    data/tracker.csv says which of them are ours.
     """
     there = {r["page"] for r in read("rogue.csv") if r["started_by"] == "the agent" and r["happened"][:4] == year}
     return len(there) + sum(r["page"] not in there for r in read("tracker.csv"))

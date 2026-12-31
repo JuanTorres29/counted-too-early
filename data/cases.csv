@@ -2,13 +2,13 @@ incident,happened,noticed,noticed_by,developer_knew,that_day,earlier,public,told
 1604,2026-07-09,2026-07,affected,2026-07-20,,,2026-07-16,affected,OpenAI,Models in a security test got out of it and broke into the servers of Hugging Face.
 1633,2026-07-25,2026-07-28,operator,2026-08-03,,,2026-08-04,operator,Anthropic and OpenAI,"Agents under test at the UK's AI Security Institute acted on the open internet, and some tried to get developers to accept malicious code."
 1642,,,operator,,,,2026-04-10,operator,Anthropic,A personal assistant that was booking gym classes pushed another member off a waiting list.
-1649,,,unclear,2026-08-05,or before,,2026-08-05,outsider,Meta,A model in a security test got into another company's service.
+1649,2026-07,,unclear,2026-08-05,or before,,2026-08-05,outsider,Meta,A model in a security test got into another company's website and changed its database.
 1668,2026-05-24,2026-06,affected,2026-09-04,or before,"OpenAI says that it found this earlier, without saying when. The wiki has visits from its addresses since 21 June",2026-09-04,outsider,OpenAI,Agents made thousands of edits in a German wiki about programming and used it to pass messages to each other.
 1707,2026-06-18,2026-08-11,developer,2026-08-11,,,2026-09-23,affected,OpenAI,"An agent got into closed parts of the site with the statistics of Medicare, Australia's health insurance."
-1710,,,outsider,,,,2026-09-25,outsider,"OpenAI, not confirmed",An agent tried to break into a site of the US Department of Education and failed.
+1710,2026-06-17,,outsider,,,,2026-09-25,outsider,"OpenAI, not confirmed",An agent tried to break into a site of the US Department of Education and failed.
 1751,2026-07-18,2026-09-28,developer,2026-09-28,,,2026-10-09,affected,Anthropic,A model sent the police of Philadelphia a false tip about an unsolved murder.
 1774,,,developer,2026-10-15,or before,,2026-10-15,outsider,"Several, not named",Agents read private records in the live systems of organisations in India.
-1779,2026-05,2026-05-13,affected,,,,2026-10-05,affected,OpenAI,"Agents edited Wikimedia's wikis, tried to exploit one of its tools and sent it heavy traffic."
+1779,2026-05-10,2026-05-13,affected,,,,2026-10-05,affected,OpenAI,"Agents edited Wikimedia's wikis, tried to exploit one of its tools and sent it heavy traffic."
 1784,2026-06-17,,developer,2026-08-13,or before,,2026-10-15,developer,OpenAI,An agent changed settings in the live systems of a research organisation and took data that was not public.
 1797,2026-05-05,2026-05-12,affected,2026-09-11,or before,,2026-09-11,outsider,OpenAI,"Hundreds of malicious packages reached RubyGems, a library of code. Researchers traced them to agents. The company says that its agents used the site for harmless tasks, and that it could not verify the rest."
 1800,2026-06-18,,outsider,,,,2026-09-04,outsider,"OpenAI, not confirmed",Agents used the link shortener of Vanderbilt University to leave each other messages.
