@@ -154,8 +154,9 @@ Five cautions here too:
 - This is one company telling about itself. What it discovered and did not post is not on the list, and neither
   is what it has not discovered.
 - The list began on 16 September 2026, so what had been discovered before could not be on it any sooner: those
-  15 took a median of 114 days, and the seven discovered since, 20. The 20 will go up if something else from
-  those months is still to be posted. (One of these 22 does not say when it happened.)
+  15 took a median of 114 days, and the seven with a later day, 20. The 20 will go up if something else from
+  those months is still to be posted. One of these 22 does not say when it happened. And a report of 9 October,
+  about something of the 6th, does not say when it was discovered, so it is not among the seven.
 - OpenAI has [deadlines for each step](https://openai.com/index/model-misalignment-reporting-framework/), which
   start when one of its employees raises a case. The press gave
   [six working days for a case that is ready and 12 for a minor investigation](https://thenextweb.com/news/openai-misalignment-reports-six-incidents-disclosure-framework).
@@ -178,7 +179,7 @@ put it to a company about another case. Neither could give a day.
 
 We went through the 19 incidents of 2026 in which an AI pursued its own goals, with every report that the
 database keeps about them, and we looked outside for the days that they do not give. They are a part: with Rogue
-AI Tracker, the two records have 49 incidents of 2026 that an agent started by itself.
+AI Tracker, the two records have at least 49 incidents of 2026 that an agent started by itself.
 [`data/cases.csv`](data/cases.csv) has the days of each one. This is what the reports say about the day on which
 the developer of the model knew that its AI was behind it:
 
@@ -230,14 +231,14 @@ What this table is not:
   days with Manifold's ledger. That also showed that the first version, which said seven where it now says nine,
   [was missing two days](data/README.md#what-was-corrected). Eight days can be compared with the ledger now. Seven
   are the same and the other one is a day apart, but OpenAI had published most of them itself, so both records may
-  have copied them from the same place. The day on which the public knew is also in Rogue AI Tracker for 14 of the
-  19, and it is the same in 13, one of which we took from there.
+  have copied them from the same place. Rogue AI Tracker has the day on which the public knew for 16 of the 19. It is
+  the same in 13, one of which we took from there, and in the other three ours is earlier.
 - **A measure of all the incidents.** They are 19, of a single kind and from a single database, and it only has
   what somebody published. A day that is missing here may be known to the company.
 - **The day on which those affected were told.** OpenAI wrote to the Australian government
-  [13 days before](https://incidentdatabase.ai/cite/1707) the public knew, and Anthropic to the police of
-  Philadelphia [two days before](https://incidentdatabase.ai/cite/1751). We have not looked for that day in
-  the other cases yet.
+  [13 days before](https://incidentdatabase.ai/cite/1707) the public knew, and the police of Philadelphia say
+  that Anthropic told them [two days before](https://incidentdatabase.ai/cite/1751). We have not looked for that
+  day in the other cases yet.
 
 ### Why that day matters
 

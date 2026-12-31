@@ -64,13 +64,25 @@ def test_the_days_are_the_ones_of_the_other_record():
 
 
 def test_the_two_records_are_paired_and_counted_once():
-    ours = {r["incident"]: r["page"] for r in read("tracker.csv")}
-    theirs = {r["page"]: r for r in read("rogue.csv")}
-    assert set(ours) == set(CASES) and [n for n, page in ours.items() if not page] == ["1642", "1649", "1774", "1800", "1803"]
-    pages = {number: page for number, page in ours.items() if page}
-    assert len(set(pages.values())) == 14 and all(theirs[page]["started_by"] == "the agent" for page in pages.values())
-    assert [n for n, page in pages.items() if theirs[page]["reported"] != CASES[n]["public"]] == ["1710"]  # five days later there
+    ours, theirs = {r["incident"]: r for r in read("tracker.csv")}, {r["page"]: r for r in read("rogue.csv")}
+    assert set(ours) == set(CASES) and [n for n, r in ours.items() if not r["page"]] == ["1774", "1800", "1803"]
+    there = {n: r for n, r in ours.items() if r["page"]}
+    assert len({r["page"] for r in there.values()}) == 16
+    assert [n for n, r in there.items() if r["page"] not in theirs] == ["1642"]                 # without a day for the event
+    dated = {n: theirs[r["page"]] for n, r in there.items() if r["page"] in theirs}
+    assert all(there[n]["reported"] == r["reported"] for n, r in dated.items())
+    assert [n for n, r in dated.items() if r["started_by"] != "the agent"] == ["1649"]          # they say that a person did
     assert on_record() == 49
+
+
+def test_where_the_two_records_differ_ours_has_the_earlier_day():
+    ours, theirs = {r["incident"]: r for r in read("tracker.csv") if r["page"]}, {r["page"]: r for r in read("rogue.csv")}
+    public = {n: r["reported"] for n, r in ours.items() if r["reported"] != CASES[n]["public"]}
+    assert public == {"1642": "2026-08-10", "1649": "2026-08-14", "1710": "2026-09-30"}
+    began = {n: theirs[r["page"]]["happened"] for n, r in ours.items() if r["page"] in theirs}
+    began = {n: d for n, d in began.items() if d != CASES[n]["happened"]}
+    assert began == {"1633": "2026-07-28", "1649": "2026-07-31", "1797": "2026-05-11"}          # of 1649 both have the month
+    assert all(CASES[n]["public"] < d for n, d in public.items()) and all(CASES[n]["happened"] < d for n, d in began.items())
 
 
 def test_only_a_day_that_somebody_gives_makes_a_wait():
