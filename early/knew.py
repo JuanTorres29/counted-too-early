@@ -6,10 +6,11 @@ It writes site/knew.html from data/cases.csv, which has the days, and data/cases
 words of the reports that give them. The page is plain HTML, so it can be read without running anything.
 """
 import datetime as dt
+import re
 import shutil
 from collections import Counter
 from html import escape
-from urllib.parse import urlsplit
+from urllib.parse import quote as percent, urlsplit
 
 from .cases import WHO, found_out_after, told_after
 from .data import DATA, day, read
@@ -26,6 +27,7 @@ TOLD = {
     "outsider": "told by somebody else",
 }
 ABOUT = {"happened": "It happened.", "noticed": "Somebody noticed.", "developer_knew": "The company.", "public": "The public."}
+CELL = re.compile(r"^(?:[0-9]{1,2}/[0-9]{1,2}|[A-Z][a-z]+ [0-9]{1,2}):? (?=[A-Z])")   # "6/21 " or "May 5 ", which a timeline keeps apart from its text
 SMALL = "zero one two three four five six seven eight nine".split()
 SOON = 14   # two weeks
 GROUPS = (
@@ -91,8 +93,15 @@ def line(c):
     return "".join(parts)
 
 
+def straight_to(address, words):
+    """The report opened at those words, in the browsers that can. The others open it at the top."""
+    if not words or ".pdf" in address:
+        return address
+    return f"{address}{'' if '#' in address else '#'}:~:text=" + percent(CELL.sub("", words), safe="").replace("-", "%2D")
+
+
 def quote(w):
-    where = f'<a href="{escape(w["address"])}">{escape(urlsplit(w["address"]).netloc.removeprefix("www."))}</a>'
+    where = f'<a href="{escape(straight_to(w["address"], w["words"]))}">{escape(urlsplit(w["address"]).netloc.removeprefix("www."))}</a>'
     return f'<li><b>{ABOUT[w["day"]]}</b> ' + (f'<q>{escape(w["words"], quote=False)}</q>, {where}' if w["words"] else f"The day of this report: {where}") + "</li>"
 
 

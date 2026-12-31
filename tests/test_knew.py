@@ -1,9 +1,11 @@
 """The page with the incidents one by one: every day has the words that give it, and nothing gets lost on the way."""
 import re
+from html import unescape
+from urllib.parse import unquote
 
 from early.cases import found_out_after, told_after
 from early.data import DATA, read
-from early.knew import at, line, months, page, say
+from early.knew import at, line, months, page, say, straight_to
 
 CASES = read("cases.csv")
 WORDS = read("cases_words.csv")
@@ -30,6 +32,18 @@ def test_the_quotes_are_short_and_say_where_they_are():
         assert w["day"] in DAYS and w["address"].startswith("https://"), w
         assert len(w["words"].split()) <= 30, w
         assert w["words"] or w["day"] == "public", w       # only the day of a report can speak for itself
+
+
+def test_each_link_goes_to_the_words():
+    links = [unescape(a) for a in re.findall(r'</q>, <a href="([^"]+)">', TEXT)]
+    to = [a.split(":~:text=") for a in links if ".pdf" not in a]
+    assert len(links) == TEXT.count("</q>") > 50 and all(len(a) == 2 for a in to)
+    assert not any(c in text for _, text in to for c in ",&- "), "these mean something else there"
+    said = {w["words"] for w in WORDS}
+    assert all(any(words.endswith(unquote(text)) for words in said) for _, text in to)
+    assert straight_to("https://a.b/c", "6/21 Employees visit, once") == "https://a.b/c#:~:text=Employees%20visit%2C%20once"
+    assert straight_to("https://a.b/c#d", "October 20. A non-public day") == "https://a.b/c#d:~:text=October%2020.%20A%20non%2Dpublic%20day"
+    assert straight_to("https://a.b/c.pdf#page=8", "Any") == "https://a.b/c.pdf#page=8" and straight_to("https://a.b", "") == "https://a.b"
 
 
 def test_the_page_has_them_all():
